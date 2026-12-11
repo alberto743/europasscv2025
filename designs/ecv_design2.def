@@ -2,7 +2,7 @@
 % The design of the Europass web editor with a grey side column on the first page that holds the name,
 % the contact data and their icons, and a blue timeline in front of the entries.
 %
-% The text is set 198.6 pt from the left edge on all pages; from the second page on, where the side
+% The text is set 199.4 pt from the left edge on all pages; from the second page on, where the side
 % column is a narrow strip, the whole page is moved to the left when it is shipped out.
 %
 % This work may be distributed and/or modified under the conditions of
@@ -15,7 +15,6 @@
 \definecolor{ecv@d@side}{HTML}{F5F5F5}
 \definecolor{ecv@d@sideedge}{HTML}{E4E4E4}
 \definecolor{ecv@d@datec}{HTML}{214493}
-\definecolor{ecv@d@linkc}{HTML}{004494}
 \definecolor{ecv@d@sidetext}{HTML}{565656}
 \definecolor{ecv@d@sideicon}{HTML}{214493}
 \colorlet{ecv@d@sidelink}{ecv@color@link}
@@ -98,9 +97,9 @@
 \newcommand{\ecv@d@headergap}{-11.7pt}
 
 % --- sections
-\renewcommand{\ecvsection}[1]{%
+\RenewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@d@afterskills\vspace{10.3pt}\global\ecv@d@afterskillsfalse\fi\ifecv@d@afterentry\vspace{-6.4pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{8.2pt}\fi\global\ecv@firstentrytrue%
-    \noindent{\color{ecv@d@text}\ecv@section\ecv@upper{#1}}\par\nopagebreak\vspace{5.4pt}%
+    \noindent{\color{ecv@d@text}\ecv@section\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\par\nopagebreak\vspace{5.4pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
 

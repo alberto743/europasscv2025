@@ -71,9 +71,9 @@
 
 % --- sections: the title right-aligned in the left column, a rule beside it
 \newcommand{\ecv@d@headvskip}{10.5pt}
-\renewcommand{\ecvsection}[1]{%
+\RenewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@d@afterwork\vspace{-4pt}\global\ecv@d@afterworkfalse\fi\ifecv@d@afterentry\vspace{-9.3pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{26.3pt}\hrule height 0pt\nobreak\vspace{-12.6pt}\fi\global\ecv@firstentrytrue%
-    \noindent\llap{\parbox[t]{142pt}{\uchyph=1 \RaggedLeft\color{ecv@d@title}\ecv@section\bfseries\ecv@upper{#1}}\hspace{\ecv@d@leftgap}}%
+    \noindent\llap{\parbox[t]{142pt}{\uchyph=1 \RaggedLeft\color{ecv@d@title}\ecv@section\bfseries\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\hspace{\ecv@d@leftgap}}%
     \rlap{\hspace{0.2pt}\raisebox{3.9pt}{\textcolor{ecv@d@rule}{\rule{416pt}{0.75pt}}}}\par\nopagebreak\prevdepth=-1000pt\vspace{\ecv@d@headvskip}%
     \normalcolor\ecv@body\ignorespaces%
 }

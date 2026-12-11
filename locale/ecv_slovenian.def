@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Južna Afrika}
 \csdef{ecv@country@zm}{Zambija}
 \csdef{ecv@country@zw}{Zimbabve}
+\csdef{ecv@eqf@1}{Raven 1 EOK}
+\csdef{ecv@eqf@2}{Raven 2 EOK}
+\csdef{ecv@eqf@3}{Raven 3 EOK}
+\csdef{ecv@eqf@4}{Raven 4 EOK}
+\csdef{ecv@eqf@5}{Raven 5 EOK}
+\csdef{ecv@eqf@6}{Raven 6 EOK}
+\csdef{ecv@eqf@7}{Raven 7 EOK}
+\csdef{ecv@eqf@8}{Raven 8 EOK}
 \csdef{ecv@label@address}{Naslov}
 \csdef{ecv@label@authors}{Avtorji}
 \csdef{ecv@label@awarding-institution}{Institucija izdajateljica}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Drugi jeziki}
 \csdef{ecv@label@other}{Drugo}
 \csdef{ecv@label@page}{Stran}
+\csdef{ecv@label@personal-website}{Spletišče}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonska številka}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -678,7 +687,7 @@
 \csdef{ecv@title@education-training}{Izobraževanje in usposabljanje}
 \csdef{ecv@title@hobbies-interests}{Hobiji in zanimanja}
 \csdef{ecv@title@honour-award}{Priznanja in nagrade}
-\csdef{ecv@title@language}{Jezikovno Znanje}
+\csdef{ecv@title@language}{Jezikovno znanje}
 \csdef{ecv@title@membership}{Mreže in članstva}
 \csdef{ecv@title@profile-skills}{Spretnosti}
 \csdef{ecv@title@projects}{Projekti}

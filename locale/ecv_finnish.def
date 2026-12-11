@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Etelä-Afrikka}
 \csdef{ecv@country@zm}{Sambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EQF-taso 1}
+\csdef{ecv@eqf@2}{EQF-taso 2}
+\csdef{ecv@eqf@3}{EQF-taso 3}
+\csdef{ecv@eqf@4}{EQF-taso 4}
+\csdef{ecv@eqf@5}{EQF-taso 5}
+\csdef{ecv@eqf@6}{EQF-taso 6}
+\csdef{ecv@eqf@7}{EQF-taso 7}
+\csdef{ecv@eqf@8}{EQF-taso 8}
 \csdef{ecv@label@address}{Osoite}
 \csdef{ecv@label@authors}{Tekijät}
 \csdef{ecv@label@awarding-institution}{Myöntävä taho}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Muu kieli / Muut kielet}
 \csdef{ecv@label@other}{Muu}
 \csdef{ecv@label@page}{Sivu}
+\csdef{ecv@label@personal-website}{Verkkosivusto}
 \csdef{ecv@label@phone@alt}{Puhelin}
 \csdef{ecv@label@phone}{Puhelinnumero}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{eteläarfikkalainen}
 \csdef{ecv@nationality@zm}{sambialainen}
 \csdef{ecv@nationality@zw}{zimbabwelainen}
-\csdef{ecv@title@about-me}{Esittelyteksti}
+\csdef{ecv@title@about-me}{Muutama sana itsestäni}
 \csdef{ecv@title@certifications}{Sertifioinnit}
 \csdef{ecv@title@conference-seminar}{Konferenssit ja seminaarit}
 \csdef{ecv@title@creative-works}{Luova työ}

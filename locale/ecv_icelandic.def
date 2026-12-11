@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Suður-Afríka}
 \csdef{ecv@country@zm}{Sambía}
 \csdef{ecv@country@zw}{Simbabve}
+\csdef{ecv@eqf@1}{EQF þrep 1}
+\csdef{ecv@eqf@2}{EQF þrep 2}
+\csdef{ecv@eqf@3}{EQF þrep 3}
+\csdef{ecv@eqf@4}{EQF þrep 4}
+\csdef{ecv@eqf@5}{EQF þrep 5}
+\csdef{ecv@eqf@6}{EQF þrep 6}
+\csdef{ecv@eqf@7}{EQF þrep 7}
+\csdef{ecv@eqf@8}{EQF þrep 8}
 \csdef{ecv@label@address}{Heimilisfang}
 \csdef{ecv@label@authors}{Höfundar}
 \csdef{ecv@label@awarding-institution}{Stofnunin sem gaf út viðurkenninguna}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Önnur tungumál}
 \csdef{ecv@label@other}{Annað}
 \csdef{ecv@label@page}{Blaðsíða}
+\csdef{ecv@label@personal-website}{Vefsvæði}
 \csdef{ecv@label@phone@alt}{Sími}
 \csdef{ecv@label@phone}{Símanúmer}
 \csdef{ecv@label@pinterest}{Pinterest}

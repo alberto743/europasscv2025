@@ -55,9 +55,36 @@
 % Language: the English name or the ISO 639-1 code of a language with labels in locale/
 \newcommand{\ecv@lang}{english}% Default to english
 \newcommand{\ecv@langcode}{en}
-% Capitals by the rules of the language: Greek capitals have no accents.
+% Capitals by the rules of the language. The editor writes Greek capitals with neither tonos nor diaeresis, whatever
+% the word (also a lone "ή" and "όι"), so the accents are taken off before the letters are capitalised.
 \ExplSyntaxOn
-\NewDocumentCommand{\ecv@upper}{m}{\exp_args:No \text_uppercase:nn {\ecv@langcode} {#1}}
+\tl_new:N \l__ecv_upper_tl
+\NewDocumentCommand{\ecv@upper}{m}{%
+    \tl_set:Nx \l__ecv_upper_tl {\text_expand:n {#1}}%
+    \str_if_eq:VnT \ecv@langcode {el} {%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03ac} {^^^^03b1}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03ad} {^^^^03b5}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03ae} {^^^^03b7}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03af} {^^^^03b9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03cc} {^^^^03bf}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03cd} {^^^^03c5}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03ce} {^^^^03c9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^0386} {^^^^03b1}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^0388} {^^^^03b5}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^0389} {^^^^03b7}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^038a} {^^^^03b9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^038c} {^^^^03bf}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^038e} {^^^^03c5}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^038f} {^^^^03c9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03ca} {^^^^03b9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^0390} {^^^^03b9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03cb} {^^^^03c5}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03b0} {^^^^03c5}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03aa} {^^^^03b9}%
+        \tl_replace_all:Nnn \l__ecv_upper_tl {^^^^03ab} {^^^^03c5}%
+    }%
+    \exp_args:NVV \text_uppercase:nn \ecv@langcode \l__ecv_upper_tl
+}
 \ExplSyntaxOff
 \newcommand{\ecv@declarelang}[2]{%
     \DeclareOption{#1}{\renewcommand{\ecv@lang}{#2}\renewcommand{\ecv@langcode}{#1}}%
@@ -390,7 +417,8 @@
 \newcommand{\ecvcurrent}{\ecv@currentcase{\ecvlabel{current}}}
 \newcommand{\ecvlearning}[1]{\ecvlabel{learning-#1}}
 \newcommand{\ecvlabelgender}[1]{\ecvlabel{gender-#1}}
-\newcommand{\ecveqf}[1]{\ecvlabel{eqf}~#1}
+% The level as the editor words it ("EQF level 6"); the label and the number when it has no word for it.
+\newcommand{\ecveqf}[1]{\ifcsname ecv@eqf@#1\endcsname\csname ecv@eqf@#1\endcsname\else\ecvlabel{eqf}~#1\fi}
 
 % ============================================================
 % USER PHOTO
@@ -444,7 +472,7 @@
     \ecv@info@add{phone}{\ecvlabel{phone}}{#3\ifblank{#2}{}{\ (#2)}}{\ecv@it@phone{#1}{#2}{#3}}}
 \newcommand{\ecv@emailtext}[1]{#1}
 \newcommand{\ecvemail}[1]{\ecv@info@add{email}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}{\ecv@it@simple{mail}{\ecv@lab{email}}{\ecvhref{mailto:#1}{\ecv@emailtext{#1}}}}}
-\newcommand{\ecvwebsite}[1]{\ecv@info@add{website}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}{\ecv@it@simple{globe}{\ecv@lab{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}}
+\newcommand{\ecvwebsite}[1]{\ecv@info@add{website}{\ecvlabel{personal-website}}{\ecvhref{#1}{\ecv@breakable{#1}}}{\ecv@it@simple{globe}{\ecv@lab{personal-website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}}
 \NewDocumentCommand{\ecvsocial}{O{} m m}{\ecv@info@add{social}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}{\ecv@it@simple{#1}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}}}
 \newcommand{\ecvim}[2]{\ecv@info@add{social}{#1}{#2}{\ecv@it@simple{}{#1}{#2}}}
 
@@ -494,11 +522,12 @@
 % ============================================================
 % SECTIONS
 % ============================================================
-% \ecvsection{title}: the title in capitals, a dot in the margin and a rule below.
-\newcommand{\ecvsection}[1]{%
+% \ecvsection{title}: the title in capitals, a dot in the margin and a rule below. The starred form
+% capitalises the way a script does, keeping the accents of Greek (the editor does so for "About me").
+\NewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
     \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@dot](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
-    {\color{ecv@color@section}\ecv@section\ecv@heavy\ecv@upper{#1}}\par\nopagebreak\vspace{-3pt}%
+    {\color{ecv@color@section}\ecv@section\ecv@heavy\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\par\nopagebreak\vspace{-3pt}%
     \noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{3.7pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
@@ -565,17 +594,20 @@
 \newcommand{\ecv@entry@showlink}{%
     \ifdefempty{\ecv@entry@link}{}{\par\vspace{7.9pt}\noindent{\ecv@small\textbf{\ecvlabel{link}}~\ecv@entry@link}\par\vspace{3.4pt}}%
 }
+% Greek texts the editor sets in capitals where other languages keep them as typed: the word for an ongoing period
+% in a work entry and the institution of an education entry.
+\newcommand{\ecv@greekupper}[1]{\ifdefstring{\ecv@langcode}{el}{\ecv@upper{#1}}{#1}}
 % Work experience (no star) and education (star): the title in capitals, the rest after it.
 \NewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
-    \IfBooleanTF{#1}{\renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}}{\renewcommand{\ecv@currentcase}[1]{##1}}%
+    \IfBooleanTF{#1}{\renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}}{\renewcommand{\ecv@currentcase}[1]{\ecv@greekupper{##1}}}%
     \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{1.8pt}{6.5pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
     \IfBooleanTF{#1}{%
         \ifdefempty{\ecv@entry@date}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.9pt}}%
-        {\color{ecv@color@highlight}\ecv@section\textbf{\ecv@upper{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@entry@org}}\par%
+        {\color{ecv@color@highlight}\ecv@section\textbf{\ecv@upper{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@greekupper{\ecv@entry@org}}}\par%
         \nopagebreak\vspace{2pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par%
     }{%
-        {\color{ecv@color@highlight}\textbf{\MakeUppercase{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \MakeUppercase{\ecv@entry@org}}}%
+        {\color{ecv@color@highlight}\textbf{\ecv@upper{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@upper{\ecv@entry@org}}}%
         {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par%
     }%
     \ecv@entry@showdetails\ecv@entry@showdesc\ecv@entry@showlink\IfBooleanT{#1}{\par\vspace{6.2pt}\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@link}{\vspace{-8.1pt}}{}}{}}{}}%
@@ -692,6 +724,7 @@
 % designs/ecv_design<N>.def redefines the header, the sections, the entries and the tables of design N.
 \AtEndOfClass{%
     \ifnum\ecv@design>1
+        \ifdefined\directlua\else\ClassError{europasscv2025}{Designs 2 to 4 need LuaLaTeX}{Compile the document with lualatex; only design 1 also works with other engines.}\fi
         \InputIfFileExists{designs/ecv_design\ecv@design.def}{}{\ClassError{europasscv2025}{designs/ecv_design\ecv@design.def not found}{}}%
     \fi
 }

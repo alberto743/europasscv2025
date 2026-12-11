@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Južná Afrika}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EKR úroveň 1}
+\csdef{ecv@eqf@2}{EKR úroveň 2}
+\csdef{ecv@eqf@3}{EKR úroveň 3}
+\csdef{ecv@eqf@4}{EKR úroveň 4}
+\csdef{ecv@eqf@5}{EKR úroveň 5}
+\csdef{ecv@eqf@6}{EKR úroveň 6}
+\csdef{ecv@eqf@7}{EKR úroveň 7}
+\csdef{ecv@eqf@8}{EKR úroveň 8}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autori}
 \csdef{ecv@label@awarding-institution}{Udeľujúca inštitúcia}
@@ -264,7 +272,7 @@
 \csdef{ecv@label@country}{Štát}
 \csdef{ecv@label@credit-type}{Druh kreditov}
 \csdef{ecv@label@credits}{Počet kreditov}
-\csdef{ecv@label@current}{Súčasné}
+\csdef{ecv@label@current}{Súčasnosť}
 \csdef{ecv@label@department@alt}{Názov oddelenia alebo odboru}
 \csdef{ecv@label@department}{Oddelenie}
 \csdef{ecv@label@dob}{Dátum narodenia}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Ďalší jazyk}
 \csdef{ecv@label@other}{Iné}
 \csdef{ecv@label@page}{Strana}
+\csdef{ecv@label@personal-website}{Web-stránka}
 \csdef{ecv@label@phone@alt}{Telefónne číslo}
 \csdef{ecv@label@phone}{Telefónne číslo}
 \csdef{ecv@label@pinterest}{Pinterest}

@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Южна Африка}
 \csdef{ecv@country@zm}{Замбия}
 \csdef{ecv@country@zw}{Зимбабве}
+\csdef{ecv@eqf@1}{Ниво 1 по ЕКР}
+\csdef{ecv@eqf@2}{Ниво 2 по ЕКР}
+\csdef{ecv@eqf@3}{Ниво 3 по ЕКР}
+\csdef{ecv@eqf@4}{Ниво 4 по ЕКР}
+\csdef{ecv@eqf@5}{Ниво 5 по ЕКР}
+\csdef{ecv@eqf@6}{Ниво 6 по ЕКР}
+\csdef{ecv@eqf@7}{Ниво 7 по ЕКР}
+\csdef{ecv@eqf@8}{Ниво 8 по ЕКР}
 \csdef{ecv@label@address}{Адрес}
 \csdef{ecv@label@authors}{Автори}
 \csdef{ecv@label@awarding-institution}{Присъждаща институция}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Други езици}
 \csdef{ecv@label@other}{Друго}
 \csdef{ecv@label@page}{Страница}
+\csdef{ecv@label@personal-website}{Уебсайт}
 \csdef{ecv@label@phone@alt}{Телефон}
 \csdef{ecv@label@phone}{Телефонен номер}
 \csdef{ecv@label@pinterest}{Pinterest}

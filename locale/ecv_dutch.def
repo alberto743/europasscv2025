@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Zuid-Afrika}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EKK niveau 1}
+\csdef{ecv@eqf@2}{EKK niveau 2}
+\csdef{ecv@eqf@3}{EKK niveau 3}
+\csdef{ecv@eqf@4}{EKK niveau 4}
+\csdef{ecv@eqf@5}{EKK niveau 5}
+\csdef{ecv@eqf@6}{EKK niveau 6}
+\csdef{ecv@eqf@7}{EKK niveau 7}
+\csdef{ecv@eqf@8}{EKK niveau 8}
 \csdef{ecv@label@address}{Adres}
 \csdef{ecv@label@authors}{Auteurs}
 \csdef{ecv@label@awarding-institution}{Toekennende instelling}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Andere taal/talen}
 \csdef{ecv@label@other}{Andere}
 \csdef{ecv@label@page}{Bladzijde}
+\csdef{ecv@label@personal-website}{Website}
 \csdef{ecv@label@phone@alt}{Telefoonnummer}
 \csdef{ecv@label@phone}{Telefoonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{Zuid-Afrikaanse}
 \csdef{ecv@nationality@zm}{Zambiaanse}
 \csdef{ecv@nationality@zw}{Zimbabwaanse}
-\csdef{ecv@title@about-me}{Over mezelf}
+\csdef{ecv@title@about-me}{Over mijzelf}
 \csdef{ecv@title@certifications}{Certificaten}
 \csdef{ecv@title@conference-seminar}{Conferenties en seminars}
 \csdef{ecv@title@creative-works}{Creatieve werken}
@@ -678,7 +687,7 @@
 \csdef{ecv@title@education-training}{Onderwijs en opleiding}
 \csdef{ecv@title@hobbies-interests}{Hobby’s en interesses}
 \csdef{ecv@title@honour-award}{Onderscheidingen en prijzen}
-\csdef{ecv@title@language}{Taalvaardigheden}
+\csdef{ecv@title@language}{Talenkennis}
 \csdef{ecv@title@membership}{Netwerken en lidmaatschappen}
 \csdef{ecv@title@profile-skills}{Vaardigheden}
 \csdef{ecv@title@projects}{Projecten}

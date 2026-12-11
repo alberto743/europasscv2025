@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Lõuna-Aafrika}
 \csdef{ecv@country@zm}{Sambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EQF tase 1}
+\csdef{ecv@eqf@2}{EQF tase 2}
+\csdef{ecv@eqf@3}{EQF tase 3}
+\csdef{ecv@eqf@4}{EQF tase 4}
+\csdef{ecv@eqf@5}{EQF tase 5}
+\csdef{ecv@eqf@6}{EQF tase 6}
+\csdef{ecv@eqf@7}{EQF tase 7}
+\csdef{ecv@eqf@8}{EQF tase 8}
 \csdef{ecv@label@address}{Aadress}
 \csdef{ecv@label@authors}{Autorid}
 \csdef{ecv@label@awarding-institution}{Auhinna andnud asutus}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Muu(d) keel(ed)}
 \csdef{ecv@label@other}{Muu}
 \csdef{ecv@label@page}{Lehekülg}
+\csdef{ecv@label@personal-website}{Veebileht}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefoninumber}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{lõuna-aafriklane}
 \csdef{ecv@nationality@zm}{sambialane}
 \csdef{ecv@nationality@zw}{zimbabwelane}
-\csdef{ecv@title@about-me}{Teave minu kohta}
+\csdef{ecv@title@about-me}{Minust}
 \csdef{ecv@title@certifications}{Sertifitseerimised}
 \csdef{ecv@title@conference-seminar}{Konverentsid ja seminarid}
 \csdef{ecv@title@creative-works}{Loometeosed}

@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Africa de Sud}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{Nivelul 1 CEC}
+\csdef{ecv@eqf@2}{Nivelul 2 CEC}
+\csdef{ecv@eqf@3}{Nivelul 3 CEC}
+\csdef{ecv@eqf@4}{Nivelul 4 CEC}
+\csdef{ecv@eqf@5}{Nivelul 5 CEC}
+\csdef{ecv@eqf@6}{Nivelul 6 CEC}
+\csdef{ecv@eqf@7}{Nivelul 7 CEC}
+\csdef{ecv@eqf@8}{Nivelul 8 CEC}
 \csdef{ecv@label@address}{Adresă}
 \csdef{ecv@label@authors}{Autori}
 \csdef{ecv@label@awarding-institution}{Instituția emitentă}
@@ -264,7 +272,7 @@
 \csdef{ecv@label@country}{Țara}
 \csdef{ecv@label@credit-type}{Tip de credite}
 \csdef{ecv@label@credits}{Număr de credite}
-\csdef{ecv@label@current}{Prezent}
+\csdef{ecv@label@current}{În curs}
 \csdef{ecv@label@department@alt}{Unitatea sau departamentul}
 \csdef{ecv@label@department}{Departament}
 \csdef{ecv@label@dob}{Data nașterii}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Altă limbă (Alte limbi)}
 \csdef{ecv@label@other}{Altă variantă}
 \csdef{ecv@label@page}{Pagina}
+\csdef{ecv@label@personal-website}{Site de internet}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Număr de telefon}
 \csdef{ecv@label@pinterest}{Pinterest}

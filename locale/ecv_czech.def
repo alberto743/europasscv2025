@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Jižní Afrika}
 \csdef{ecv@country@zm}{Zambie}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{Úroveň EQF 1}
+\csdef{ecv@eqf@2}{Úroveň EQF 2}
+\csdef{ecv@eqf@3}{Úroveň EQF 3}
+\csdef{ecv@eqf@4}{Úroveň EQF 4}
+\csdef{ecv@eqf@5}{Úroveň EQF 5}
+\csdef{ecv@eqf@6}{Úroveň EQF 6}
+\csdef{ecv@eqf@7}{Úroveň EQF 7}
+\csdef{ecv@eqf@8}{Úroveň EQF 8}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autoři}
 \csdef{ecv@label@awarding-institution}{Instituce, která ocenění udělila}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Další jazyk(y)}
 \csdef{ecv@label@other}{Jiné}
 \csdef{ecv@label@page}{Strana}
+\csdef{ecv@label@personal-website}{Internetová stránka}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonní číslo}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{Jihoafrická republika}
 \csdef{ecv@nationality@zm}{Zambie}
 \csdef{ecv@nationality@zw}{Zimbabwe}
-\csdef{ecv@title@about-me}{O mé osobě}
+\csdef{ecv@title@about-me}{O mně}
 \csdef{ecv@title@certifications}{Osvědčení}
 \csdef{ecv@title@conference-seminar}{Konference a semináře}
 \csdef{ecv@title@creative-works}{Tvůrčí činnost}

@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Sudáfrica}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabue}
+\csdef{ecv@eqf@1}{Nivel 1 EQF-MEC}
+\csdef{ecv@eqf@2}{Nivel 2 EQF-MEC}
+\csdef{ecv@eqf@3}{Nivel 3 EQF-MEC}
+\csdef{ecv@eqf@4}{Nivel 4 EQF-MEC}
+\csdef{ecv@eqf@5}{Nivel 5 EQF-MEC}
+\csdef{ecv@eqf@6}{Nivel 6 EQF-MEC}
+\csdef{ecv@eqf@7}{Nivel 7 EQF-MEC}
+\csdef{ecv@eqf@8}{Nivel 8 EQF-MEC}
 \csdef{ecv@label@address}{Dirección}
 \csdef{ecv@label@authors}{Autores}
 \csdef{ecv@label@awarding-institution}{Institución que concede el título}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Otro(s) idioma(s)}
 \csdef{ecv@label@other}{Otros}
 \csdef{ecv@label@page}{Página}
+\csdef{ecv@label@personal-website}{Sitio web}
 \csdef{ecv@label@phone@alt}{Teléfono}
 \csdef{ecv@label@phone}{Número de teléfono}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{Sudafricana}
 \csdef{ecv@nationality@zm}{Zambiana}
 \csdef{ecv@nationality@zw}{Zimbabuense}
-\csdef{ecv@title@about-me}{Acerca de mí}
+\csdef{ecv@title@about-me}{Sobre mí}
 \csdef{ecv@title@certifications}{Certificaciones}
 \csdef{ecv@title@conference-seminar}{Conferencias y seminarios}
 \csdef{ecv@title@creative-works}{Obras creativas}

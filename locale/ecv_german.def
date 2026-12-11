@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Südafrika}
 \csdef{ecv@country@zm}{Sambia}
 \csdef{ecv@country@zw}{Simbabwe}
+\csdef{ecv@eqf@1}{EQR-Niveau 1}
+\csdef{ecv@eqf@2}{EQR-Niveau 2}
+\csdef{ecv@eqf@3}{EQR-Niveau 3}
+\csdef{ecv@eqf@4}{EQR-Niveau 4}
+\csdef{ecv@eqf@5}{EQR-Niveau 5}
+\csdef{ecv@eqf@6}{EQR-Niveau 6}
+\csdef{ecv@eqf@7}{EQR-Niveau 7}
+\csdef{ecv@eqf@8}{EQR-Niveau 8}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Verfasst von}
 \csdef{ecv@label@awarding-institution}{Verleihende Einrichtung}
@@ -264,7 +272,7 @@
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Art der Credits}
 \csdef{ecv@label@credits}{Anzahl der Credits}
-\csdef{ecv@label@current}{Heute}
+\csdef{ecv@label@current}{Aktuell}
 \csdef{ecv@label@department@alt}{Name des Referats oder der Abteilung}
 \csdef{ecv@label@department}{Abteilung}
 \csdef{ecv@label@dob}{Geburtsdatum}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Weitere Sprache(n)}
 \csdef{ecv@label@other}{Sonstige}
 \csdef{ecv@label@page}{Seite}
+\csdef{ecv@label@personal-website}{Website}
 \csdef{ecv@label@phone@alt}{Telefonnummer}
 \csdef{ecv@label@phone}{Telefonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}

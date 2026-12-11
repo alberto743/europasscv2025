@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{South Africa}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EQF level 1}
+\csdef{ecv@eqf@2}{EQF level 2}
+\csdef{ecv@eqf@3}{EQF level 3}
+\csdef{ecv@eqf@4}{EQF level 4}
+\csdef{ecv@eqf@5}{EQF level 5}
+\csdef{ecv@eqf@6}{EQF level 6}
+\csdef{ecv@eqf@7}{EQF level 7}
+\csdef{ecv@eqf@8}{EQF level 8}
 \csdef{ecv@label@address}{Address}
 \csdef{ecv@label@authors}{Authors}
 \csdef{ecv@label@awarding-institution}{Awarding institution}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Other language(s)}
 \csdef{ecv@label@other}{Other}
 \csdef{ecv@label@page}{Page}
+\csdef{ecv@label@personal-website}{Website}
 \csdef{ecv@label@phone@alt}{Phone}
 \csdef{ecv@label@phone}{Phone number}
 \csdef{ecv@label@pinterest}{Pinterest}

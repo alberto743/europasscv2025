@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{L-Afrika t’Isfel}
 \csdef{ecv@country@zm}{Iż-Żambja}
 \csdef{ecv@country@zw}{Iż-Żimbabwe}
+\csdef{ecv@eqf@1}{Livell tal-QEK 1}
+\csdef{ecv@eqf@2}{Livell tal-QEK 2}
+\csdef{ecv@eqf@3}{Livell tal-QEK 3}
+\csdef{ecv@eqf@4}{Livell tal-QEK 4}
+\csdef{ecv@eqf@5}{Livell tal-QEK 5}
+\csdef{ecv@eqf@6}{Livell tal-QEK 6}
+\csdef{ecv@eqf@7}{Livell tal-QEK 7}
+\csdef{ecv@eqf@8}{Livell tal-QEK 8}
 \csdef{ecv@label@address}{Indirizz}
 \csdef{ecv@label@authors}{Awturi}
 \csdef{ecv@label@awarding-institution}{Istituzzjoni li tippremja}
@@ -297,7 +305,7 @@
 \csdef{ecv@label@licence-trucks}{Trakkijiet}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Links}
-\csdef{ecv@label@link}{Illinkja}
+\csdef{ecv@label@link}{Link}
 \csdef{ecv@label@listening}{Smigħ}
 \csdef{ecv@label@mobile}{Mobile}
 \csdef{ecv@label@mode-of-learning}{Mod ta’ tagħlim}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Lingwa/i oħra}
 \csdef{ecv@label@other}{Ieħor}
 \csdef{ecv@label@page}{Paġna}
+\csdef{ecv@label@personal-website}{Sit web}
 \csdef{ecv@label@phone@alt}{Nru tat-telefown}
 \csdef{ecv@label@phone}{Numru tat-telefown}
 \csdef{ecv@label@pinterest}{Pinterest}

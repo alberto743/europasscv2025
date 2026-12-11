@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Republika Południowej Afryki}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{ERK poziom 1}
+\csdef{ecv@eqf@2}{ERK poziom 2}
+\csdef{ecv@eqf@3}{ERK poziom 3}
+\csdef{ecv@eqf@4}{ERK poziom 4}
+\csdef{ecv@eqf@5}{ERK poziom 5}
+\csdef{ecv@eqf@6}{ERK poziom 6}
+\csdef{ecv@eqf@7}{ERK poziom 7}
+\csdef{ecv@eqf@8}{ERK poziom 8}
 \csdef{ecv@label@address}{Adres}
 \csdef{ecv@label@authors}{Autorzy}
 \csdef{ecv@label@awarding-institution}{Instytucja przyznająca}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Inny język / inne języki}
 \csdef{ecv@label@other}{Inne}
 \csdef{ecv@label@page}{Strona}
+\csdef{ecv@label@personal-website}{Strona internetowa}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Numer telefonu}
 \csdef{ecv@label@pinterest}{Pinterest}

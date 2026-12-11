@@ -30,14 +30,17 @@ layout. However, `europasscv2025` is an entirely independent reimplementation:
 
 ## Features
 
-At the moment, the `europasscv2025` class implements only the *"classic"* Europass theme. Some features available are:
+The class implements the four designs of the Europass CV editor: `design-1` (the *classic* theme, the default),
+`design-2` (grey side column with a timeline), `design-3` (framed page) and `design-4` (section titles in the left
+margin). Designs 2 to 4 need LuaLaTeX. The locale files in `locale/` are made from the editor's translations by
+`maintainer/fetch_locale.py` (Python 3, standard library only). Some features available are:
 
 - Full-width colored header with personal information and optional circular profile picture
 - Seven predefined color schemes: `default`, `darkblue`, `blue`, `darkgreen`, `green`, `darkviolet`, `violet`
 - Individual color overrides for fine-grained customization
 - Section headings with full-width decorative rule
 - Optional bibliography support via `europasscv2025-bibliography.sty` (powered by `biblatex` and `biber`)
-- Supports pdfLaTeX, XeLaTeX, and LuaLaTeX
+- Supports pdfLaTeX, XeLaTeX, and LuaLaTeX (design 1; designs 2 to 4 need LuaLaTeX)
 - Support for `English` and `Italian` labels, easily extensible to other languages
 
 ## Download and installation
@@ -91,6 +94,14 @@ Contributions are welcome, in particular:
 
 - **New language files** — add a `locale/ecv_<lang>.def` file following the structure of the existing ones and open a pull request
 - **Bug reports and feature requests** — open an issue on GitHub
+
+## The Europass logo
+
+Upstream ships a vector drawing of the logo, `europass_logo.svg`, which the class uses; its licence status is upstream's
+and is not checked here. The logo the web editor puts on its PDFs (`europass-logo-purple.png`) is not shipped: the
+Commission's legal notice excludes logos and names from its free reuse policy. If that file is next to the document or
+in the TeX tree, the class uses it, for your own use. Use the option `nologo` for a CV that you give to others. The
+locale files are (c) European Union, reused under CC BY 4.0, as their headers say.
 
 ## License
 

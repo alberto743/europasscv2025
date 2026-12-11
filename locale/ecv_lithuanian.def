@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Pietų Afrika}
 \csdef{ecv@country@zm}{Zambija}
 \csdef{ecv@country@zw}{Zimbabvė}
+\csdef{ecv@eqf@1}{EKS 1 lygmuo}
+\csdef{ecv@eqf@2}{EKS 2 lygmuo}
+\csdef{ecv@eqf@3}{EKS 3 lygmuo}
+\csdef{ecv@eqf@4}{EKS 4 lygmuo}
+\csdef{ecv@eqf@5}{EKS 5 lygmuo}
+\csdef{ecv@eqf@6}{EKS 6 lygmuo}
+\csdef{ecv@eqf@7}{EKS 7 lygmuo}
+\csdef{ecv@eqf@8}{EKS 8 lygmuo}
 \csdef{ecv@label@address}{Adresas}
 \csdef{ecv@label@authors}{Autoriai}
 \csdef{ecv@label@awarding-institution}{Suteikusi institucija}
@@ -273,7 +281,7 @@
 \csdef{ecv@label@email}{El. pašto adresas}
 \csdef{ecv@label@eqf-level}{EKS lygis}
 \csdef{ecv@label@eqf}{EKS lygis}
-\csdef{ecv@label@facebook}{"Facebook"}
+\csdef{ecv@label@facebook}{\textquotedbl{}Facebook\textquotedbl{}}
 \csdef{ecv@label@field-of-study}{Studijų sritis}
 \csdef{ecv@label@final-grade}{Galutinis įvertinimas}
 \csdef{ecv@label@gender-do_not_indicate}{Nežymėti}
@@ -282,7 +290,7 @@
 \csdef{ecv@label@gender-other}{Kitas}
 \csdef{ecv@label@gender}{Lytis}
 \csdef{ecv@label@home}{Namų}
-\csdef{ecv@label@instagram}{"Instagram"}
+\csdef{ecv@label@instagram}{\textquotedbl{}Instagram\textquotedbl{}}
 \csdef{ecv@label@journal}{Leidinio pavadinimas}
 \csdef{ecv@label@learning-blended}{Mišrusis}
 \csdef{ecv@label@learning-hybrid}{Hibridinis}
@@ -295,7 +303,7 @@
 \csdef{ecv@label@licence-motorbikes}{Motociklai}
 \csdef{ecv@label@licence-others}{Kita}
 \csdef{ecv@label@licence-trucks}{Sunkvežimiai}
-\csdef{ecv@label@linkedin}{"LinkedIn"}
+\csdef{ecv@label@linkedin}{\textquotedbl{}LinkedIn\textquotedbl{}}
 \csdef{ecv@label@links}{Nuorodos}
 \csdef{ecv@label@link}{Nuoroda}
 \csdef{ecv@label@listening}{klausymas}
@@ -307,9 +315,10 @@
 \csdef{ecv@label@otherlanguages}{Kita (-os) kalba (-os)}
 \csdef{ecv@label@other}{Kitas}
 \csdef{ecv@label@page}{Puslapis}
+\csdef{ecv@label@personal-website}{Interneto svetainė}
 \csdef{ecv@label@phone@alt}{Telefonas}
 \csdef{ecv@label@phone}{Telefono numeris}
-\csdef{ecv@label@pinterest}{"Pinterest"}
+\csdef{ecv@label@pinterest}{\textquotedbl{}Pinterest\textquotedbl{}}
 \csdef{ecv@label@publisher}{Paskelbė}
 \csdef{ecv@label@reading}{Skaitymas}
 \csdef{ecv@label@referee-email}{E. pašto adresas}
@@ -319,14 +328,14 @@
 \csdef{ecv@label@spokeninteraction}{Bendravimas žodžiu}
 \csdef{ecv@label@spokenproduction}{Informacijos pateikimas žodžiu}
 \csdef{ecv@label@thesis}{Baigiamasis darbas}
-\csdef{ecv@label@tumblr}{"Tumblr"}
-\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@tumblr}{\textquotedbl{}Tumblr\textquotedbl{}}
+\csdef{ecv@label@twitter}{\textquotedbl{}X\textquotedbl{}}
 \csdef{ecv@label@understanding}{Supratimas}
 \csdef{ecv@label@volume}{Tomas, numeris ir puslapiai}
 \csdef{ecv@label@website}{Interneto svetainė}
 \csdef{ecv@label@work}{Darbo}
 \csdef{ecv@label@writing}{Rašymas}
-\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@label@youtube}{\textquotedbl{}YouTube\textquotedbl{}}
 \csdef{ecv@language@aen}{Armenian Sign Language}
 \csdef{ecv@language@alb}{albanų kalba}
 \csdef{ecv@language@ara}{arabų kalba}

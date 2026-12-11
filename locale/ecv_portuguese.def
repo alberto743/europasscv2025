@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{África do Sul}
 \csdef{ecv@country@zm}{Zâmbia}
 \csdef{ecv@country@zw}{Zimbabué}
+\csdef{ecv@eqf@1}{Nível 1 QRQ}
+\csdef{ecv@eqf@2}{Nível 2 QRQ}
+\csdef{ecv@eqf@3}{Nível 3 QRQ}
+\csdef{ecv@eqf@4}{Nível 4 QRQ}
+\csdef{ecv@eqf@5}{Nível 5 QRQ}
+\csdef{ecv@eqf@6}{Nível 6 QRQ}
+\csdef{ecv@eqf@7}{Nível 7 QRQ}
+\csdef{ecv@eqf@8}{Nível 8 QRQ}
 \csdef{ecv@label@address}{Endereço}
 \csdef{ecv@label@authors}{Autores}
 \csdef{ecv@label@awarding-institution}{Instituição responsável pela atribuição}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Outra(s) língua(s)}
 \csdef{ecv@label@other}{Outro}
 \csdef{ecv@label@page}{Página}
+\csdef{ecv@label@personal-website}{Sítio Web}
 \csdef{ecv@label@phone@alt}{Telefone}
 \csdef{ecv@label@phone}{Número de telemóvel}
 \csdef{ecv@label@pinterest}{Pinterest}

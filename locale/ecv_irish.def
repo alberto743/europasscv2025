@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{An Afraic Theas}
 \csdef{ecv@country@zm}{An tSaimbia}
 \csdef{ecv@country@zw}{An tSiombáib}
+\csdef{ecv@eqf@1}{EQF Leibhéal 1}
+\csdef{ecv@eqf@2}{EQF Leibhéal 2}
+\csdef{ecv@eqf@3}{EQF Leibhéal 3}
+\csdef{ecv@eqf@4}{EQF Leibhéal 4}
+\csdef{ecv@eqf@5}{EQF Leibhéal 5}
+\csdef{ecv@eqf@6}{EQF Leibhéal 6}
+\csdef{ecv@eqf@7}{EQF Leibhéal 7}
+\csdef{ecv@eqf@8}{EQF Leibhéal 8}
 \csdef{ecv@label@address}{Seoladh}
 \csdef{ecv@label@authors}{Údair}
 \csdef{ecv@label@awarding-institution}{Institiúid an bhronnta}
@@ -297,7 +305,7 @@
 \csdef{ecv@label@licence-trucks}{Trucailí}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Naisc}
-\csdef{ecv@label@link}{Nasc}
+\csdef{ecv@label@link}{Link}
 \csdef{ecv@label@listening}{Éisteacht}
 \csdef{ecv@label@mobile}{Fóin póca}
 \csdef{ecv@label@mode-of-learning}{An modh foghlama}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Teanga/teangacha eile}
 \csdef{ecv@label@other}{Eile}
 \csdef{ecv@label@page}{Leathanach}
+\csdef{ecv@label@personal-website}{Suíomh gréasáin}
 \csdef{ecv@label@phone@alt}{Guthán}
 \csdef{ecv@label@phone}{Uimhir ghutháin}
 \csdef{ecv@label@pinterest}{Pinterest}

@@ -32,17 +32,17 @@ LABELS = {
     "dob": [f"{T1}personal-information.birthdate"], "gender": [f"{T1}personal-information.gender"],
     "nationality": [f"{T1}personal-information.nationality"],
     "phone": [f"{CE}personal-information.edit-form.phone-number-label"], "email": [f"{T1}personal-information.emails"],
-    "website": [f"{T1}personal-information.website"],
+    "personal-website": ["profile.personal-information.label.website"], "website": [f"{C}work-experience.website"],
     "address": ["profile.personal-information.label.address", f"{T1}personal-information.addresses"],
     "home": [f"{T1}personal-information.home"], "work": [f"{T1}personal-information.work"],
     "mobile": [f"{T1}personal-information.mobile"], "other": [f"{T1}personal-information.other"],
     "gender-male": ["profile.personal-information.sex.male"], "gender-female": ["profile.personal-information.sex.female"],
     "gender-other": ["profile.personal-information.sex.other"],
     "gender-do_not_indicate": ["profile.personal-information.sex.do_not_indicate"],
-    "facebook": [f"{T1}personal-information.facebook"], "twitter": [f"{T1}personal-information.twitter"],
-    "instagram": [f"{T1}personal-information.instagram"], "linkedin": [f"{T1}personal-information.linkedin"],
-    "youtube": [f"{T1}personal-information.youtube"], "pinterest": [f"{T1}personal-information.pinterest"],
-    "tumblr": [f"{T1}personal-information.tumblr"],
+    "facebook": ["profile.personal-information.social-media-type.facebook", f"{T1}personal-information.facebook"], "twitter": ["profile.personal-information.social-media-type.twitter", f"{T1}personal-information.twitter"],
+    "instagram": ["profile.personal-information.social-media-type.instagram", f"{T1}personal-information.instagram"], "linkedin": ["profile.personal-information.social-media-type.linkedin", f"{T1}personal-information.linkedin"],
+    "youtube": ["profile.personal-information.social-media-type.youtube", f"{T1}personal-information.youtube"], "pinterest": ["profile.personal-information.social-media-type.pinterest", f"{T1}personal-information.pinterest"],
+    "tumblr": ["profile.personal-information.social-media-type.tumblr", f"{T1}personal-information.tumblr"],
     "department@alt": ["profile.work-experience.view.name-unit-department"],
     "business-sector@alt": ["profile.work-experience.view.business-sector"],
     "city": ["profile.personal-information.label.city"], "country": ["profile.personal-information.label.country"],
@@ -54,7 +54,7 @@ LABELS = {
     "spokeninteraction": [f"{T1}language-skills.table.spoken-interaction"],
     "cefrlevels": ["profile.language.note", f"{T1}language-skills.language-note"],
     "drivinglicence": ["profile.driving-licence.title", f"{T1}driving-licence.driving-licence"],
-    "current": ["global.edit-form.current"], "link": [f"{T1}common.link"], "links": [f"{T1}common.links"],
+    "current": ["profile.work-experience.current", "global.edit-form.current"], "link": [f"{T1}common.link"], "links": [f"{T1}common.links"],
     "business-sector": [f"{C}work-experience.business-sector"], "department": [f"{C}work-experience.department"],
     "final-grade": [f"{C}education-training.final-grade"], "eqf-level": [f"{C}education-training.eqf-level"],
     "eqf": ["courses.eqf-level"], "thesis": [f"{C}education-training.thesis"],
@@ -73,6 +73,10 @@ LABELS = {
     "licence-trucks": ["compact-cv-editor.templates.legacy-four.driving-licence.trucks"],
     "licence-others": ["compact-cv-editor.templates.legacy-four.driving-licence.others"],
 }
+# What the editor's PDF does not translate, though the translations have a word: the label stays English
+UNTRANSLATED = {("el", "link"), ("ga", "link"), ("mt", "link")}
+# Section titles the editor takes from other keys than profile.<section>.title
+TITLE_KEYS = {"language": ["wizard.step.personal-skills.language.title"], "membership": ["profile.membership.title-sign"]}
 for m in ["blended", "hybrid", "online", "presential", "projectBased", "researchLabBased", "workBased"]:
     LABELS[f"learning-{m.lower()}"] = [f"{T1}certifications.learningMode.{m}"]
 SECTIONS = ["work-experience", "education-training", "language", "profile-skills", "driving-licence", "publication",
@@ -81,11 +85,11 @@ SECTIONS = ["work-experience", "education-training", "language", "profile-skills
 
 # JavaScript's \s and trim() also take the byte order mark; Python's do not
 SPACE = "\\s\ufeff"
-TEX_ESCAPES = {"\\": "\\textbackslash{}", "^": "\\textasciicircum{}", "~": "\\textasciitilde{}"}
+TEX_ESCAPES = {"\\": "\\textbackslash{}", "^": "\\textasciicircum{}", "~": "\\textasciitilde{}", '"': "\\textquotedbl{}"}
 
 
 def tex(s):
-    return re.sub(r"[\\{}$&#^_%~]", lambda m: TEX_ESCAPES.get(m.group(0), "\\" + m.group(0)), str(s))
+    return re.sub(r'[\\{}$&#^_%~"]', lambda m: TEX_ESCAPES.get(m.group(0), "\\" + m.group(0)), str(s))
 
 
 def clean(s):
@@ -120,16 +124,22 @@ def main(argv):
 
     for key, candidates in LABELS.items():
         v = next((t[k] for k in candidates if isinstance(t.get(k), str)), None)
+        if (code, key) in UNTRANSLATED:
+            v = "Link"
         if v is None:
             print(f'{code}: no translation for label "{key}"', file=sys.stderr)
         define("label", key, None if v is None else clean(v))
     for s in SECTIONS:
-        v = (t.get("profile.education-training.title-and") if s == "education-training" else None) \
+        v = next((t[k] for k in TITLE_KEYS.get(s, []) if k in t), None) \
+            or (t.get("profile.education-training.title-and") if s == "education-training" else None) \
             or t.get(f"profile.{s}.title") or t.get(f"{CE}section-titles.{s}")
         if v is None:
             print(f'{code}: no title for section "{s}"', file=sys.stderr)
         define("title", s, None if v is None else clean(v))
-    define("title", "about-me", clean(t.get(f"{T1}personal-information.about-me") or "About me"))
+    define("title", "about-me", clean(t.get("profile.personal-information.edit-form.personalDescription")
+                                      or t.get(f"{T1}personal-information.about-me") or "About me"))
+    for n in range(1, 9):
+        define("eqf", n, clean(t[f"global.esco.eqfs.{n}"]) if f"global.esco.eqfs.{n}" in t else None)
     define("title", "conference-seminar", clean(t.get("profile.conference-seminar.title") or "Conferences and seminars"))
     for k, v in t.items():
         m = re.fullmatch(r"job-opportunities\.job-details\.nace\.([A-U])", k)

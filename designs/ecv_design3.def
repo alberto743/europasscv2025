@@ -63,9 +63,9 @@
 \newcommand{\ecv@d@headergap}{22.3pt}
 
 % --- sections: a blue title and a rule below
-\renewcommand{\ecvsection}[1]{%
+\RenewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@d@afterentry\vspace{-9pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{30.4pt}\hrule height 0pt\nobreak\vspace{-5.4pt}\fi\global\ecv@firstentrytrue%
-    \noindent{\color{ecv@d@title}\ecv@section\bfseries\ecv@upper{#1}}\par\nopagebreak\vspace{-2.6pt}%
+    \noindent{\color{ecv@d@title}\ecv@section\bfseries\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\par\nopagebreak\vspace{-2.6pt}%
     \noindent{\color{ecv@d@rule}\rule{\linewidth}{0.75pt}}\par\nopagebreak\vspace{4.7pt}%
     \normalcolor\ecv@body\ignorespaces%
 }

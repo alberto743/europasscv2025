@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Sydafrika}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EQF nivå 1}
+\csdef{ecv@eqf@2}{EQF nivå 2}
+\csdef{ecv@eqf@3}{EQF nivå 3}
+\csdef{ecv@eqf@4}{EQF nivå 4}
+\csdef{ecv@eqf@5}{EQF nivå 5}
+\csdef{ecv@eqf@6}{EQF nivå 6}
+\csdef{ecv@eqf@7}{EQF nivå 7}
+\csdef{ecv@eqf@8}{EQF nivå 8}
 \csdef{ecv@label@address}{Adress}
 \csdef{ecv@label@authors}{Författare}
 \csdef{ecv@label@awarding-institution}{Utfärdande institution}
@@ -295,7 +303,7 @@
 \csdef{ecv@label@licence-motorbikes}{Motorcykel}
 \csdef{ecv@label@licence-others}{Annat}
 \csdef{ecv@label@licence-trucks}{Tung lastbil}
-\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@linkedin}{Linkedin}
 \csdef{ecv@label@links}{Länkar}
 \csdef{ecv@label@link}{Länk}
 \csdef{ecv@label@listening}{Hörförståelse}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Annat språk}
 \csdef{ecv@label@other}{Annat}
 \csdef{ecv@label@page}{Sida}
+\csdef{ecv@label@personal-website}{Webbplats}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -326,7 +335,7 @@
 \csdef{ecv@label@website}{Webbplats}
 \csdef{ecv@label@work}{Arbete}
 \csdef{ecv@label@writing}{Skriva}
-\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@label@youtube}{Youtube}
 \csdef{ecv@language@aen}{Armenian Sign Language}
 \csdef{ecv@language@alb}{albanska}
 \csdef{ecv@language@ara}{arabiska}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{sydafrikansk}
 \csdef{ecv@nationality@zm}{zambisk}
 \csdef{ecv@nationality@zw}{zimbabwisk}
-\csdef{ecv@title@about-me}{Mina uppgifter}
+\csdef{ecv@title@about-me}{Om mig}
 \csdef{ecv@title@certifications}{Intyg}
 \csdef{ecv@title@conference-seminar}{Konferenser och seminarier}
 \csdef{ecv@title@creative-works}{Kreativa verk}

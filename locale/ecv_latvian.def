@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Dienvidāfrika}
 \csdef{ecv@country@zm}{Zambija}
 \csdef{ecv@country@zw}{Zimbabve}
+\csdef{ecv@eqf@1}{EKI 1.līmenis}
+\csdef{ecv@eqf@2}{EKI 2.līmenis}
+\csdef{ecv@eqf@3}{EKI 3.līmenis}
+\csdef{ecv@eqf@4}{EKI 4.līmenis}
+\csdef{ecv@eqf@5}{EKI 5.līmenis}
+\csdef{ecv@eqf@6}{EKI 6.līmenis}
+\csdef{ecv@eqf@7}{EKI 7.līmenis}
+\csdef{ecv@eqf@8}{EKI 8.līmenis}
 \csdef{ecv@label@address}{Adrese}
 \csdef{ecv@label@authors}{Autori}
 \csdef{ecv@label@awarding-institution}{Piešķīrusī iestāde}
@@ -273,7 +281,7 @@
 \csdef{ecv@label@email}{E-pasta adrese}
 \csdef{ecv@label@eqf-level}{EKI līmenis}
 \csdef{ecv@label@eqf}{Līmenis Eiropas kvalifikāciju ietvarstruktūrā (EKI)}
-\csdef{ecv@label@facebook}{"Facebook”}
+\csdef{ecv@label@facebook}{\textquotedbl{}Facebook”}
 \csdef{ecv@label@field-of-study}{Mācību joma}
 \csdef{ecv@label@final-grade}{Iegūtais grāds}
 \csdef{ecv@label@gender-do_not_indicate}{Nenorādīt}
@@ -282,7 +290,7 @@
 \csdef{ecv@label@gender-other}{Cits}
 \csdef{ecv@label@gender}{Dzimums}
 \csdef{ecv@label@home}{Mājās}
-\csdef{ecv@label@instagram}{"Instagram"}
+\csdef{ecv@label@instagram}{\textquotedbl{}Instagram”}
 \csdef{ecv@label@journal}{Žurnāla nosaukums}
 \csdef{ecv@label@learning-blended}{Jaukta veida}
 \csdef{ecv@label@learning-hybrid}{Hibrīdmācības}
@@ -295,7 +303,7 @@
 \csdef{ecv@label@licence-motorbikes}{Motocikli}
 \csdef{ecv@label@licence-others}{Citi}
 \csdef{ecv@label@licence-trucks}{Kravas automobiļi}
-\csdef{ecv@label@linkedin}{"LinkedIn"}
+\csdef{ecv@label@linkedin}{\textquotedbl{}LinkedIn”}
 \csdef{ecv@label@links}{Saites}
 \csdef{ecv@label@link}{Saite}
 \csdef{ecv@label@listening}{Klausīšanās}
@@ -307,9 +315,10 @@
 \csdef{ecv@label@otherlanguages}{Cita(-s) valoda(-s)}
 \csdef{ecv@label@other}{Cita}
 \csdef{ecv@label@page}{Lapa}
+\csdef{ecv@label@personal-website}{Tīmekļvietne}
 \csdef{ecv@label@phone@alt}{Tālrunis}
 \csdef{ecv@label@phone}{Tālruņa numurs}
-\csdef{ecv@label@pinterest}{"Pinterest"}
+\csdef{ecv@label@pinterest}{\textquotedbl{}Pinterest\textquotedbl{}}
 \csdef{ecv@label@publisher}{Publicētājs}
 \csdef{ecv@label@reading}{Lasīšana}
 \csdef{ecv@label@referee-email}{E-pasts}
@@ -319,14 +328,14 @@
 \csdef{ecv@label@spokeninteraction}{Dialogs}
 \csdef{ecv@label@spokenproduction}{Monologs}
 \csdef{ecv@label@thesis}{Disertācija}
-\csdef{ecv@label@tumblr}{"Tumblr"}
-\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@tumblr}{\textquotedbl{}Tumblr\textquotedbl{}}
+\csdef{ecv@label@twitter}{\textquotedbl{}X”}
 \csdef{ecv@label@understanding}{Sapratne}
 \csdef{ecv@label@volume}{Sējums, numurs, lapas}
 \csdef{ecv@label@website}{Tīmekļvietne}
 \csdef{ecv@label@work}{Darbā}
 \csdef{ecv@label@writing}{Rakstīšana}
-\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@label@youtube}{\textquotedbl{}YouTube\textquotedbl{}}
 \csdef{ecv@language@aen}{armēņu zīmju valoda}
 \csdef{ecv@language@alb}{albāņu valoda}
 \csdef{ecv@language@ara}{arābu valoda}

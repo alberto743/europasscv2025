@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Afrique du Sud}
 \csdef{ecv@country@zm}{Zambie}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{Niveau 1 CEC}
+\csdef{ecv@eqf@2}{Niveau 2 CEC}
+\csdef{ecv@eqf@3}{Niveau 3 CEC}
+\csdef{ecv@eqf@4}{Niveau 4 CEC}
+\csdef{ecv@eqf@5}{Niveau 5 CEC}
+\csdef{ecv@eqf@6}{Niveau 6 CEC}
+\csdef{ecv@eqf@7}{Niveau 7 CEC}
+\csdef{ecv@eqf@8}{Niveau 8 CEC}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Auteurs}
 \csdef{ecv@label@awarding-institution}{Établissement qui a décerné le prix}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Autre(s) langue(s)}
 \csdef{ecv@label@other}{Autre}
 \csdef{ecv@label@page}{Page}
+\csdef{ecv@label@personal-website}{Site web}
 \csdef{ecv@label@phone@alt}{Téléphone}
 \csdef{ecv@label@phone}{Numéro de téléphone}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{Sud-africaine}
 \csdef{ecv@nationality@zm}{Zambienne}
 \csdef{ecv@nationality@zw}{Zimbabwéenne}
-\csdef{ecv@title@about-me}{Mes informations}
+\csdef{ecv@title@about-me}{Je me présente}
 \csdef{ecv@title@certifications}{Certifications}
 \csdef{ecv@title@conference-seminar}{Conférences et séminaires}
 \csdef{ecv@title@creative-works}{Œuvres créatives}

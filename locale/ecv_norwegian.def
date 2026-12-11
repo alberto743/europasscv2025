@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Sør-Afrika}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@eqf@1}{EQF nivå 1}
+\csdef{ecv@eqf@2}{EQF nivå 2}
+\csdef{ecv@eqf@3}{EQF nivå 3}
+\csdef{ecv@eqf@4}{EQF nivå 4}
+\csdef{ecv@eqf@5}{EQF nivå 5}
+\csdef{ecv@eqf@6}{EQF nivå 6}
+\csdef{ecv@eqf@7}{EQF nivå 7}
+\csdef{ecv@eqf@8}{EQF nivå 8}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Forfattere}
 \csdef{ecv@label@awarding-institution}{Lærestedet for prisen}
@@ -264,7 +272,7 @@
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Type kreditter}
 \csdef{ecv@label@credits}{Antall kreditter}
-\csdef{ecv@label@current}{Aktuell}
+\csdef{ecv@label@current}{Nåværende}
 \csdef{ecv@label@department@alt}{Navn på enheten eller avdelingen}
 \csdef{ecv@label@department}{Avdeling}
 \csdef{ecv@label@dob}{Fødselsdato}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Andre språk}
 \csdef{ecv@label@other}{Annet}
 \csdef{ecv@label@page}{Side}
+\csdef{ecv@label@personal-website}{Nettside}
 \csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{Sørafrikansk}
 \csdef{ecv@nationality@zm}{Zambisk}
 \csdef{ecv@nationality@zw}{Zimbabwisk}
-\csdef{ecv@title@about-me}{Om meg selv}
+\csdef{ecv@title@about-me}{Om meg}
 \csdef{ecv@title@certifications}{Sertifiseringer}
 \csdef{ecv@title@conference-seminar}{Konferanser og seminarer}
 \csdef{ecv@title@creative-works}{Kreative verk}

@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Južnoafrička Republika}
 \csdef{ecv@country@zm}{Zambia}
 \csdef{ecv@country@zw}{Zimbabve}
+\csdef{ecv@eqf@1}{razina 1 EKO-a}
+\csdef{ecv@eqf@2}{razina 2 EKO-a}
+\csdef{ecv@eqf@3}{razina 3 EKO-a}
+\csdef{ecv@eqf@4}{razina 4 EKO-a}
+\csdef{ecv@eqf@5}{razina 5 EKO-a}
+\csdef{ecv@eqf@6}{razina 6 EKO-a}
+\csdef{ecv@eqf@7}{razina 7 EKO-a}
+\csdef{ecv@eqf@8}{razina 8 EKO-a}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autori}
 \csdef{ecv@label@awarding-institution}{Ustanova koja je dodijelila kvalifikaciju}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Drugi jezici}
 \csdef{ecv@label@other}{Ostalo}
 \csdef{ecv@label@page}{Stranica}
+\csdef{ecv@label@personal-website}{Internetska stranica}
 \csdef{ecv@label@phone@alt}{Telefonski broj}
 \csdef{ecv@label@phone}{Telefonski broj}
 \csdef{ecv@label@pinterest}{Pinterest}

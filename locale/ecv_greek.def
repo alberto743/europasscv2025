@@ -253,6 +253,14 @@
 \csdef{ecv@country@za}{Νότια Αφρική}
 \csdef{ecv@country@zm}{Ζάμπια}
 \csdef{ecv@country@zw}{Ζιμπάμπουε}
+\csdef{ecv@eqf@1}{ΕΠΠ επίπεδο 1}
+\csdef{ecv@eqf@2}{ΕΠΠ επίπεδο 2}
+\csdef{ecv@eqf@3}{ΕΠΠ επίπεδο 3}
+\csdef{ecv@eqf@4}{ΕΠΠ επίπεδο 4}
+\csdef{ecv@eqf@5}{ΕΠΠ επίπεδο 5}
+\csdef{ecv@eqf@6}{ΕΠΠ επίπεδο 6}
+\csdef{ecv@eqf@7}{ΕΠΠ επίπεδο 7}
+\csdef{ecv@eqf@8}{ΕΠΠ επίπεδο 8}
 \csdef{ecv@label@address}{Διεύθυνση}
 \csdef{ecv@label@authors}{Συγγραφείς}
 \csdef{ecv@label@awarding-institution}{Ίδρυμα απονομής διπλώματος}
@@ -264,7 +272,7 @@
 \csdef{ecv@label@country}{Χώρα}
 \csdef{ecv@label@credit-type}{Είδος διδακτικών μονάδων}
 \csdef{ecv@label@credits}{Αριθμός διδακτικών μονάδων}
-\csdef{ecv@label@current}{Τρέχοντα/ισχύοντα δημιουργικά έργα}
+\csdef{ecv@label@current}{Τρέχουσα}
 \csdef{ecv@label@department@alt}{Όνομα μονάδας ή τμήματος}
 \csdef{ecv@label@department}{Τμήμα}
 \csdef{ecv@label@dob}{Ημερομηνία γέννησης}
@@ -297,7 +305,7 @@
 \csdef{ecv@label@licence-trucks}{Φορτηγά}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Σύνδεσμοι}
-\csdef{ecv@label@link}{Σύνδεσμος}
+\csdef{ecv@label@link}{Link}
 \csdef{ecv@label@listening}{Ακρόαση}
 \csdef{ecv@label@mobile}{Κινητό τηλέφωνο}
 \csdef{ecv@label@mode-of-learning}{Τρόπος μάθησης}
@@ -307,6 +315,7 @@
 \csdef{ecv@label@otherlanguages}{Άλλη/-ες γλώσσα/-ες}
 \csdef{ecv@label@other}{Άλλο}
 \csdef{ecv@label@page}{Σελίδα}
+\csdef{ecv@label@personal-website}{Ιστότοπος}
 \csdef{ecv@label@phone@alt}{Τηλέφωνο}
 \csdef{ecv@label@phone}{Αριθμός τηλεφώνου}
 \csdef{ecv@label@pinterest}{Pinterest}
@@ -670,7 +679,7 @@
 \csdef{ecv@nationality@za}{Νοτιοαφρικανική}
 \csdef{ecv@nationality@zm}{Ζάμπιας}
 \csdef{ecv@nationality@zw}{από τη Ζιμπάμπουε}
-\csdef{ecv@title@about-me}{Σχετικά με εμένα}
+\csdef{ecv@title@about-me}{Λίγα λόγια για μένα}
 \csdef{ecv@title@certifications}{Πιστοποιήσεις}
 \csdef{ecv@title@conference-seminar}{Συνέδρια και σεμινάρια}
 \csdef{ecv@title@creative-works}{Δημιουργικά έργα}
