@@ -1,29 +1,676 @@
 % ecv_romanian.def
-% Romanian language definition for europasscv2025
+% Romanian language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
 %
-% Based on ecv_english.def / ecv_italian.def from the europasscv2025 package.
 % This work may be distributed and/or modified under the conditions of
 % the LaTeX Project Public License, either version 1.3 of this license
 % or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
 %
-\ProvidesFile{ecv_romanian.def}[2026-06-29 europasscv2025 Romanian language definition]
+\ProvidesFile{ecv_romanian.def}[Europass labels in romanian]
 %
-\def\ecv@label@dob{Data nașterii}
-\def\ecv@label@gender{Gen}
-\def\ecv@label@nationality{Cetățenie}
-\def\ecv@label@phone{Număr de telefon}
-\def\ecv@label@email{E-mail}
-\def\ecv@label@website{Site de internet}
-\def\ecv@label@address{Adresă}
-\def\ecv@label@home{Acasă}
-\def\ecv@label@mobile{Mobil}
-\def\ecv@label@mothertongue{Limbă(i) maternă(e)}
-\def\ecv@label@understanding{Comprehensiune}
-\def\ecv@label@speaking{Vorbit}
-\def\ecv@label@writing{Scris}
-\def\ecv@label@listening{Comprehensiune orală}
-\def\ecv@label@reading{Citit}
-\def\ecv@label@spokenproduction{Producerea de mesaje orale}
-\def\ecv@label@spokeninteraction{Conversație}
-\def\ecv@label@cefrlevels{Niveluri: A1 și A2: Utilizator de bază - B1 și B2: Utilizator independent - C1 și C2: Utilizator experimentat}
-\def\ecv@label@drivinglicence{Permis de conducere}
+\csdef{ecv@country@ac}{Sfânta Elena,}
+\csdef{ecv@country@ad}{Andorra}
+\csdef{ecv@country@ae}{Emiratele Arabe Unite}
+\csdef{ecv@country@af}{Afganistan}
+\csdef{ecv@country@ag}{Antigua şi Barbuda}
+\csdef{ecv@country@ai}{Anguilla}
+\csdef{ecv@country@al}{Albania}
+\csdef{ecv@country@am}{Armenia}
+\csdef{ecv@country@ao}{Angola}
+\csdef{ecv@country@ar}{Argentina}
+\csdef{ecv@country@as}{Samoa Americană}
+\csdef{ecv@country@at}{Austria}
+\csdef{ecv@country@au}{Australia}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{Azerbaidjan}
+\csdef{ecv@country@ba}{Bosnia şi Herţegovina}
+\csdef{ecv@country@bb}{Barbados}
+\csdef{ecv@country@bd}{Bangladesh}
+\csdef{ecv@country@be}{Belgia}
+\csdef{ecv@country@bf}{Burkina Faso}
+\csdef{ecv@country@bg}{Bulgaria}
+\csdef{ecv@country@bh}{Bahrain}
+\csdef{ecv@country@bi}{Burundi}
+\csdef{ecv@country@bj}{Benin}
+\csdef{ecv@country@bl}{Saint-Barthélemy}
+\csdef{ecv@country@bm}{Bermuda}
+\csdef{ecv@country@bn}{Brunei}
+\csdef{ecv@country@bo}{Bolivia}
+\csdef{ecv@country@bq}{Bonaire, Sint Eustatius şi Saba}
+\csdef{ecv@country@br}{Brazilia}
+\csdef{ecv@country@bs}{Bahamas}
+\csdef{ecv@country@bt}{Bhutan}
+\csdef{ecv@country@bw}{Botswana}
+\csdef{ecv@country@by}{Belarus}
+\csdef{ecv@country@bz}{Belize}
+\csdef{ecv@country@ca}{Canada}
+\csdef{ecv@country@cd}{Republica Democratică Congo}
+\csdef{ecv@country@cf}{Republica Centrafricană}
+\csdef{ecv@country@cg}{Congo}
+\csdef{ecv@country@ch}{Elveţia}
+\csdef{ecv@country@ci}{Côte d’Ivoire}
+\csdef{ecv@country@ck}{Insulele Cook}
+\csdef{ecv@country@cl}{Chile}
+\csdef{ecv@country@cm}{Camerun}
+\csdef{ecv@country@cn}{China}
+\csdef{ecv@country@co}{Columbia}
+\csdef{ecv@country@cr}{Costa Rica}
+\csdef{ecv@country@cu}{Cuba}
+\csdef{ecv@country@cv}{Capul Verde}
+\csdef{ecv@country@cw}{Curaçao}
+\csdef{ecv@country@cy}{Cipru}
+\csdef{ecv@country@cz}{Cehia}
+\csdef{ecv@country@de}{Germania}
+\csdef{ecv@country@dj}{Djibouti}
+\csdef{ecv@country@dk}{Danemarca}
+\csdef{ecv@country@dm}{Dominica}
+\csdef{ecv@country@do}{Republica Dominicană}
+\csdef{ecv@country@dz}{Algeria}
+\csdef{ecv@country@ec}{Ecuador}
+\csdef{ecv@country@ee}{Estonia}
+\csdef{ecv@country@eg}{Egipt}
+\csdef{ecv@country@el}{Grecia}
+\csdef{ecv@country@er}{Eritreea}
+\csdef{ecv@country@es}{Spania}
+\csdef{ecv@country@et}{Etiopia}
+\csdef{ecv@country@eu}{Uniunea Europeană}
+\csdef{ecv@country@fi}{Finlanda}
+\csdef{ecv@country@fj}{Fiji}
+\csdef{ecv@country@fk}{Insulele Falkland}
+\csdef{ecv@country@fm}{Micronezia}
+\csdef{ecv@country@fo}{Insulele Feroe}
+\csdef{ecv@country@fr}{Franţa}
+\csdef{ecv@country@ga}{Gabon}
+\csdef{ecv@country@gd}{Grenada}
+\csdef{ecv@country@ge}{Georgia}
+\csdef{ecv@country@gf}{Guyana Franceză}
+\csdef{ecv@country@gh}{Ghana}
+\csdef{ecv@country@gi}{Gibraltar}
+\csdef{ecv@country@gl}{Groenlanda}
+\csdef{ecv@country@gm}{Gambia}
+\csdef{ecv@country@gn}{Guineea}
+\csdef{ecv@country@gp}{Guadelupa}
+\csdef{ecv@country@gq}{Guineea Ecuatorială}
+\csdef{ecv@country@gr}{Grecia}
+\csdef{ecv@country@gt}{Guatemala}
+\csdef{ecv@country@gu}{Guam}
+\csdef{ecv@country@gw}{Guineea-Bissau}
+\csdef{ecv@country@gy}{Guyana}
+\csdef{ecv@country@hk}{Hong Kong}
+\csdef{ecv@country@hn}{Honduras}
+\csdef{ecv@country@hr}{Croaţia}
+\csdef{ecv@country@ht}{Haiti}
+\csdef{ecv@country@hu}{Ungaria}
+\csdef{ecv@country@id}{Indonezia}
+\csdef{ecv@country@ie}{Irlanda}
+\csdef{ecv@country@il}{Israel}
+\csdef{ecv@country@in}{India}
+\csdef{ecv@country@io}{Teritoriul Britanic din Oceanul Indian}
+\csdef{ecv@country@iq}{Irak}
+\csdef{ecv@country@ir}{Iran}
+\csdef{ecv@country@is}{Islanda}
+\csdef{ecv@country@it}{Italia}
+\csdef{ecv@country@jm}{Jamaica}
+\csdef{ecv@country@jo}{Iordania}
+\csdef{ecv@country@jp}{Japonia}
+\csdef{ecv@country@ke}{Kenya}
+\csdef{ecv@country@kg}{Kârgâzstan}
+\csdef{ecv@country@kh}{Cambodgia}
+\csdef{ecv@country@ki}{Kiribati}
+\csdef{ecv@country@km}{Comore}
+\csdef{ecv@country@kn}{Saint Kitts şi Nevis}
+\csdef{ecv@country@kp}{Coreea de Nord}
+\csdef{ecv@country@kr}{Coreea de Sud}
+\csdef{ecv@country@kw}{Kuweit}
+\csdef{ecv@country@ky}{Insulele Cayman}
+\csdef{ecv@country@kz}{Kazahstan}
+\csdef{ecv@country@la}{Laos}
+\csdef{ecv@country@lb}{Liban}
+\csdef{ecv@country@lc}{Saint Lucia}
+\csdef{ecv@country@li}{Liechtenstein}
+\csdef{ecv@country@lk}{Sri Lanka}
+\csdef{ecv@country@lr}{Liberia}
+\csdef{ecv@country@ls}{Lesotho}
+\csdef{ecv@country@lt}{Lituania}
+\csdef{ecv@country@lu}{Luxemburg}
+\csdef{ecv@country@lv}{Letonia}
+\csdef{ecv@country@ly}{Libia}
+\csdef{ecv@country@ma}{Maroc}
+\csdef{ecv@country@mc}{Monaco}
+\csdef{ecv@country@md}{Moldova}
+\csdef{ecv@country@me}{Muntenegru}
+\csdef{ecv@country@mf}{Sint-Maarten}
+\csdef{ecv@country@mg}{Madagascar}
+\csdef{ecv@country@mh}{Insulele Marshall}
+\csdef{ecv@country@mk}{Macedonia de Nord}
+\csdef{ecv@country@ml}{Mali}
+\csdef{ecv@country@mm}{Myanmar/Birmania}
+\csdef{ecv@country@mn}{Mongolia}
+\csdef{ecv@country@mo}{Macao}
+\csdef{ecv@country@mp}{Insulele Mariane de Nord}
+\csdef{ecv@country@mq}{Martinica}
+\csdef{ecv@country@mr}{Mauritania}
+\csdef{ecv@country@ms}{Montserrat}
+\csdef{ecv@country@mt}{Malta}
+\csdef{ecv@country@mu}{Mauritius}
+\csdef{ecv@country@mv}{Maldive}
+\csdef{ecv@country@mw}{Malawi}
+\csdef{ecv@country@mx}{Mexic}
+\csdef{ecv@country@my}{Malaysia}
+\csdef{ecv@country@mz}{Mozambic}
+\csdef{ecv@country@na}{Namibia}
+\csdef{ecv@country@nc}{Noua Caledonie}
+\csdef{ecv@country@ne}{Niger}
+\csdef{ecv@country@ng}{Nigeria}
+\csdef{ecv@country@ni}{Nicaragua}
+\csdef{ecv@country@nl}{Ţările de Jos}
+\csdef{ecv@country@no}{Norvegia}
+\csdef{ecv@country@np}{Nepal}
+\csdef{ecv@country@nr}{Nauru}
+\csdef{ecv@country@ns}{Nu se specifică}
+\csdef{ecv@country@nu}{Niue}
+\csdef{ecv@country@nz}{Noua Zeelandă}
+\csdef{ecv@country@om}{Oman}
+\csdef{ecv@country@pa}{Panama}
+\csdef{ecv@country@pe}{Peru}
+\csdef{ecv@country@pf}{Polinezia Franceză}
+\csdef{ecv@country@pg}{Papua-Noua Guinee}
+\csdef{ecv@country@ph}{Filipine}
+\csdef{ecv@country@pk}{Pakistan}
+\csdef{ecv@country@pl}{Polonia}
+\csdef{ecv@country@pm}{Saint Pierre şi Miquelon}
+\csdef{ecv@country@pr}{Puerto Rico}
+\csdef{ecv@country@ps}{Teritoriile Autonome Palestiniene}
+\csdef{ecv@country@pt}{Portugalia}
+\csdef{ecv@country@pw}{Palau}
+\csdef{ecv@country@py}{Paraguay}
+\csdef{ecv@country@qa}{Qatar}
+\csdef{ecv@country@re}{Réunion}
+\csdef{ecv@country@ro}{România}
+\csdef{ecv@country@rs}{Serbia}
+\csdef{ecv@country@ru}{Rusia}
+\csdef{ecv@country@rw}{Rwanda}
+\csdef{ecv@country@sa}{Arabia Saudită}
+\csdef{ecv@country@sb}{Insulele Solomon}
+\csdef{ecv@country@sc}{Seychelles}
+\csdef{ecv@country@sd}{Sudan}
+\csdef{ecv@country@se}{Suedia}
+\csdef{ecv@country@sg}{Singapore}
+\csdef{ecv@country@sh}{Ascension și Tristan da Cunha}
+\csdef{ecv@country@si}{Slovenia}
+\csdef{ecv@country@sk}{Slovacia}
+\csdef{ecv@country@sl}{Sierra Leone}
+\csdef{ecv@country@sm}{San Marino}
+\csdef{ecv@country@sn}{Senegal}
+\csdef{ecv@country@so}{Somalia}
+\csdef{ecv@country@sr}{Suriname}
+\csdef{ecv@country@ss}{Sudanul de Sud}
+\csdef{ecv@country@st}{São Tomé şi Principe}
+\csdef{ecv@country@sv}{El Salvador}
+\csdef{ecv@country@sx}{Sint-Maarten}
+\csdef{ecv@country@sy}{Siria}
+\csdef{ecv@country@sz}{Eswatini}
+\csdef{ecv@country@tc}{Insulele Turks şi Caicos}
+\csdef{ecv@country@td}{Ciad}
+\csdef{ecv@country@tf}{Teritoriile Australe și Antarctice Franceze}
+\csdef{ecv@country@tg}{Togo}
+\csdef{ecv@country@th}{Thailanda}
+\csdef{ecv@country@tj}{Tadjikistan}
+\csdef{ecv@country@tk}{Tokelau}
+\csdef{ecv@country@tl}{Timorul de Est}
+\csdef{ecv@country@tm}{Turkmenistan}
+\csdef{ecv@country@tn}{Tunisia}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{Turcia}
+\csdef{ecv@country@tt}{Trinidad şi Tobago}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{Taiwan}
+\csdef{ecv@country@tz}{Tanzania}
+\csdef{ecv@country@ua}{Ucraina}
+\csdef{ecv@country@ug}{Uganda}
+\csdef{ecv@country@uk}{Regatul Unit}
+\csdef{ecv@country@us}{Statele Unite}
+\csdef{ecv@country@uy}{Uruguay}
+\csdef{ecv@country@uz}{Uzbekistan}
+\csdef{ecv@country@va}{Cetatea Vaticanului}
+\csdef{ecv@country@vc}{Saint Vincent și Grenadinele}
+\csdef{ecv@country@ve}{Venezuela}
+\csdef{ecv@country@vg}{Insulele Virgine Britanice}
+\csdef{ecv@country@vi}{Insulele Virgine Americane}
+\csdef{ecv@country@vn}{Vietnam}
+\csdef{ecv@country@vu}{Vanuatu}
+\csdef{ecv@country@wf}{Wallis şi Futuna}
+\csdef{ecv@country@ws}{Samoa}
+\csdef{ecv@country@xk}{Kosovo}
+\csdef{ecv@country@ye}{Yemen}
+\csdef{ecv@country@yt}{Mayotte}
+\csdef{ecv@country@za}{Africa de Sud}
+\csdef{ecv@country@zm}{Zambia}
+\csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@label@address}{Adresă}
+\csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@business-sector}{Întreprindere sau sector de activitate}
+\csdef{ecv@label@cefrlevels}{Niveluri: A1 și A2 Utilizator de bază B1 și B2 Utilizator independent C1 și C2 Utilizator experimentat}
+\csdef{ecv@label@credit-type}{Tip de credite}
+\csdef{ecv@label@credits}{Număr de credite}
+\csdef{ecv@label@current}{Prezent}
+\csdef{ecv@label@department}{Departament}
+\csdef{ecv@label@dob}{Data nașterii}
+\csdef{ecv@label@drivinglicence}{Permis de conducere}
+\csdef{ecv@label@email}{E-mail}
+\csdef{ecv@label@eqf-level}{Nivel CEC}
+\csdef{ecv@label@eqf}{Nivelul CEC}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Domeniu de studiu}
+\csdef{ecv@label@final-grade}{Diplomă finală}
+\csdef{ecv@label@gender-do_not_indicate}{Nu indicaţi}
+\csdef{ecv@label@gender-female}{Feminin}
+\csdef{ecv@label@gender-male}{Masculin}
+\csdef{ecv@label@gender-other}{Altă variantă}
+\csdef{ecv@label@gender}{Gen}
+\csdef{ecv@label@home}{Acasă}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Denumirea publicației/conferinței}
+\csdef{ecv@label@learning-blended}{Mixt}
+\csdef{ecv@label@learning-hybrid}{Hibrid}
+\csdef{ecv@label@learning-online}{Online}
+\csdef{ecv@label@learning-presential}{Cu prezență fizică la sala de curs}
+\csdef{ecv@label@learning-projectbased}{Pe bază de proiect}
+\csdef{ecv@label@learning-researchlabbased}{Pe bază de cercetare de laborator}
+\csdef{ecv@label@learning-workbased}{Bazat pe muncă}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Linkuri}
+\csdef{ecv@label@link}{Link}
+\csdef{ecv@label@listening}{Comprehensiune orală}
+\csdef{ecv@label@mobile}{Număr de telefon mobil}
+\csdef{ecv@label@mode-of-learning}{Modul de învățare}
+\csdef{ecv@label@mothertongue}{Limbă(i) maternă(e)}
+\csdef{ecv@label@nationality}{Cetățenie}
+\csdef{ecv@label@otherlanguages}{Altă limbă (Alte limbi)}
+\csdef{ecv@label@other}{Altă variantă}
+\csdef{ecv@label@page}{Pagina}
+\csdef{ecv@label@phone}{Număr de telefon}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Editor}
+\csdef{ecv@label@reading}{Citit}
+\csdef{ecv@label@referee-email}{E-mail}
+\csdef{ecv@label@referee-phone}{Telefon}
+\csdef{ecv@label@reference}{Referință}
+\csdef{ecv@label@speaking}{Vorbit}
+\csdef{ecv@label@spokeninteraction}{Conversație}
+\csdef{ecv@label@spokenproduction}{Producerea de mesaje orale}
+\csdef{ecv@label@thesis}{Lucrare de diplomă}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Comprehensiune}
+\csdef{ecv@label@volume}{Volum, număr, pagini}
+\csdef{ecv@label@website}{Site de internet}
+\csdef{ecv@label@work}{Muncă}
+\csdef{ecv@label@writing}{Scris}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{Armenian Sign Language}
+\csdef{ecv@language@alb}{albaneză}
+\csdef{ecv@language@ara}{arabă}
+\csdef{ecv@language@arm}{armeană}
+\csdef{ecv@language@aze}{azeră}
+\csdef{ecv@language@baq}{bască}
+\csdef{ecv@language@bel}{bielorusă}
+\csdef{ecv@language@ben}{bengaleză}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{bosniacă}
+\csdef{ecv@language@bqn}{Bulgarian Sign Language}
+\csdef{ecv@language@bul}{bulgară}
+\csdef{ecv@language@cat}{catalană}
+\csdef{ecv@language@chi}{chineză}
+\csdef{ecv@language@cnr}{muntenegreană}
+\csdef{ecv@language@csc}{Catalan Sign Language}
+\csdef{ecv@language@cse}{Czech Sign Language}
+\csdef{ecv@language@csl}{Chinese Sign Language}
+\csdef{ecv@language@csq}{Croatian Sign Language}
+\csdef{ecv@language@cze}{cehă}
+\csdef{ecv@language@dan}{daneză}
+\csdef{ecv@language@dse}{Dutch Sign Language}
+\csdef{ecv@language@dsl}{Danish Sign Language}
+\csdef{ecv@language@dut}{neerlandeză}
+\csdef{ecv@language@eng}{engleză}
+\csdef{ecv@language@eso}{Estonian Sign Language}
+\csdef{ecv@language@est}{estonă}
+\csdef{ecv@language@fin}{finlandeză}
+\csdef{ecv@language@fre}{franceză}
+\csdef{ecv@language@fse}{Finnish Sign Language}
+\csdef{ecv@language@fsl}{French Sign Language}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{georgiană}
+\csdef{ecv@language@ger}{germană}
+\csdef{ecv@language@gle}{irlandeză}
+\csdef{ecv@language@glg}{galiciană}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{greacă}
+\csdef{ecv@language@gsg}{German Sign Language}
+\csdef{ecv@language@gss}{Greek Sign Language}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{ebraică}
+\csdef{ecv@language@hin}{hindi}
+\csdef{ecv@language@hrv}{croată}
+\csdef{ecv@language@hsh}{Hungarian Sign Language}
+\csdef{ecv@language@hun}{maghiară}
+\csdef{ecv@language@ice}{islandeză}
+\csdef{ecv@language@icl}{Icelandic Sign Language}
+\csdef{ecv@language@ise}{Italian Sign Language}
+\csdef{ecv@language@isg}{Irish Sign Language}
+\csdef{ecv@language@ita}{italiană}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{japoneză}
+\csdef{ecv@language@jsl}{Japanese Sign Language}
+\csdef{ecv@language@kaz}{kazahă}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{coreeană}
+\csdef{ecv@language@kur}{kurdă}
+\csdef{ecv@language@kvk}{Korean Sign Language}
+\csdef{ecv@language@lat}{latină}
+\csdef{ecv@language@lav}{letonă}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{lituaniană}
+\csdef{ecv@language@lls}{Lithuanian Sign Language}
+\csdef{ecv@language@lsl}{Latvian Sign Language}
+\csdef{ecv@language@ltz}{luxemburgheză}
+\csdef{ecv@language@mac}{macedoneană}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{malaeză}
+\csdef{ecv@language@mdl}{Maltese Sign Language}
+\csdef{ecv@language@mlt}{malteză}
+\csdef{ecv@language@nor}{norvegiană}
+\csdef{ecv@language@nsl}{Norwegian Sign Language}
+\csdef{ecv@language@oci}{occitană}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{persană}
+\csdef{ecv@language@pol}{polonă}
+\csdef{ecv@language@por}{portugheză}
+\csdef{ecv@language@psc}{Persian Sign Language}
+\csdef{ecv@language@pso}{Polish Sign Language}
+\csdef{ecv@language@psr}{Portuguese Sign Language}
+\csdef{ecv@language@rms}{limba semnelor românești}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{Russian Sign Language}
+\csdef{ecv@language@rum}{română}
+\csdef{ecv@language@rus}{rusă}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{slovacă}
+\csdef{ecv@language@slv}{slovenă}
+\csdef{ecv@language@spa}{spaniolă}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{sârbă}
+\csdef{ecv@language@ssp}{Spanish Sign Language}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{Slovakian Sign Language}
+\csdef{ecv@language@swe}{suedeză}
+\csdef{ecv@language@swl}{Swedish Sign Language}
+\csdef{ecv@language@tam}{tamilă}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{Turkish Sign Language}
+\csdef{ecv@language@tur}{turcă}
+\csdef{ecv@language@ukl}{Ukrainian Sign Language}
+\csdef{ecv@language@ukr}{ucraineană}
+\csdef{ecv@language@urd}{urdu}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{vietnameză}
+\csdef{ecv@language@wel}{galeză}
+\csdef{ecv@language@wln}{valonă}
+\csdef{ecv@language@xml}{Malaysian Sign Language}
+\csdef{ecv@language@yid}{idiş}
+\csdef{ecv@nace@A}{Agricultură, silvicultură şi pescuit}
+\csdef{ecv@nace@B}{Industria extractivă şi exploatarea în cariere}
+\csdef{ecv@nace@C}{Industria prelucrătoare}
+\csdef{ecv@nace@D}{Furnizarea energiei electrice, gazelor naturale, aburului şi aerului condiţionat}
+\csdef{ecv@nace@E}{Furnizarea apei; lucrări de canalizare, activităţi de gestionare a deşeurilor şi de depoluare}
+\csdef{ecv@nace@F}{Construcţii}
+\csdef{ecv@nace@G}{Comerţul Cu Ridicata Şi Cu Amănuntul; Repararea Autovehiculelor Şi Motocicletelor}
+\csdef{ecv@nace@H}{Transport și stocare}
+\csdef{ecv@nace@I}{Servicii de cazare şi restaurante}
+\csdef{ecv@nace@J}{Informare şi comunicatii}
+\csdef{ecv@nace@K}{Activităţi financiare şi de asigurări}
+\csdef{ecv@nace@L}{Activităţi imobiliare}
+\csdef{ecv@nace@M}{Activităţi specializate, ştiinţifice şi tehnice}
+\csdef{ecv@nace@N}{Servicii administrative şi activităti de sprijin}
+\csdef{ecv@nace@O}{Administratie publică şi apărare; asigurări sociale obligatorii}
+\csdef{ecv@nace@P}{Învățământ}
+\csdef{ecv@nace@Q}{Activităţi privind sănătatea umană şi asistenţa socială}
+\csdef{ecv@nace@R}{Arte, spectacole şi activități recreative}
+\csdef{ecv@nace@S}{Alte activități de servicii}
+\csdef{ecv@nace@T}{Activități ale gospodăriilor în calitate de angajatori; activități nediferențiate de producere de bunuri și de prestări de servicii pentru uzul propriu}
+\csdef{ecv@nace@U}{Activităţi ale organizaţiilor śi organismelor extrateritoriale}
+\csdef{ecv@nationality@ad}{andorrană}
+\csdef{ecv@nationality@ae}{din Emiratele Arabe Unite}
+\csdef{ecv@nationality@af}{afgană}
+\csdef{ecv@nationality@ag}{din Antigua şi Barbuda}
+\csdef{ecv@nationality@al}{albaneză}
+\csdef{ecv@nationality@am}{armeană}
+\csdef{ecv@nationality@ao}{angoleză}
+\csdef{ecv@nationality@ar}{argentiniană}
+\csdef{ecv@nationality@at}{austriacă}
+\csdef{ecv@nationality@au}{australiană}
+\csdef{ecv@nationality@aw}{Aruba}
+\csdef{ecv@nationality@az}{azerbaidjană}
+\csdef{ecv@nationality@ba}{bosniacă}
+\csdef{ecv@nationality@bb}{din Barbados}
+\csdef{ecv@nationality@bd}{bengaleză}
+\csdef{ecv@nationality@be}{belgiană}
+\csdef{ecv@nationality@bf}{din Burkina Faso}
+\csdef{ecv@nationality@bg}{bulgară}
+\csdef{ecv@nationality@bh}{din Bahrain}
+\csdef{ecv@nationality@bi}{burundeză}
+\csdef{ecv@nationality@bj}{benineză}
+\csdef{ecv@nationality@bl}{Saint-Barthélemy}
+\csdef{ecv@nationality@bn}{din Brunei}
+\csdef{ecv@nationality@bo}{boliviană}
+\csdef{ecv@nationality@bq}{Bonaire}
+\csdef{ecv@nationality@br}{braziliană}
+\csdef{ecv@nationality@bs}{din Bahamas}
+\csdef{ecv@nationality@bt}{bhutaneză}
+\csdef{ecv@nationality@bw}{botswaniană}
+\csdef{ecv@nationality@by}{belarusă}
+\csdef{ecv@nationality@bz}{beliziană}
+\csdef{ecv@nationality@ca}{canadiană}
+\csdef{ecv@nationality@cd}{congoleză (Republica Democrată Congo)}
+\csdef{ecv@nationality@cf}{centrafricană}
+\csdef{ecv@nationality@cg}{congoleză (Republica Congo)}
+\csdef{ecv@nationality@ch}{elveţiană}
+\csdef{ecv@nationality@ci}{ivoriană}
+\csdef{ecv@nationality@cl}{chiliană}
+\csdef{ecv@nationality@cm}{cameruneză}
+\csdef{ecv@nationality@cn}{chineză}
+\csdef{ecv@nationality@co}{columbiană}
+\csdef{ecv@nationality@cr}{costaricană}
+\csdef{ecv@nationality@cu}{cubaneză}
+\csdef{ecv@nationality@cv}{din Capul Verde}
+\csdef{ecv@nationality@cw}{Curaçao}
+\csdef{ecv@nationality@cy}{cipriotă}
+\csdef{ecv@nationality@cz}{cehă}
+\csdef{ecv@nationality@de}{germană}
+\csdef{ecv@nationality@dj}{din Djibouti}
+\csdef{ecv@nationality@dk}{daneză}
+\csdef{ecv@nationality@dm}{dominicană (Dominica)}
+\csdef{ecv@nationality@do}{dominicană (Republica Dominicană)}
+\csdef{ecv@nationality@dz}{algeriană}
+\csdef{ecv@nationality@ec}{ecuadoriană}
+\csdef{ecv@nationality@ee}{estoniană}
+\csdef{ecv@nationality@eg}{egipteană}
+\csdef{ecv@nationality@el}{greacă}
+\csdef{ecv@nationality@er}{eritreeană}
+\csdef{ecv@nationality@es}{spaniolă}
+\csdef{ecv@nationality@et}{etiopiană}
+\csdef{ecv@nationality@fi}{finlandeză}
+\csdef{ecv@nationality@fj}{fijiană}
+\csdef{ecv@nationality@fm}{microneziană}
+\csdef{ecv@nationality@fr}{franceză}
+\csdef{ecv@nationality@ga}{gaboneză}
+\csdef{ecv@nationality@gd}{din Grenada}
+\csdef{ecv@nationality@ge}{georgiană}
+\csdef{ecv@nationality@gh}{ghaneză}
+\csdef{ecv@nationality@gi}{Britanică (Gibraltar)}
+\csdef{ecv@nationality@gl}{groenlandeză}
+\csdef{ecv@nationality@gm}{gambiană}
+\csdef{ecv@nationality@gn}{guineeană (Guineea)}
+\csdef{ecv@nationality@gq}{guineeană (Guineea Ecuatorială)}
+\csdef{ecv@nationality@gt}{guatemaleză}
+\csdef{ecv@nationality@gw}{guineeană (Guineea Bissau)}
+\csdef{ecv@nationality@gy}{guyaneză}
+\csdef{ecv@nationality@hn}{honduriană}
+\csdef{ecv@nationality@hr}{croată}
+\csdef{ecv@nationality@ht}{haitiană}
+\csdef{ecv@nationality@hu}{maghiară}
+\csdef{ecv@nationality@id}{indoneziană}
+\csdef{ecv@nationality@ie}{irlandeză}
+\csdef{ecv@nationality@il}{israeliană}
+\csdef{ecv@nationality@in}{indiană}
+\csdef{ecv@nationality@iq}{iraniană}
+\csdef{ecv@nationality@ir}{irakiană}
+\csdef{ecv@nationality@is}{islandeză}
+\csdef{ecv@nationality@it}{italiană}
+\csdef{ecv@nationality@jm}{jamaicană}
+\csdef{ecv@nationality@jo}{iordaniană}
+\csdef{ecv@nationality@jp}{japoneză}
+\csdef{ecv@nationality@ke}{kenyană}
+\csdef{ecv@nationality@kg}{kârgâză}
+\csdef{ecv@nationality@kh}{cambodgiană}
+\csdef{ecv@nationality@ki}{din Kiribati}
+\csdef{ecv@nationality@km}{din Comore}
+\csdef{ecv@nationality@kn}{din Sfântul Kitts şi Nevis}
+\csdef{ecv@nationality@kp}{nord-coreeană (Republica Populară Democrată Coreeană)}
+\csdef{ecv@nationality@kr}{sud-coreeană (Republica Coreea)}
+\csdef{ecv@nationality@kw}{kuweitiană}
+\csdef{ecv@nationality@kz}{kazahă}
+\csdef{ecv@nationality@la}{laoţiană}
+\csdef{ecv@nationality@lb}{libaneză}
+\csdef{ecv@nationality@lc}{din Sfânta Lucia}
+\csdef{ecv@nationality@li}{din Liechtenstein}
+\csdef{ecv@nationality@lk}{din Sri Lanka}
+\csdef{ecv@nationality@lr}{liberiană}
+\csdef{ecv@nationality@ls}{din Lesotho}
+\csdef{ecv@nationality@lt}{lituaniană}
+\csdef{ecv@nationality@lu}{luxemburgheză}
+\csdef{ecv@nationality@lv}{letonă}
+\csdef{ecv@nationality@ly}{libiană}
+\csdef{ecv@nationality@ma}{marocană}
+\csdef{ecv@nationality@mc}{monegască}
+\csdef{ecv@nationality@md}{moldoveană}
+\csdef{ecv@nationality@me}{muntenegreană}
+\csdef{ecv@nationality@mg}{malgaşă}
+\csdef{ecv@nationality@mh}{din Insulele Marshall}
+\csdef{ecv@nationality@mk}{macedoneană/cetățean al Republicii Macedonia de Nord}
+\csdef{ecv@nationality@ml}{din Mali}
+\csdef{ecv@nationality@mm}{birmaneză (Myanmar)}
+\csdef{ecv@nationality@mn}{mongolă}
+\csdef{ecv@nationality@mr}{mauritană}
+\csdef{ecv@nationality@mt}{malteză}
+\csdef{ecv@nationality@mu}{mauriţiană}
+\csdef{ecv@nationality@mv}{din Maldive}
+\csdef{ecv@nationality@mw}{din Malawi}
+\csdef{ecv@nationality@mx}{mexicană}
+\csdef{ecv@nationality@my}{malaeziană}
+\csdef{ecv@nationality@mz}{mozambicană}
+\csdef{ecv@nationality@na}{namibiană}
+\csdef{ecv@nationality@nc}{Caledonia}
+\csdef{ecv@nationality@ne}{din Niger}
+\csdef{ecv@nationality@ng}{nigeriană (Nigeria)}
+\csdef{ecv@nationality@ni}{nicaraguană}
+\csdef{ecv@nationality@nl}{olandeză}
+\csdef{ecv@nationality@no}{norvegiană}
+\csdef{ecv@nationality@np}{nepaleză}
+\csdef{ecv@nationality@nr}{nauruană}
+\csdef{ecv@nationality@nz}{neozeelandeză}
+\csdef{ecv@nationality@om}{din Oman}
+\csdef{ecv@nationality@pa}{panameză}
+\csdef{ecv@nationality@pe}{peruană}
+\csdef{ecv@nationality@pf}{Polinezia Franceză}
+\csdef{ecv@nationality@pg}{din Papua-Noua Guinee}
+\csdef{ecv@nationality@ph}{filipineză}
+\csdef{ecv@nationality@pk}{pakistaneză}
+\csdef{ecv@nationality@pl}{poloneză}
+\csdef{ecv@nationality@pm}{Saint-Pierre}
+\csdef{ecv@nationality@ps}{palestiniană (Teritoriile Autonome Palestiniene)}
+\csdef{ecv@nationality@pt}{portugheză}
+\csdef{ecv@nationality@pw}{din Palau}
+\csdef{ecv@nationality@py}{paraguayană}
+\csdef{ecv@nationality@qa}{din Qatar}
+\csdef{ecv@nationality@ro}{română}
+\csdef{ecv@nationality@rs}{sârbă}
+\csdef{ecv@nationality@ru}{rusă}
+\csdef{ecv@nationality@rw}{rwandeză}
+\csdef{ecv@nationality@sa}{saudită}
+\csdef{ecv@nationality@sb}{din Insulele Solomon}
+\csdef{ecv@nationality@sc}{din Insulele Seychelles}
+\csdef{ecv@nationality@sd}{sudaneză}
+\csdef{ecv@nationality@se}{suedeză}
+\csdef{ecv@nationality@sg}{singaporeză}
+\csdef{ecv@nationality@si}{slovenă}
+\csdef{ecv@nationality@sk}{slovacă}
+\csdef{ecv@nationality@sl}{din Sierra Leone}
+\csdef{ecv@nationality@sm}{din San Marino}
+\csdef{ecv@nationality@sn}{senegaleză}
+\csdef{ecv@nationality@so}{somaleză}
+\csdef{ecv@nationality@sr}{surinameză}
+\csdef{ecv@nationality@ss}{sud-sudaneză}
+\csdef{ecv@nationality@st}{din São Tomé şi Príncipe}
+\csdef{ecv@nationality@sv}{salvadoriană}
+\csdef{ecv@nationality@sx}{Sint-Maarten}
+\csdef{ecv@nationality@sy}{siriană}
+\csdef{ecv@nationality@sz}{din Swaziland}
+\csdef{ecv@nationality@td}{din Ciad}
+\csdef{ecv@nationality@tf}{Franceză (Teritoriile Franceze)}
+\csdef{ecv@nationality@tg}{togoleză}
+\csdef{ecv@nationality@th}{thailandeză}
+\csdef{ecv@nationality@tj}{tadjică}
+\csdef{ecv@nationality@tl}{din Timorul de Est}
+\csdef{ecv@nationality@tm}{turkmenă}
+\csdef{ecv@nationality@tn}{tunisiană}
+\csdef{ecv@nationality@to}{din Tonga}
+\csdef{ecv@nationality@tr}{turcă}
+\csdef{ecv@nationality@tt}{din Trinidad şi Tobago}
+\csdef{ecv@nationality@tv}{din Tuvalu}
+\csdef{ecv@nationality@tw}{Taiwaneză}
+\csdef{ecv@nationality@tz}{tanzaniană}
+\csdef{ecv@nationality@ua}{ucraineană}
+\csdef{ecv@nationality@ug}{ugandeză}
+\csdef{ecv@nationality@uk}{britanică}
+\csdef{ecv@nationality@us}{americană}
+\csdef{ecv@nationality@uy}{uruguayană}
+\csdef{ecv@nationality@uz}{uzbecă}
+\csdef{ecv@nationality@va}{din Vatican}
+\csdef{ecv@nationality@vc}{din Sfântul Vincenţiu şi Grenadine}
+\csdef{ecv@nationality@ve}{venezueleană}
+\csdef{ecv@nationality@vn}{vietnameză}
+\csdef{ecv@nationality@vu}{din Vanuatu}
+\csdef{ecv@nationality@wf}{Wallis şi Futuna}
+\csdef{ecv@nationality@ws}{samoană}
+\csdef{ecv@nationality@xk}{kosovară}
+\csdef{ecv@nationality@ye}{yemenă}
+\csdef{ecv@nationality@za}{sud-africană}
+\csdef{ecv@nationality@zm}{zambiană}
+\csdef{ecv@nationality@zw}{zimbabwiană}
+\csdef{ecv@title@about-me}{Despre mine}
+\csdef{ecv@title@certifications}{Certificări}
+\csdef{ecv@title@conference-seminar}{Conferințe și seminare}
+\csdef{ecv@title@creative-works}{Opere de creație}
+\csdef{ecv@title@driving-licence}{Permis de conducere}
+\csdef{ecv@title@education-training}{Educație și formare profesională}
+\csdef{ecv@title@hobbies-interests}{Hobby-uri și teme de interes}
+\csdef{ecv@title@honour-award}{Distincții onorifice și premii}
+\csdef{ecv@title@language}{Competențe lingvistice}
+\csdef{ecv@title@membership}{Rețele și afilieri}
+\csdef{ecv@title@profile-skills}{Competențe}
+\csdef{ecv@title@projects}{Proiecte}
+\csdef{ecv@title@publication}{Publicații}
+\csdef{ecv@title@recommendation}{Recomandări}
+\csdef{ecv@title@social-or-political-activity}{Activități sociale și politice}
+\csdef{ecv@title@volunteering}{Voluntariat}
+\csdef{ecv@title@work-experience}{Experiența profesională}

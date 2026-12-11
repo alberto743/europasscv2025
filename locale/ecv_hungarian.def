@@ -1,4 +1,7 @@
-% Copyright 2026 Tibor Tómács
+% ecv_hungarian.def
+% Hungarian language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
 %
 % This work may be distributed and/or modified under the conditions of
 % the LaTeX Project Public License, either version 1.3 of this license
@@ -8,28 +11,666 @@
 % and version 1.3c or later is part of all distributions of LaTeX
 % version 2008 or later.
 %
-% This work has the LPPL maintenance status `maintained'.
+\ProvidesFile{ecv_hungarian.def}[Europass labels in hungarian]
 %
-% The Current Maintainer of this work is Tibor Tómács.
-%
-\ProvidesFile{ecv_hungarian.def}[2026-08-13 europasscv2025 Hungarian language definition]
-%
-\def\ecv@label@dob{Születési dátum}
-\def\ecv@label@gender{Nem}
-\def\ecv@label@nationality{Állampolgárság}
-\def\ecv@label@phone{Telefon}
-\def\ecv@label@email{E-mail cím}
-\def\ecv@label@website{Weboldal}
-\def\ecv@label@address{Cím}
-\def\ecv@label@home{Otthoni}
-\def\ecv@label@mobile{Mobil}
-\def\ecv@label@mothertongue{Anyanyelv(ek)}
-\def\ecv@label@understanding{Szövegértés}
-\def\ecv@label@speaking{Beszéd}
-\def\ecv@label@writing{Írás}
-\def\ecv@label@listening{Hallás utáni értés}
-\def\ecv@label@reading{Olvasás}
-\def\ecv@label@spokenproduction{Folyamatos beszéd}
-\def\ecv@label@spokeninteraction{Társalgás}
-\def\ecv@label@cefrlevels{Szintek: A1 és A2: Alapszintű felhasználó; B1 és B2: Önálló felhasználó; C1 és C2: Mesterfokú felhasználó}
-\def\ecv@label@drivinglicence{Vezetői engedély}
+\csdef{ecv@country@ac}{Ascension}
+\csdef{ecv@country@ad}{Andorra}
+\csdef{ecv@country@ae}{Egyesült Arab Emírségek}
+\csdef{ecv@country@af}{Afganisztán}
+\csdef{ecv@country@ag}{Antigua és Barbuda}
+\csdef{ecv@country@ai}{Anguilla}
+\csdef{ecv@country@al}{Albánia}
+\csdef{ecv@country@am}{Örményország}
+\csdef{ecv@country@ao}{Angola}
+\csdef{ecv@country@ar}{Argentína}
+\csdef{ecv@country@as}{Amerikai Szamoa}
+\csdef{ecv@country@at}{Ausztria}
+\csdef{ecv@country@au}{Ausztrália}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{Azerbajdzsán}
+\csdef{ecv@country@ba}{Bosznia-Hercegovina}
+\csdef{ecv@country@bb}{Barbados}
+\csdef{ecv@country@bd}{Banglades}
+\csdef{ecv@country@be}{Belgium}
+\csdef{ecv@country@bf}{Burkina Faso}
+\csdef{ecv@country@bg}{Bulgária}
+\csdef{ecv@country@bh}{Bahrein}
+\csdef{ecv@country@bi}{Burundi}
+\csdef{ecv@country@bj}{Benin}
+\csdef{ecv@country@bl}{saint-barthélemyi}
+\csdef{ecv@country@bm}{Bermuda}
+\csdef{ecv@country@bn}{Brunei}
+\csdef{ecv@country@bo}{Bolívia}
+\csdef{ecv@country@bq}{Bonaire, Sint Eustatius és Saba}
+\csdef{ecv@country@br}{Brazília}
+\csdef{ecv@country@bs}{Bahama-szigetek}
+\csdef{ecv@country@bt}{Bhután}
+\csdef{ecv@country@bw}{Botswana}
+\csdef{ecv@country@by}{Belarusz}
+\csdef{ecv@country@bz}{Belize}
+\csdef{ecv@country@ca}{Kanada}
+\csdef{ecv@country@cd}{Kongói Demokratikus Köztársaság}
+\csdef{ecv@country@cf}{Közép-afrikai Köztársaság}
+\csdef{ecv@country@cg}{Kongó}
+\csdef{ecv@country@ch}{Svájc}
+\csdef{ecv@country@ci}{Elefántcsontpart}
+\csdef{ecv@country@ck}{Cook-szigetek}
+\csdef{ecv@country@cl}{Chile}
+\csdef{ecv@country@cm}{Kamerun}
+\csdef{ecv@country@cn}{Kína}
+\csdef{ecv@country@co}{Kolumbia}
+\csdef{ecv@country@cr}{Costa Rica}
+\csdef{ecv@country@cu}{Kuba}
+\csdef{ecv@country@cv}{Zöld-foki Köztársaság}
+\csdef{ecv@country@cw}{Curaçao}
+\csdef{ecv@country@cy}{Ciprus}
+\csdef{ecv@country@cz}{Csehország}
+\csdef{ecv@country@de}{Németország}
+\csdef{ecv@country@dj}{Dzsibuti}
+\csdef{ecv@country@dk}{Dánia}
+\csdef{ecv@country@dm}{Dominika}
+\csdef{ecv@country@do}{Dominikai Köztársaság}
+\csdef{ecv@country@dz}{Algéria}
+\csdef{ecv@country@ec}{Ecuador}
+\csdef{ecv@country@ee}{Észtország}
+\csdef{ecv@country@eg}{Egyiptom}
+\csdef{ecv@country@el}{Görögország}
+\csdef{ecv@country@er}{Eritrea}
+\csdef{ecv@country@es}{Spanyolország}
+\csdef{ecv@country@et}{Etiópia}
+\csdef{ecv@country@eu}{Európai Unió}
+\csdef{ecv@country@fi}{Finnország}
+\csdef{ecv@country@fj}{Fidzsi}
+\csdef{ecv@country@fk}{Falkland-szigetek}
+\csdef{ecv@country@fm}{Mikronézia}
+\csdef{ecv@country@fo}{Feröer}
+\csdef{ecv@country@fr}{Franciaország}
+\csdef{ecv@country@ga}{Gabon}
+\csdef{ecv@country@gd}{Grenada}
+\csdef{ecv@country@ge}{Grúzia}
+\csdef{ecv@country@gf}{Francia Guyana}
+\csdef{ecv@country@gh}{Ghána}
+\csdef{ecv@country@gi}{Gibraltár}
+\csdef{ecv@country@gl}{Grönland}
+\csdef{ecv@country@gm}{Gambia}
+\csdef{ecv@country@gn}{Guinea}
+\csdef{ecv@country@gp}{Guadeloupe}
+\csdef{ecv@country@gq}{Egyenlítői-Guinea}
+\csdef{ecv@country@gr}{Görögország}
+\csdef{ecv@country@gt}{Guatemala}
+\csdef{ecv@country@gu}{Guam}
+\csdef{ecv@country@gw}{Bissau-Guinea}
+\csdef{ecv@country@gy}{Guyana}
+\csdef{ecv@country@hk}{Hongkong}
+\csdef{ecv@country@hn}{Honduras}
+\csdef{ecv@country@hr}{Horvátország}
+\csdef{ecv@country@ht}{Haiti}
+\csdef{ecv@country@hu}{Magyarország}
+\csdef{ecv@country@id}{Indonézia}
+\csdef{ecv@country@ie}{Írország}
+\csdef{ecv@country@il}{Izrael}
+\csdef{ecv@country@in}{India}
+\csdef{ecv@country@io}{Brit Indiai-óceáni Terület}
+\csdef{ecv@country@iq}{Irak}
+\csdef{ecv@country@ir}{Irán}
+\csdef{ecv@country@is}{Izland}
+\csdef{ecv@country@it}{Olaszország}
+\csdef{ecv@country@jm}{Jamaica}
+\csdef{ecv@country@jo}{Jordánia}
+\csdef{ecv@country@jp}{Japán}
+\csdef{ecv@country@ke}{Kenya}
+\csdef{ecv@country@kg}{Kirgizisztán}
+\csdef{ecv@country@kh}{Kambodzsa}
+\csdef{ecv@country@ki}{Kiribati}
+\csdef{ecv@country@km}{Comore-szigetek}
+\csdef{ecv@country@kn}{Saint Kitts és Nevis}
+\csdef{ecv@country@kp}{Észak-Korea}
+\csdef{ecv@country@kr}{Dél-Korea}
+\csdef{ecv@country@kw}{Kuvait}
+\csdef{ecv@country@ky}{Kajmán-szigetek}
+\csdef{ecv@country@kz}{Kazahsztán}
+\csdef{ecv@country@la}{Laosz}
+\csdef{ecv@country@lb}{Libanon}
+\csdef{ecv@country@lc}{Saint Lucia}
+\csdef{ecv@country@li}{Liechtenstein}
+\csdef{ecv@country@lk}{Srí Lanka}
+\csdef{ecv@country@lr}{Libéria}
+\csdef{ecv@country@ls}{Lesotho}
+\csdef{ecv@country@lt}{Litvánia}
+\csdef{ecv@country@lu}{Luxemburg}
+\csdef{ecv@country@lv}{Lettország}
+\csdef{ecv@country@ly}{Líbia}
+\csdef{ecv@country@ma}{Marokkó}
+\csdef{ecv@country@mc}{Monaco}
+\csdef{ecv@country@md}{Moldova}
+\csdef{ecv@country@me}{Montenegró}
+\csdef{ecv@country@mf}{saint-martini}
+\csdef{ecv@country@mg}{Madagaszkár}
+\csdef{ecv@country@mh}{Marshall-szigetek}
+\csdef{ecv@country@mk}{Észak-Macedónia}
+\csdef{ecv@country@ml}{Mali}
+\csdef{ecv@country@mm}{Mianmar/Burma}
+\csdef{ecv@country@mn}{Mongólia}
+\csdef{ecv@country@mo}{Makaó}
+\csdef{ecv@country@mp}{Északi-Mariana-szigetek}
+\csdef{ecv@country@mq}{Martinique}
+\csdef{ecv@country@mr}{Mauritánia}
+\csdef{ecv@country@ms}{Montserrat}
+\csdef{ecv@country@mt}{Málta}
+\csdef{ecv@country@mu}{Mauritius}
+\csdef{ecv@country@mv}{Maldív-szigetek}
+\csdef{ecv@country@mw}{Malawi}
+\csdef{ecv@country@mx}{Mexikó}
+\csdef{ecv@country@my}{Malajzia}
+\csdef{ecv@country@mz}{Mozambik}
+\csdef{ecv@country@na}{Namíbia}
+\csdef{ecv@country@nc}{Új-Kaledónia}
+\csdef{ecv@country@ne}{Niger}
+\csdef{ecv@country@ng}{Nigéria}
+\csdef{ecv@country@ni}{Nicaragua}
+\csdef{ecv@country@nl}{Hollandia}
+\csdef{ecv@country@no}{Norvégia}
+\csdef{ecv@country@np}{Nepál}
+\csdef{ecv@country@nr}{Nauru}
+\csdef{ecv@country@ns}{Nincs meghatározva}
+\csdef{ecv@country@nu}{Niue}
+\csdef{ecv@country@nz}{Új-Zéland}
+\csdef{ecv@country@om}{Omán}
+\csdef{ecv@country@pa}{Panama}
+\csdef{ecv@country@pe}{Peru}
+\csdef{ecv@country@pf}{Francia Polinézia}
+\csdef{ecv@country@pg}{Pápua Új-Guinea}
+\csdef{ecv@country@ph}{Fülöp-szigetek}
+\csdef{ecv@country@pk}{Pakisztán}
+\csdef{ecv@country@pl}{Lengyelország}
+\csdef{ecv@country@pm}{Saint-Pierre és Miquelon}
+\csdef{ecv@country@pr}{Puerto Rico}
+\csdef{ecv@country@ps}{Palesztin Nemzeti Hatóság}
+\csdef{ecv@country@pt}{Portugália}
+\csdef{ecv@country@pw}{Palau}
+\csdef{ecv@country@py}{Paraguay}
+\csdef{ecv@country@qa}{Katar}
+\csdef{ecv@country@re}{réunioni}
+\csdef{ecv@country@ro}{Románia}
+\csdef{ecv@country@rs}{Szerbia}
+\csdef{ecv@country@ru}{Oroszország}
+\csdef{ecv@country@rw}{Ruanda}
+\csdef{ecv@country@sa}{Szaúd-Arábia}
+\csdef{ecv@country@sb}{Salamon-szigetek}
+\csdef{ecv@country@sc}{Seychelle-szigetek}
+\csdef{ecv@country@sd}{Szudán}
+\csdef{ecv@country@se}{Svédország}
+\csdef{ecv@country@sg}{Szingapúr}
+\csdef{ecv@country@sh}{Szent Ilona és Tristan da Cunha}
+\csdef{ecv@country@si}{Szlovénia}
+\csdef{ecv@country@sk}{Szlovákia}
+\csdef{ecv@country@sl}{Sierra Leone}
+\csdef{ecv@country@sm}{San Marino}
+\csdef{ecv@country@sn}{Szenegál}
+\csdef{ecv@country@so}{Szomália}
+\csdef{ecv@country@sr}{Suriname}
+\csdef{ecv@country@ss}{Dél-Szudán}
+\csdef{ecv@country@st}{São Tomé és Príncipe}
+\csdef{ecv@country@sv}{Salvador}
+\csdef{ecv@country@sx}{Sint Maarten}
+\csdef{ecv@country@sy}{Szíria}
+\csdef{ecv@country@sz}{Szváziföld}
+\csdef{ecv@country@tc}{Turks- és Caicos-szigetek}
+\csdef{ecv@country@td}{Csád}
+\csdef{ecv@country@tf}{Francia Déli és Antarktiszi Területek}
+\csdef{ecv@country@tg}{Togo}
+\csdef{ecv@country@th}{Thaiföld}
+\csdef{ecv@country@tj}{Tádzsikisztán}
+\csdef{ecv@country@tk}{Tokelau-szigetek}
+\csdef{ecv@country@tl}{Kelet-Timor}
+\csdef{ecv@country@tm}{Türkmenisztán}
+\csdef{ecv@country@tn}{Tunézia}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{Törökország}
+\csdef{ecv@country@tt}{Trinidad és Tobago}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{Tajvan}
+\csdef{ecv@country@tz}{Tanzánia}
+\csdef{ecv@country@ua}{Ukrajna}
+\csdef{ecv@country@ug}{Uganda}
+\csdef{ecv@country@uk}{Egyesült Királyság}
+\csdef{ecv@country@us}{Egyesült Államok}
+\csdef{ecv@country@uy}{Uruguay}
+\csdef{ecv@country@uz}{Üzbegisztán}
+\csdef{ecv@country@va}{Vatikánváros Állam}
+\csdef{ecv@country@vc}{Saint Vincent és Grenadine-szigetek}
+\csdef{ecv@country@ve}{Venezuela}
+\csdef{ecv@country@vg}{Brit Virgin-szigetek}
+\csdef{ecv@country@vi}{Amerikai Virgin-szigetek}
+\csdef{ecv@country@vn}{Vietnám}
+\csdef{ecv@country@vu}{Vanuatu}
+\csdef{ecv@country@wf}{Wallis és Futuna}
+\csdef{ecv@country@ws}{Szamoa}
+\csdef{ecv@country@xk}{Koszovó}
+\csdef{ecv@country@ye}{Jemen}
+\csdef{ecv@country@yt}{Mayotte}
+\csdef{ecv@country@za}{Dél-Afrika}
+\csdef{ecv@country@zm}{Zambia}
+\csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@label@address}{Cím}
+\csdef{ecv@label@authors}{Szerzők}
+\csdef{ecv@label@business-sector}{Ágazat vagy szervezet}
+\csdef{ecv@label@cefrlevels}{Szintek: A1 és A2: Alapszintű nyelvhasználó; B1 és B2: Önálló nyelvhasználó; C1 és C2: Mesterfokú nyelvhasználó}
+\csdef{ecv@label@credit-type}{Kreditek típusa}
+\csdef{ecv@label@credits}{Kreditek száma}
+\csdef{ecv@label@current}{Jelenlegi}
+\csdef{ecv@label@department}{Szervezeti egység}
+\csdef{ecv@label@dob}{Születési idő}
+\csdef{ecv@label@drivinglicence}{Vezetői engedély}
+\csdef{ecv@label@email}{E-mail-cím}
+\csdef{ecv@label@eqf-level}{EKKR-szint}
+\csdef{ecv@label@eqf}{Az európai képesítési keretrendszer (EKKR) szerinti szint}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Szakirány}
+\csdef{ecv@label@final-grade}{Minősítés}
+\csdef{ecv@label@gender-do_not_indicate}{Nem szeretném megadni}
+\csdef{ecv@label@gender-female}{Nő}
+\csdef{ecv@label@gender-male}{Férfi}
+\csdef{ecv@label@gender-other}{Egyéb}
+\csdef{ecv@label@gender}{Nem}
+\csdef{ecv@label@home}{Otthoni}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Folyóirat címe}
+\csdef{ecv@label@learning-blended}{Vegyes}
+\csdef{ecv@label@learning-hybrid}{Hibrid}
+\csdef{ecv@label@learning-online}{Online}
+\csdef{ecv@label@learning-presential}{Személyes}
+\csdef{ecv@label@learning-projectbased}{Projektalapú}
+\csdef{ecv@label@learning-researchlabbased}{Kutatáson/laboratóriumi munkán alapuló}
+\csdef{ecv@label@learning-workbased}{Munkaalapú}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Linkek}
+\csdef{ecv@label@link}{Link}
+\csdef{ecv@label@listening}{Hallás utáni értés}
+\csdef{ecv@label@mobile}{Mobil}
+\csdef{ecv@label@mode-of-learning}{A tanulás módja}
+\csdef{ecv@label@mothertongue}{Anyanyelv(ek)}
+\csdef{ecv@label@nationality}{Állampolgárság}
+\csdef{ecv@label@otherlanguages}{További nyelv(ek)}
+\csdef{ecv@label@other}{Egyéb}
+\csdef{ecv@label@page}{Oldal}
+\csdef{ecv@label@phone}{Telefonszám}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Közzétevő}
+\csdef{ecv@label@reading}{Olvasás}
+\csdef{ecv@label@referee-email}{E-mail-cím}
+\csdef{ecv@label@referee-phone}{Telefonszám}
+\csdef{ecv@label@reference}{Hivatkozás}
+\csdef{ecv@label@speaking}{Beszéd}
+\csdef{ecv@label@spokeninteraction}{Társalgás}
+\csdef{ecv@label@spokenproduction}{Folyamatos beszéd}
+\csdef{ecv@label@thesis}{Diplomamunka}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Szövegértés}
+\csdef{ecv@label@volume}{Évfolyam, szám és oldalszám}
+\csdef{ecv@label@website}{Honlap}
+\csdef{ecv@label@work}{Munkahelyi}
+\csdef{ecv@label@writing}{Írás}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{örmény jelnyelv}
+\csdef{ecv@language@alb}{albán}
+\csdef{ecv@language@ara}{arab}
+\csdef{ecv@language@arm}{örmény}
+\csdef{ecv@language@aze}{azeri}
+\csdef{ecv@language@baq}{baszk}
+\csdef{ecv@language@bel}{belarusz}
+\csdef{ecv@language@ben}{bengáli}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{bosnyák}
+\csdef{ecv@language@bqn}{bolgár jelnyelv}
+\csdef{ecv@language@bul}{bolgár}
+\csdef{ecv@language@cat}{katalán}
+\csdef{ecv@language@chi}{kínai}
+\csdef{ecv@language@cnr}{montenegrói}
+\csdef{ecv@language@csc}{katalán jelnyelv}
+\csdef{ecv@language@cse}{cseh jelnyelv}
+\csdef{ecv@language@csl}{kínai jelnyelv}
+\csdef{ecv@language@csq}{horvát jelnyelv}
+\csdef{ecv@language@cze}{cseh}
+\csdef{ecv@language@dan}{dán}
+\csdef{ecv@language@dse}{holland jelnyelv}
+\csdef{ecv@language@dsl}{dán jelnyelv}
+\csdef{ecv@language@dut}{holland}
+\csdef{ecv@language@eng}{angol}
+\csdef{ecv@language@eso}{észt jelnyelv}
+\csdef{ecv@language@est}{észt}
+\csdef{ecv@language@fin}{finn}
+\csdef{ecv@language@fre}{francia}
+\csdef{ecv@language@fse}{finn jelnyelv}
+\csdef{ecv@language@fsl}{francia jelnyelv}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{grúz}
+\csdef{ecv@language@ger}{német}
+\csdef{ecv@language@gle}{ír}
+\csdef{ecv@language@glg}{galíciai}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{görög}
+\csdef{ecv@language@gsg}{német jelnyelv}
+\csdef{ecv@language@gss}{görög jelnyelv}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{héber}
+\csdef{ecv@language@hin}{hindi}
+\csdef{ecv@language@hrv}{horvát}
+\csdef{ecv@language@hsh}{magyar jelnyelv}
+\csdef{ecv@language@hun}{magyar}
+\csdef{ecv@language@ice}{izlandi}
+\csdef{ecv@language@icl}{izlandi jelnyelv}
+\csdef{ecv@language@ise}{olasz jelnyelv}
+\csdef{ecv@language@isg}{ír jelnyelv}
+\csdef{ecv@language@ita}{olasz}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{japán}
+\csdef{ecv@language@jsl}{japán jelnyelv}
+\csdef{ecv@language@kaz}{kazah}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{koreai}
+\csdef{ecv@language@kur}{kurd}
+\csdef{ecv@language@kvk}{koreai jelnyelv}
+\csdef{ecv@language@lat}{latin}
+\csdef{ecv@language@lav}{lett}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{litván}
+\csdef{ecv@language@lls}{litván jelnyelv}
+\csdef{ecv@language@lsl}{lett jelnyelv}
+\csdef{ecv@language@ltz}{luxemburgi}
+\csdef{ecv@language@mac}{macedón}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{maláj}
+\csdef{ecv@language@mdl}{máltai jelnyelv}
+\csdef{ecv@language@mlt}{máltai}
+\csdef{ecv@language@nor}{norvég}
+\csdef{ecv@language@nsl}{norvég jelnyelv}
+\csdef{ecv@language@oci}{okcitán}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{perzsa}
+\csdef{ecv@language@pol}{lengyel}
+\csdef{ecv@language@por}{portugál}
+\csdef{ecv@language@psc}{perzsa jelnyelv}
+\csdef{ecv@language@pso}{lengyel jelnyelv}
+\csdef{ecv@language@psr}{portugál jelnyelv}
+\csdef{ecv@language@rms}{román jelnyelv}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{orosz jelnyelv}
+\csdef{ecv@language@rum}{román}
+\csdef{ecv@language@rus}{orosz}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{szlovák}
+\csdef{ecv@language@slv}{szlovén}
+\csdef{ecv@language@spa}{spanyol}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{szerb}
+\csdef{ecv@language@ssp}{spanyol jelnyelv}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{szlovák jelnyelv}
+\csdef{ecv@language@swe}{svéd}
+\csdef{ecv@language@swl}{svéd jelnyelv}
+\csdef{ecv@language@tam}{tamil}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{török jelnyelv}
+\csdef{ecv@language@tur}{török}
+\csdef{ecv@language@ukl}{ukrán jelnyelv}
+\csdef{ecv@language@ukr}{ukrán}
+\csdef{ecv@language@urd}{urdu}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{vietnami}
+\csdef{ecv@language@wel}{walesi}
+\csdef{ecv@language@wln}{vallon}
+\csdef{ecv@language@xml}{malajziai jelnyelv}
+\csdef{ecv@language@yid}{jiddis}
+\csdef{ecv@nace@A}{Mezőgazdaság, erdőgazdálkodás, halászat}
+\csdef{ecv@nace@B}{Bányászat, kőfejtés}
+\csdef{ecv@nace@C}{Feldolgozóipar}
+\csdef{ecv@nace@D}{Villamosenergia-, gáz-, gőzellátás, légkondicionálás}
+\csdef{ecv@nace@E}{Vízellátás; szennyvíz gyűjtése, kezelése, hulladékgazdálkodás, szennyeződésmentesí-}
+\csdef{ecv@nace@F}{Építőipar}
+\csdef{ecv@nace@G}{Kereskedelem, Gépjárműjavítás}
+\csdef{ecv@nace@H}{Szállítás és raktározás}
+\csdef{ecv@nace@I}{Szálláshely-Szolgáltatás, Vendéglátás}
+\csdef{ecv@nace@J}{Információ, Kommunikáció}
+\csdef{ecv@nace@K}{Pénzügyi, Biztosítási Tevékenység}
+\csdef{ecv@nace@L}{Ingatlanügyletek}
+\csdef{ecv@nace@M}{Szakmai, Tudományos, Műszaki Tevékenység}
+\csdef{ecv@nace@N}{Adminisztratív És Szolgáltatást Támogató Tevékenység}
+\csdef{ecv@nace@O}{Közigazgatás, Védelem; Kötelező Társadalombiztosítás}
+\csdef{ecv@nace@P}{Oktatás}
+\csdef{ecv@nace@Q}{Humán-Egészségügyi, Szociális Ellátás}
+\csdef{ecv@nace@R}{Művészet, Szórakoztatás, Szabadidő}
+\csdef{ecv@nace@S}{Egyéb szolgáltatások/tevékenységek}
+\csdef{ecv@nace@T}{Háztartási munkaadói tevékenység, termék előállítása, szolgáltatás végzése saját fogyasztásra}
+\csdef{ecv@nace@U}{Területen Kívüli Szervezet}
+\csdef{ecv@nationality@ad}{andorrai}
+\csdef{ecv@nationality@ae}{egyesült arab emírségekbeli}
+\csdef{ecv@nationality@af}{afgán}
+\csdef{ecv@nationality@ag}{antigua és barbaduai}
+\csdef{ecv@nationality@al}{albán}
+\csdef{ecv@nationality@am}{örmény}
+\csdef{ecv@nationality@ao}{angolai}
+\csdef{ecv@nationality@ar}{argentín}
+\csdef{ecv@nationality@at}{osztrák}
+\csdef{ecv@nationality@au}{ausztrál}
+\csdef{ecv@nationality@aw}{arubai}
+\csdef{ecv@nationality@az}{azerbajdzsáni}
+\csdef{ecv@nationality@ba}{bosznia hercegovinai}
+\csdef{ecv@nationality@bb}{barbadoszi}
+\csdef{ecv@nationality@bd}{bangaldesi}
+\csdef{ecv@nationality@be}{belga}
+\csdef{ecv@nationality@bf}{burkina fasoi}
+\csdef{ecv@nationality@bg}{bolgár}
+\csdef{ecv@nationality@bh}{bahreini}
+\csdef{ecv@nationality@bi}{burundi}
+\csdef{ecv@nationality@bj}{benini}
+\csdef{ecv@nationality@bl}{saint-barthélemyi}
+\csdef{ecv@nationality@bn}{brunei}
+\csdef{ecv@nationality@bo}{bolíviai}
+\csdef{ecv@nationality@bq}{Bonaire-i}
+\csdef{ecv@nationality@br}{brazil}
+\csdef{ecv@nationality@bs}{bahamai}
+\csdef{ecv@nationality@bt}{bhutáni}
+\csdef{ecv@nationality@bw}{botswanai}
+\csdef{ecv@nationality@by}{belorusz}
+\csdef{ecv@nationality@bz}{belizi}
+\csdef{ecv@nationality@ca}{kanadai}
+\csdef{ecv@nationality@cd}{kongói}
+\csdef{ecv@nationality@cf}{közép afrikai}
+\csdef{ecv@nationality@cg}{kongói}
+\csdef{ecv@nationality@ch}{svájci}
+\csdef{ecv@nationality@ci}{elefántcsontparti}
+\csdef{ecv@nationality@cl}{chilei}
+\csdef{ecv@nationality@cm}{kameruni}
+\csdef{ecv@nationality@cn}{kínai}
+\csdef{ecv@nationality@co}{kolumbiai}
+\csdef{ecv@nationality@cr}{costa ricai}
+\csdef{ecv@nationality@cu}{kubai}
+\csdef{ecv@nationality@cv}{zöld-foki szigeteki}
+\csdef{ecv@nationality@cw}{curaçaói}
+\csdef{ecv@nationality@cy}{ciprusi}
+\csdef{ecv@nationality@cz}{cseh}
+\csdef{ecv@nationality@de}{német}
+\csdef{ecv@nationality@dj}{djibouti köztársasági}
+\csdef{ecv@nationality@dk}{dán}
+\csdef{ecv@nationality@dm}{dominikai}
+\csdef{ecv@nationality@do}{Dominikai Köztársaság állampolgára}
+\csdef{ecv@nationality@dz}{algéria, algír}
+\csdef{ecv@nationality@ec}{ecuadori}
+\csdef{ecv@nationality@ee}{észt}
+\csdef{ecv@nationality@eg}{egyiptomi}
+\csdef{ecv@nationality@el}{görög}
+\csdef{ecv@nationality@er}{eritreai}
+\csdef{ecv@nationality@es}{spanyol}
+\csdef{ecv@nationality@et}{etiópiai}
+\csdef{ecv@nationality@fi}{finn}
+\csdef{ecv@nationality@fj}{fidzsi-szigeteki}
+\csdef{ecv@nationality@fm}{mikroneziai}
+\csdef{ecv@nationality@fr}{francia}
+\csdef{ecv@nationality@ga}{gaboni}
+\csdef{ecv@nationality@gd}{grenadai}
+\csdef{ecv@nationality@ge}{grúz}
+\csdef{ecv@nationality@gh}{ghánai}
+\csdef{ecv@nationality@gi}{Brit (gibraltári)}
+\csdef{ecv@nationality@gl}{grönlandi}
+\csdef{ecv@nationality@gm}{gambiai}
+\csdef{ecv@nationality@gn}{Guineai Köztársaság állampolgára}
+\csdef{ecv@nationality@gq}{egyenlítői-guineai}
+\csdef{ecv@nationality@gt}{guatemalai}
+\csdef{ecv@nationality@gw}{Guineai-Bissau Köztársaság állampolgára}
+\csdef{ecv@nationality@gy}{guyanai}
+\csdef{ecv@nationality@hn}{honduraszi}
+\csdef{ecv@nationality@hr}{horvát}
+\csdef{ecv@nationality@ht}{haiti-i}
+\csdef{ecv@nationality@hu}{magyar}
+\csdef{ecv@nationality@id}{indonéz}
+\csdef{ecv@nationality@ie}{ír}
+\csdef{ecv@nationality@il}{izraeli}
+\csdef{ecv@nationality@in}{indiai}
+\csdef{ecv@nationality@iq}{iráni}
+\csdef{ecv@nationality@ir}{iraki}
+\csdef{ecv@nationality@is}{izlandi}
+\csdef{ecv@nationality@it}{olasz}
+\csdef{ecv@nationality@jm}{jamaicai}
+\csdef{ecv@nationality@jo}{jordán}
+\csdef{ecv@nationality@jp}{japán}
+\csdef{ecv@nationality@ke}{kenyai}
+\csdef{ecv@nationality@kg}{kirgiz}
+\csdef{ecv@nationality@kh}{kambodzsai}
+\csdef{ecv@nationality@ki}{karibati}
+\csdef{ecv@nationality@km}{Comore-szigeteki}
+\csdef{ecv@nationality@kn}{Saint Kitts és Nevis-i}
+\csdef{ecv@nationality@kp}{észak koreai (Koreai Népi Demokratikus Köztársaság)}
+\csdef{ecv@nationality@kr}{dél koreai (Koreai Köztársaság)}
+\csdef{ecv@nationality@kw}{kuvaiti}
+\csdef{ecv@nationality@kz}{kazah}
+\csdef{ecv@nationality@la}{laoszi}
+\csdef{ecv@nationality@lb}{libanoni}
+\csdef{ecv@nationality@lc}{Saint Lucia-i}
+\csdef{ecv@nationality@li}{lichtensteini}
+\csdef{ecv@nationality@lk}{srí lankai}
+\csdef{ecv@nationality@lr}{libériai}
+\csdef{ecv@nationality@ls}{lesothói}
+\csdef{ecv@nationality@lt}{litván}
+\csdef{ecv@nationality@lu}{luxemburgi}
+\csdef{ecv@nationality@lv}{litván}
+\csdef{ecv@nationality@ly}{líbiai}
+\csdef{ecv@nationality@ma}{marokkói}
+\csdef{ecv@nationality@mc}{monacói}
+\csdef{ecv@nationality@md}{moldovai}
+\csdef{ecv@nationality@me}{montenegrói}
+\csdef{ecv@nationality@mg}{madagszkári}
+\csdef{ecv@nationality@mh}{marshall-szigeteki}
+\csdef{ecv@nationality@mk}{macedón/az Észak-Macedón Köztársaság állampolgára}
+\csdef{ecv@nationality@ml}{mali}
+\csdef{ecv@nationality@mm}{mianmari/burmai}
+\csdef{ecv@nationality@mn}{mongóliai}
+\csdef{ecv@nationality@mr}{mauritániai}
+\csdef{ecv@nationality@mt}{máltai}
+\csdef{ecv@nationality@mu}{mauritiusi}
+\csdef{ecv@nationality@mv}{maldív-szigeteki}
+\csdef{ecv@nationality@mw}{malawi}
+\csdef{ecv@nationality@mx}{mexikói}
+\csdef{ecv@nationality@my}{malajziai}
+\csdef{ecv@nationality@mz}{mozambiki}
+\csdef{ecv@nationality@na}{namíb}
+\csdef{ecv@nationality@nc}{kaledóniai}
+\csdef{ecv@nationality@ne}{nigeri (Niger)}
+\csdef{ecv@nationality@ng}{nigériai (Nigéria)}
+\csdef{ecv@nationality@ni}{nicaraguai}
+\csdef{ecv@nationality@nl}{holland}
+\csdef{ecv@nationality@no}{norvég}
+\csdef{ecv@nationality@np}{nepáli}
+\csdef{ecv@nationality@nr}{naurui}
+\csdef{ecv@nationality@nz}{új-zélandi}
+\csdef{ecv@nationality@om}{ománi}
+\csdef{ecv@nationality@pa}{panamai}
+\csdef{ecv@nationality@pe}{perui}
+\csdef{ecv@nationality@pf}{Francia Polinézia}
+\csdef{ecv@nationality@pg}{Pápua Új-Guinea-i}
+\csdef{ecv@nationality@ph}{fülöp-szigeteki}
+\csdef{ecv@nationality@pk}{pakisztáni}
+\csdef{ecv@nationality@pl}{lenygel}
+\csdef{ecv@nationality@pm}{Saint-Pierre és Miquelon-i}
+\csdef{ecv@nationality@ps}{palesztin (Palesztin Nemzeti Hatóság)}
+\csdef{ecv@nationality@pt}{portugál}
+\csdef{ecv@nationality@pw}{palaui}
+\csdef{ecv@nationality@py}{paraguayi}
+\csdef{ecv@nationality@qa}{quatari}
+\csdef{ecv@nationality@ro}{román}
+\csdef{ecv@nationality@rs}{szerb}
+\csdef{ecv@nationality@ru}{orosz}
+\csdef{ecv@nationality@rw}{ruandai}
+\csdef{ecv@nationality@sa}{szaúd-arábiai}
+\csdef{ecv@nationality@sb}{salamon-szigeteki}
+\csdef{ecv@nationality@sc}{seychelles-szigetki}
+\csdef{ecv@nationality@sd}{szudáni}
+\csdef{ecv@nationality@se}{svéd}
+\csdef{ecv@nationality@sg}{szingapúri}
+\csdef{ecv@nationality@si}{szlovén}
+\csdef{ecv@nationality@sk}{szlovák}
+\csdef{ecv@nationality@sl}{Sierra Leone-i}
+\csdef{ecv@nationality@sm}{San Marino-i}
+\csdef{ecv@nationality@sn}{szenegáli}
+\csdef{ecv@nationality@so}{szomáliai}
+\csdef{ecv@nationality@sr}{suriname-i}
+\csdef{ecv@nationality@ss}{dél-szudáni}
+\csdef{ecv@nationality@st}{são tomé és príncipei}
+\csdef{ecv@nationality@sv}{salvadori}
+\csdef{ecv@nationality@sx}{Sint Maarten-i}
+\csdef{ecv@nationality@sy}{szíriai}
+\csdef{ecv@nationality@sz}{szváziföldi}
+\csdef{ecv@nationality@td}{csádi}
+\csdef{ecv@nationality@tf}{Francia (francia területek)}
+\csdef{ecv@nationality@tg}{togoi}
+\csdef{ecv@nationality@th}{thai}
+\csdef{ecv@nationality@tj}{tadzsik}
+\csdef{ecv@nationality@tl}{kelet-timori}
+\csdef{ecv@nationality@tm}{türkmén}
+\csdef{ecv@nationality@tn}{tunéziai}
+\csdef{ecv@nationality@to}{tongai}
+\csdef{ecv@nationality@tr}{török}
+\csdef{ecv@nationality@tt}{trinidad-tobagói}
+\csdef{ecv@nationality@tv}{tuvalui}
+\csdef{ecv@nationality@tw}{Tajvani}
+\csdef{ecv@nationality@tz}{tanzániai}
+\csdef{ecv@nationality@ua}{ukrán}
+\csdef{ecv@nationality@ug}{ugandai}
+\csdef{ecv@nationality@uk}{angol}
+\csdef{ecv@nationality@us}{amerikai}
+\csdef{ecv@nationality@uy}{uruguay-i}
+\csdef{ecv@nationality@uz}{üzbég}
+\csdef{ecv@nationality@va}{vatikáni}
+\csdef{ecv@nationality@vc}{Saint Vincent-i}
+\csdef{ecv@nationality@ve}{venezuelai}
+\csdef{ecv@nationality@vn}{vietnám}
+\csdef{ecv@nationality@vu}{vanatui}
+\csdef{ecv@nationality@wf}{Wallis és Futuna}
+\csdef{ecv@nationality@ws}{szamoai}
+\csdef{ecv@nationality@xk}{koszovár}
+\csdef{ecv@nationality@ye}{jemeni}
+\csdef{ecv@nationality@za}{dél-afrikai}
+\csdef{ecv@nationality@zm}{zambiai}
+\csdef{ecv@nationality@zw}{zimbabwei}
+\csdef{ecv@title@about-me}{Bemutatkozás}
+\csdef{ecv@title@certifications}{Tanúsítványok}
+\csdef{ecv@title@conference-seminar}{Konferenciák és szemináriumok}
+\csdef{ecv@title@creative-works}{Kreatív alkotások}
+\csdef{ecv@title@driving-licence}{Vezetői engedély}
+\csdef{ecv@title@education-training}{Oktatás és képzés}
+\csdef{ecv@title@hobbies-interests}{Hobbik és érdeklődési területek}
+\csdef{ecv@title@honour-award}{Kitüntetések és elismerések}
+\csdef{ecv@title@language}{Nyelvtudás}
+\csdef{ecv@title@membership}{Hálózatok és tagságok}
+\csdef{ecv@title@profile-skills}{Készségek}
+\csdef{ecv@title@projects}{Projektek}
+\csdef{ecv@title@publication}{Publikációk}
+\csdef{ecv@title@recommendation}{Ajánlások}
+\csdef{ecv@title@social-or-political-activity}{Társadalmi és politikai tevékenységek}
+\csdef{ecv@title@volunteering}{Önkéntesség}
+\csdef{ecv@title@work-experience}{Szakmai tapasztalat}

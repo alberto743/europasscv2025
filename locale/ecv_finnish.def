@@ -1,0 +1,676 @@
+% ecv_finnish.def
+% Finnish language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+\ProvidesFile{ecv_finnish.def}[Europass labels in finnish]
+%
+\csdef{ecv@country@ac}{Saint Helena, Ascension ja Tristan da Cunha}
+\csdef{ecv@country@ad}{Andorra}
+\csdef{ecv@country@ae}{Arabiemiirikunnat}
+\csdef{ecv@country@af}{Afganistan}
+\csdef{ecv@country@ag}{Antigua ja Barbuda}
+\csdef{ecv@country@ai}{Anguilla}
+\csdef{ecv@country@al}{Albania}
+\csdef{ecv@country@am}{Armenia}
+\csdef{ecv@country@ao}{Angola}
+\csdef{ecv@country@ar}{Argentiina}
+\csdef{ecv@country@as}{Amerikan Samoa}
+\csdef{ecv@country@at}{Itävalta}
+\csdef{ecv@country@au}{Australia}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{Azerbaidžan}
+\csdef{ecv@country@ba}{Bosnia ja Hertsegovina}
+\csdef{ecv@country@bb}{Barbados}
+\csdef{ecv@country@bd}{Bangladesh}
+\csdef{ecv@country@be}{Belgia}
+\csdef{ecv@country@bf}{Burkina Faso}
+\csdef{ecv@country@bg}{Bulgaria}
+\csdef{ecv@country@bh}{Bahrain}
+\csdef{ecv@country@bi}{Burundi}
+\csdef{ecv@country@bj}{Benin}
+\csdef{ecv@country@bl}{Saint-Barthélemy}
+\csdef{ecv@country@bm}{Bermuda}
+\csdef{ecv@country@bn}{Brunei}
+\csdef{ecv@country@bo}{Bolivia}
+\csdef{ecv@country@bq}{Bonaire, Sint Eustatius ja Saba}
+\csdef{ecv@country@br}{Brasilia}
+\csdef{ecv@country@bs}{Bahama}
+\csdef{ecv@country@bt}{Bhutan}
+\csdef{ecv@country@bw}{Botswana}
+\csdef{ecv@country@by}{Valko-Venäjä}
+\csdef{ecv@country@bz}{Belize}
+\csdef{ecv@country@ca}{Kanada}
+\csdef{ecv@country@cd}{Kongon demokraattinen tasavalta}
+\csdef{ecv@country@cf}{Keski-Afrikan tasavalta}
+\csdef{ecv@country@cg}{Kongo}
+\csdef{ecv@country@ch}{Sveitsi}
+\csdef{ecv@country@ci}{Norsunluurannikko}
+\csdef{ecv@country@ck}{Cookinsaaret}
+\csdef{ecv@country@cl}{Chile}
+\csdef{ecv@country@cm}{Kamerun}
+\csdef{ecv@country@cn}{Kiina}
+\csdef{ecv@country@co}{Kolumbia}
+\csdef{ecv@country@cr}{Costa Rica}
+\csdef{ecv@country@cu}{Kuuba}
+\csdef{ecv@country@cv}{Kap Verde}
+\csdef{ecv@country@cw}{Curaçao}
+\csdef{ecv@country@cy}{Kypros}
+\csdef{ecv@country@cz}{Tšekki}
+\csdef{ecv@country@de}{Saksa}
+\csdef{ecv@country@dj}{Djibouti}
+\csdef{ecv@country@dk}{Tanska}
+\csdef{ecv@country@dm}{Dominica}
+\csdef{ecv@country@do}{Dominikaaninen tasavalta}
+\csdef{ecv@country@dz}{Algeria}
+\csdef{ecv@country@ec}{Ecuador}
+\csdef{ecv@country@ee}{Viro}
+\csdef{ecv@country@eg}{Egypti}
+\csdef{ecv@country@el}{Kreikka}
+\csdef{ecv@country@er}{Eritrea}
+\csdef{ecv@country@es}{Espanja}
+\csdef{ecv@country@et}{Etiopia}
+\csdef{ecv@country@eu}{Euroopan unioni}
+\csdef{ecv@country@fi}{Suomi}
+\csdef{ecv@country@fj}{Fidži}
+\csdef{ecv@country@fk}{Falklandinsaaret}
+\csdef{ecv@country@fm}{Mikronesia}
+\csdef{ecv@country@fo}{Färsaaret}
+\csdef{ecv@country@fr}{Ranska}
+\csdef{ecv@country@ga}{Gabon}
+\csdef{ecv@country@gd}{Grenada}
+\csdef{ecv@country@ge}{Georgia}
+\csdef{ecv@country@gf}{Ranskan Guayana}
+\csdef{ecv@country@gh}{Ghana}
+\csdef{ecv@country@gi}{Gibraltar}
+\csdef{ecv@country@gl}{Grönlanti}
+\csdef{ecv@country@gm}{Gambia}
+\csdef{ecv@country@gn}{Guinea}
+\csdef{ecv@country@gp}{Guadeloupe}
+\csdef{ecv@country@gq}{Päiväntasaajan Guinea}
+\csdef{ecv@country@gr}{Kreikka}
+\csdef{ecv@country@gt}{Guatemala}
+\csdef{ecv@country@gu}{Guam}
+\csdef{ecv@country@gw}{Guinea-Bissau}
+\csdef{ecv@country@gy}{Guyana}
+\csdef{ecv@country@hk}{Hongkong}
+\csdef{ecv@country@hn}{Honduras}
+\csdef{ecv@country@hr}{Kroatia}
+\csdef{ecv@country@ht}{Haiti}
+\csdef{ecv@country@hu}{Unkari}
+\csdef{ecv@country@id}{Indonesia}
+\csdef{ecv@country@ie}{Irlanti}
+\csdef{ecv@country@il}{Israel}
+\csdef{ecv@country@in}{Intia}
+\csdef{ecv@country@io}{Brittiläinen Intian valtameren alue}
+\csdef{ecv@country@iq}{Irak}
+\csdef{ecv@country@ir}{Iran}
+\csdef{ecv@country@is}{Islanti}
+\csdef{ecv@country@it}{Italia}
+\csdef{ecv@country@jm}{Jamaika}
+\csdef{ecv@country@jo}{Jordania}
+\csdef{ecv@country@jp}{Japani}
+\csdef{ecv@country@ke}{Kenia}
+\csdef{ecv@country@kg}{Kirgisia}
+\csdef{ecv@country@kh}{Kambodža}
+\csdef{ecv@country@ki}{Kiribati}
+\csdef{ecv@country@km}{Komorit}
+\csdef{ecv@country@kn}{Saint Kitts ja Nevis}
+\csdef{ecv@country@kp}{Pohjois-Korea}
+\csdef{ecv@country@kr}{Etelä-Korea}
+\csdef{ecv@country@kw}{Kuwait}
+\csdef{ecv@country@ky}{Caymansaaret}
+\csdef{ecv@country@kz}{Kazakstan}
+\csdef{ecv@country@la}{Laos}
+\csdef{ecv@country@lb}{Libanon}
+\csdef{ecv@country@lc}{Saint Lucia}
+\csdef{ecv@country@li}{Liechtenstein}
+\csdef{ecv@country@lk}{Sri Lanka}
+\csdef{ecv@country@lr}{Liberia}
+\csdef{ecv@country@ls}{Lesotho}
+\csdef{ecv@country@lt}{Liettua}
+\csdef{ecv@country@lu}{Luxemburg}
+\csdef{ecv@country@lv}{Latvia}
+\csdef{ecv@country@ly}{Libya}
+\csdef{ecv@country@ma}{Marokko}
+\csdef{ecv@country@mc}{Monaco}
+\csdef{ecv@country@md}{Moldova}
+\csdef{ecv@country@me}{Montenegro}
+\csdef{ecv@country@mf}{Saint-Martin}
+\csdef{ecv@country@mg}{Madagaskar}
+\csdef{ecv@country@mh}{Marshallinsaaret}
+\csdef{ecv@country@mk}{Pohjois-Makedonia}
+\csdef{ecv@country@ml}{Mali}
+\csdef{ecv@country@mm}{Myanmar/Burma}
+\csdef{ecv@country@mn}{Mongolia}
+\csdef{ecv@country@mo}{Macao}
+\csdef{ecv@country@mp}{Pohjois-Mariaanit}
+\csdef{ecv@country@mq}{Martinique}
+\csdef{ecv@country@mr}{Mauritania}
+\csdef{ecv@country@ms}{Montserrat}
+\csdef{ecv@country@mt}{Malta}
+\csdef{ecv@country@mu}{Mauritius}
+\csdef{ecv@country@mv}{Malediivit}
+\csdef{ecv@country@mw}{Malawi}
+\csdef{ecv@country@mx}{Meksiko}
+\csdef{ecv@country@my}{Malesia}
+\csdef{ecv@country@mz}{Mosambik}
+\csdef{ecv@country@na}{Namibia}
+\csdef{ecv@country@nc}{Uusi-Kaledonia}
+\csdef{ecv@country@ne}{Niger}
+\csdef{ecv@country@ng}{Nigeria}
+\csdef{ecv@country@ni}{Nicaragua}
+\csdef{ecv@country@nl}{Alankomaat}
+\csdef{ecv@country@no}{Norja}
+\csdef{ecv@country@np}{Nepal}
+\csdef{ecv@country@nr}{Nauru}
+\csdef{ecv@country@ns}{Ei tarkennettu}
+\csdef{ecv@country@nu}{Niue}
+\csdef{ecv@country@nz}{Uusi-Seelanti}
+\csdef{ecv@country@om}{Oman}
+\csdef{ecv@country@pa}{Panama}
+\csdef{ecv@country@pe}{Peru}
+\csdef{ecv@country@pf}{Ranskan Polynesia}
+\csdef{ecv@country@pg}{Papua-Uusi-Guinea}
+\csdef{ecv@country@ph}{Filippiinit}
+\csdef{ecv@country@pk}{Pakistan}
+\csdef{ecv@country@pl}{Puola}
+\csdef{ecv@country@pm}{Saint-Pierre ja Miquelon}
+\csdef{ecv@country@pr}{Puerto Rico}
+\csdef{ecv@country@ps}{Palestiinalaisten kansallinen hallinto}
+\csdef{ecv@country@pt}{Portugali}
+\csdef{ecv@country@pw}{Palau}
+\csdef{ecv@country@py}{Paraguay}
+\csdef{ecv@country@qa}{Qatar}
+\csdef{ecv@country@re}{Réunion}
+\csdef{ecv@country@ro}{Romania}
+\csdef{ecv@country@rs}{Serbia}
+\csdef{ecv@country@ru}{Venäjä}
+\csdef{ecv@country@rw}{Ruanda}
+\csdef{ecv@country@sa}{Saudi-Arabia}
+\csdef{ecv@country@sb}{Salomonsaaret}
+\csdef{ecv@country@sc}{Seychellit}
+\csdef{ecv@country@sd}{Sudan}
+\csdef{ecv@country@se}{Ruotsi}
+\csdef{ecv@country@sg}{Singapore}
+\csdef{ecv@country@sh}{Saint Helena, Ascension ja Tristan da Cunha}
+\csdef{ecv@country@si}{Slovenia}
+\csdef{ecv@country@sk}{Slovakia}
+\csdef{ecv@country@sl}{Sierra Leone}
+\csdef{ecv@country@sm}{San Marino}
+\csdef{ecv@country@sn}{Senegal}
+\csdef{ecv@country@so}{Somalia}
+\csdef{ecv@country@sr}{Suriname}
+\csdef{ecv@country@ss}{Etelä-Sudan}
+\csdef{ecv@country@st}{São Tomé ja Príncipe}
+\csdef{ecv@country@sv}{El Salvador}
+\csdef{ecv@country@sx}{Sint Maarten}
+\csdef{ecv@country@sy}{Syyria}
+\csdef{ecv@country@sz}{Swazimaa}
+\csdef{ecv@country@tc}{Turks- ja Caicossaaret}
+\csdef{ecv@country@td}{Tšad}
+\csdef{ecv@country@tf}{Ranskan eteläiset ja antarktiset alueet}
+\csdef{ecv@country@tg}{Togo}
+\csdef{ecv@country@th}{Thaimaa}
+\csdef{ecv@country@tj}{Tadžikistan}
+\csdef{ecv@country@tk}{Tokelau}
+\csdef{ecv@country@tl}{Itä-Timor}
+\csdef{ecv@country@tm}{Turkmenistan}
+\csdef{ecv@country@tn}{Tunisia}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{Turkki}
+\csdef{ecv@country@tt}{Trinidad ja Tobago}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{Taiwan}
+\csdef{ecv@country@tz}{Tansania}
+\csdef{ecv@country@ua}{Ukraina}
+\csdef{ecv@country@ug}{Uganda}
+\csdef{ecv@country@uk}{Yhdistynyt kuningaskunta}
+\csdef{ecv@country@us}{Yhdysvallat}
+\csdef{ecv@country@uy}{Uruguay}
+\csdef{ecv@country@uz}{Uzbekistan}
+\csdef{ecv@country@va}{Vatikaani}
+\csdef{ecv@country@vc}{Saint Vincent ja Grenadiinit}
+\csdef{ecv@country@ve}{Venezuela}
+\csdef{ecv@country@vg}{Brittiläiset Neitsytsaaret}
+\csdef{ecv@country@vi}{Yhdysvaltain Neitsytsaaret}
+\csdef{ecv@country@vn}{Vietnam}
+\csdef{ecv@country@vu}{Vanuatu}
+\csdef{ecv@country@wf}{Wallis ja Futuna}
+\csdef{ecv@country@ws}{Samoa}
+\csdef{ecv@country@xk}{Kosovo}
+\csdef{ecv@country@ye}{Jemen}
+\csdef{ecv@country@yt}{Mayotte}
+\csdef{ecv@country@za}{Etelä-Afrikka}
+\csdef{ecv@country@zm}{Sambia}
+\csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@label@address}{Osoite}
+\csdef{ecv@label@authors}{Tekijät}
+\csdef{ecv@label@business-sector}{Toimiala}
+\csdef{ecv@label@cefrlevels}{Tasot: A1 ja A2: Perustason kielitaito B1 ja B2: Itsenäisen kielenkäyttäjän kielitaito C1 ja C2: Taitavan kielenkäyttäjän kielitaito}
+\csdef{ecv@label@credit-type}{Opintopisteiden tyyppi}
+\csdef{ecv@label@credits}{Opintopisteiden määrä}
+\csdef{ecv@label@current}{Nykyinen}
+\csdef{ecv@label@department}{Osasto}
+\csdef{ecv@label@dob}{Syntymäaika}
+\csdef{ecv@label@drivinglicence}{Ajokortti}
+\csdef{ecv@label@email}{Sähköpostiosoite}
+\csdef{ecv@label@eqf-level}{EQF-taso}
+\csdef{ecv@label@eqf}{EQF-taso}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Opintoala}
+\csdef{ecv@label@final-grade}{Loppuarvosana}
+\csdef{ecv@label@gender-do_not_indicate}{Älä täytä}
+\csdef{ecv@label@gender-female}{Nainen}
+\csdef{ecv@label@gender-male}{Mies}
+\csdef{ecv@label@gender-other}{Muu}
+\csdef{ecv@label@gender}{Sukupuoli}
+\csdef{ecv@label@home}{Koti}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Lehden nimi}
+\csdef{ecv@label@learning-blended}{Monimuoto}
+\csdef{ecv@label@learning-hybrid}{Hybridi}
+\csdef{ecv@label@learning-online}{Verkossa}
+\csdef{ecv@label@learning-presential}{Paikan päällä}
+\csdef{ecv@label@learning-projectbased}{Projektipohjainen}
+\csdef{ecv@label@learning-researchlabbased}{Tutkimuslaboratoriopohjainen}
+\csdef{ecv@label@learning-workbased}{Työpohjainen}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Linkit}
+\csdef{ecv@label@link}{Linkki}
+\csdef{ecv@label@listening}{Kuullun ymmärtäminen}
+\csdef{ecv@label@mobile}{Matkapuhelin}
+\csdef{ecv@label@mode-of-learning}{Oppimistapa}
+\csdef{ecv@label@mothertongue}{Äidinkieli/-kielet}
+\csdef{ecv@label@nationality}{Kansalaisuus}
+\csdef{ecv@label@otherlanguages}{Muu kieli / Muut kielet}
+\csdef{ecv@label@other}{Muu}
+\csdef{ecv@label@page}{Sivu}
+\csdef{ecv@label@phone}{Puhelinnumero}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Julkaisija}
+\csdef{ecv@label@reading}{Luetun ymmärtäminen}
+\csdef{ecv@label@referee-email}{Sähköposti}
+\csdef{ecv@label@referee-phone}{Puhelin}
+\csdef{ecv@label@reference}{Viite}
+\csdef{ecv@label@speaking}{Puhuminen}
+\csdef{ecv@label@spokeninteraction}{Suullinen vuorovaikutus}
+\csdef{ecv@label@spokenproduction}{Puheen tuottaminen}
+\csdef{ecv@label@thesis}{Opinnäyte}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Ymmärtäminen}
+\csdef{ecv@label@volume}{Volyymi, numero, sivunumerot}
+\csdef{ecv@label@website}{Verkkosivusto}
+\csdef{ecv@label@work}{Työ}
+\csdef{ecv@label@writing}{Kirjoittaminen}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{armenialainen viittomakieli}
+\csdef{ecv@language@alb}{albania}
+\csdef{ecv@language@ara}{arabia}
+\csdef{ecv@language@arm}{armenia}
+\csdef{ecv@language@aze}{azeri}
+\csdef{ecv@language@baq}{baski}
+\csdef{ecv@language@bel}{valkovenäjä}
+\csdef{ecv@language@ben}{bengali}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{bosnia}
+\csdef{ecv@language@bqn}{bulgarialainen viittomakieli}
+\csdef{ecv@language@bul}{bulgaria}
+\csdef{ecv@language@cat}{katalaani}
+\csdef{ecv@language@chi}{kiina}
+\csdef{ecv@language@cnr}{montenegro}
+\csdef{ecv@language@csc}{katalonialainen viittomakieli}
+\csdef{ecv@language@cse}{tšekkiläinen viittomakieli}
+\csdef{ecv@language@csl}{kiinalainen viittomakieli}
+\csdef{ecv@language@csq}{kroatialainen viittomakieli}
+\csdef{ecv@language@cze}{tšekki}
+\csdef{ecv@language@dan}{tanska}
+\csdef{ecv@language@dse}{hollantilainen viittomakieli}
+\csdef{ecv@language@dsl}{tanskalainen viittomakieli}
+\csdef{ecv@language@dut}{hollanti}
+\csdef{ecv@language@eng}{englanti}
+\csdef{ecv@language@eso}{virolainen viittomakieli}
+\csdef{ecv@language@est}{viro}
+\csdef{ecv@language@fin}{suomi}
+\csdef{ecv@language@fre}{ranska}
+\csdef{ecv@language@fse}{suomalainen viittomakieli}
+\csdef{ecv@language@fsl}{ranskalainen viittomakieli}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{georgia}
+\csdef{ecv@language@ger}{saksa}
+\csdef{ecv@language@gle}{iiri}
+\csdef{ecv@language@glg}{galicia}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{kreikka}
+\csdef{ecv@language@gsg}{saksalainen viittomakieli}
+\csdef{ecv@language@gss}{kreikkalainen viittomakieli}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{heprea}
+\csdef{ecv@language@hin}{hindi}
+\csdef{ecv@language@hrv}{kroatia}
+\csdef{ecv@language@hsh}{unkarilainen viittomakieli}
+\csdef{ecv@language@hun}{unkari}
+\csdef{ecv@language@ice}{islanti}
+\csdef{ecv@language@icl}{islantilainen viittomakieli}
+\csdef{ecv@language@ise}{italialainen viittomakieli}
+\csdef{ecv@language@isg}{irlantilainen viittomakieli}
+\csdef{ecv@language@ita}{italia}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{japani}
+\csdef{ecv@language@jsl}{japanilainen viittomakieli}
+\csdef{ecv@language@kaz}{kazakki}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{korea}
+\csdef{ecv@language@kur}{kurdi}
+\csdef{ecv@language@kvk}{korealainen viittomakieli}
+\csdef{ecv@language@lat}{latina}
+\csdef{ecv@language@lav}{latvia}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{liettua}
+\csdef{ecv@language@lls}{liettualainen viittomakieli}
+\csdef{ecv@language@lsl}{latvialainen vittomakieli}
+\csdef{ecv@language@ltz}{luxenburgilainen}
+\csdef{ecv@language@mac}{makedonia}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{malaiji}
+\csdef{ecv@language@mdl}{maltalainen viittomakieli}
+\csdef{ecv@language@mlt}{malta}
+\csdef{ecv@language@nor}{norja}
+\csdef{ecv@language@nsl}{norjalainen viittomakieli}
+\csdef{ecv@language@oci}{oksitaani}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{persia}
+\csdef{ecv@language@pol}{puola}
+\csdef{ecv@language@por}{portugali}
+\csdef{ecv@language@psc}{persialainen viittomakieli}
+\csdef{ecv@language@pso}{puolalainen viittomakieli}
+\csdef{ecv@language@psr}{portugalilainen viittomakieli}
+\csdef{ecv@language@rms}{romanialainen viittomakieli}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{venäläinen viittomakieli}
+\csdef{ecv@language@rum}{romania}
+\csdef{ecv@language@rus}{venäjä}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{slovakki}
+\csdef{ecv@language@slv}{sloveeni}
+\csdef{ecv@language@spa}{espanja}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{serbia}
+\csdef{ecv@language@ssp}{espanjalainen viittomakieli}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{slovakialainen viittomakieli}
+\csdef{ecv@language@swe}{ruotsi}
+\csdef{ecv@language@swl}{ruotsalainen viittomakieli}
+\csdef{ecv@language@tam}{tamili}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{turkkilainen viittomakieli}
+\csdef{ecv@language@tur}{turkki}
+\csdef{ecv@language@ukl}{ukrainalainen viittomakieli}
+\csdef{ecv@language@ukr}{ukraina}
+\csdef{ecv@language@urd}{urdu}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{vietnam}
+\csdef{ecv@language@wel}{kymri}
+\csdef{ecv@language@wln}{valloni}
+\csdef{ecv@language@xml}{malesialainen viittomakieli}
+\csdef{ecv@language@yid}{jiddiš}
+\csdef{ecv@nace@A}{Maatalous, metsätalous ja kalatalous}
+\csdef{ecv@nace@B}{Kaivostoiminta ja louhinta}
+\csdef{ecv@nace@C}{Teollisuus}
+\csdef{ecv@nace@D}{Sähkö-, kaasu-, lämpö- ja ilmastointihuolto}
+\csdef{ecv@nace@E}{Vesihuolto, viemäri- ja jätevesihuolto,}
+\csdef{ecv@nace@F}{Rakentaminen}
+\csdef{ecv@nace@G}{Tukku- Ja Vähittäiskauppa;Moottoriajoneuvojen}
+\csdef{ecv@nace@H}{Kuljetus ja varastointi}
+\csdef{ecv@nace@I}{Majoitus- Ja Ravitsemistoiminta}
+\csdef{ecv@nace@J}{Informaatio Ja Viestintä}
+\csdef{ecv@nace@K}{Rahoitus- Ja Vakuutustoiminta}
+\csdef{ecv@nace@L}{Kiinteistöalan Toiminta}
+\csdef{ecv@nace@M}{Ammatillinen, Tieteellinen Ja Tekninen Toiminta}
+\csdef{ecv@nace@N}{Hallinto- Ja Tukipalvelutoiminta}
+\csdef{ecv@nace@O}{Julkinen Hallinto Ja Maanpuolustu3S; Pakollinen Sosiaalivakuutus}
+\csdef{ecv@nace@P}{Koulutus}
+\csdef{ecv@nace@Q}{Terveys- Ja Sosiaalipalvelut}
+\csdef{ecv@nace@R}{Taiteet, Viihde Ja Virkistys}
+\csdef{ecv@nace@S}{Muu palvelutoiminta}
+\csdef{ecv@nace@T}{Kotitaloudet työnantajina;kotitalouksien eriyttämätön toiminta tavaroiden ja palvelujen tuottamiseksi omaan käyttöön}
+\csdef{ecv@nace@U}{Kansainvälisten Organisaatioiden Ja Toimielinten Toiminta}
+\csdef{ecv@nationality@ad}{andorralainen}
+\csdef{ecv@nationality@ae}{Yhdistyneiden arabiemiirikuntien kansalainen}
+\csdef{ecv@nationality@af}{afganistanilainen}
+\csdef{ecv@nationality@ag}{Antigua ja Barbuda}
+\csdef{ecv@nationality@al}{albanialainen}
+\csdef{ecv@nationality@am}{armenialainen}
+\csdef{ecv@nationality@ao}{angolalainen}
+\csdef{ecv@nationality@ar}{argentinialainen}
+\csdef{ecv@nationality@at}{itävaltalainen}
+\csdef{ecv@nationality@au}{australialainen}
+\csdef{ecv@nationality@aw}{arubalainen}
+\csdef{ecv@nationality@az}{azerbaidžanilainen}
+\csdef{ecv@nationality@ba}{bosnia-herzegovinalainen}
+\csdef{ecv@nationality@bb}{barbadoslainen}
+\csdef{ecv@nationality@bd}{bangladeshilainen}
+\csdef{ecv@nationality@be}{belgialainen}
+\csdef{ecv@nationality@bf}{burkinafasolainen}
+\csdef{ecv@nationality@bg}{bulgarialinen}
+\csdef{ecv@nationality@bh}{bahrainilainen}
+\csdef{ecv@nationality@bi}{burundilainen}
+\csdef{ecv@nationality@bj}{beniniläinen}
+\csdef{ecv@nationality@bl}{Saint-Barthélemyn kansalainen}
+\csdef{ecv@nationality@bn}{bruneilainen}
+\csdef{ecv@nationality@bo}{bolivialainen}
+\csdef{ecv@nationality@bq}{bonairelainen}
+\csdef{ecv@nationality@br}{brasilialainen}
+\csdef{ecv@nationality@bs}{bahamalainen}
+\csdef{ecv@nationality@bt}{bhutanilainen}
+\csdef{ecv@nationality@bw}{botswanalainen}
+\csdef{ecv@nationality@by}{valkovenäläinen}
+\csdef{ecv@nationality@bz}{belizeläinen}
+\csdef{ecv@nationality@ca}{kanadalainen}
+\csdef{ecv@nationality@cd}{kongolainen (Kongon demokraattinen tasavalta)}
+\csdef{ecv@nationality@cf}{keskiafrikkalainen}
+\csdef{ecv@nationality@cg}{kongolainen (Kongon tasavalta)}
+\csdef{ecv@nationality@ch}{sveitsiläinen}
+\csdef{ecv@nationality@ci}{norsunluurannikkolainen}
+\csdef{ecv@nationality@cl}{chileläinen}
+\csdef{ecv@nationality@cm}{kamerunialainen}
+\csdef{ecv@nationality@cn}{kiinalainen}
+\csdef{ecv@nationality@co}{kolumbialainen}
+\csdef{ecv@nationality@cr}{costaricalainen}
+\csdef{ecv@nationality@cu}{kuubalainen}
+\csdef{ecv@nationality@cv}{kapverdeläinen}
+\csdef{ecv@nationality@cw}{curaçaolainen}
+\csdef{ecv@nationality@cy}{kyproslainen}
+\csdef{ecv@nationality@cz}{tsekkiläinen}
+\csdef{ecv@nationality@de}{saksalainen}
+\csdef{ecv@nationality@dj}{djiboutilainen}
+\csdef{ecv@nationality@dk}{tanskalainen}
+\csdef{ecv@nationality@dm}{dominicalainen}
+\csdef{ecv@nationality@do}{Dominikaanisen tasavallan kansalainen}
+\csdef{ecv@nationality@dz}{algerialainen}
+\csdef{ecv@nationality@ec}{ecuadorilainen}
+\csdef{ecv@nationality@ee}{virolainen}
+\csdef{ecv@nationality@eg}{egyptiläinen}
+\csdef{ecv@nationality@el}{kreikkalainen}
+\csdef{ecv@nationality@er}{eritrealainen}
+\csdef{ecv@nationality@es}{espanjalainen}
+\csdef{ecv@nationality@et}{etiopialainen}
+\csdef{ecv@nationality@fi}{suomalainen}
+\csdef{ecv@nationality@fj}{fijiläinen}
+\csdef{ecv@nationality@fm}{mikronesialainen}
+\csdef{ecv@nationality@fr}{ranskalainen}
+\csdef{ecv@nationality@ga}{gabonilainen}
+\csdef{ecv@nationality@gd}{granadalainen}
+\csdef{ecv@nationality@ge}{georgialainen}
+\csdef{ecv@nationality@gh}{ghanalainen}
+\csdef{ecv@nationality@gi}{britti (Gibraltar)}
+\csdef{ecv@nationality@gl}{grönlantilainen}
+\csdef{ecv@nationality@gm}{gambialainen}
+\csdef{ecv@nationality@gn}{guinealainen}
+\csdef{ecv@nationality@gq}{Päiväntasaajan Guinean kansalainen}
+\csdef{ecv@nationality@gt}{guatemalalainen}
+\csdef{ecv@nationality@gw}{guinea-bissaulainen}
+\csdef{ecv@nationality@gy}{guyanalainen}
+\csdef{ecv@nationality@hn}{hondurasilainen}
+\csdef{ecv@nationality@hr}{kroatialainen}
+\csdef{ecv@nationality@ht}{haitilainen}
+\csdef{ecv@nationality@hu}{unkarilainen}
+\csdef{ecv@nationality@id}{indonesialainen}
+\csdef{ecv@nationality@ie}{irlantilainen}
+\csdef{ecv@nationality@il}{israelilainen}
+\csdef{ecv@nationality@in}{intialainen}
+\csdef{ecv@nationality@iq}{irakilainen}
+\csdef{ecv@nationality@ir}{iranilainen}
+\csdef{ecv@nationality@is}{islantilainen}
+\csdef{ecv@nationality@it}{italialainen}
+\csdef{ecv@nationality@jm}{jamaikalainen}
+\csdef{ecv@nationality@jo}{jordanialainen}
+\csdef{ecv@nationality@jp}{japanilainen}
+\csdef{ecv@nationality@ke}{kenialainen}
+\csdef{ecv@nationality@kg}{kirgisialainen}
+\csdef{ecv@nationality@kh}{kambodžalainen}
+\csdef{ecv@nationality@ki}{kiribatilainen}
+\csdef{ecv@nationality@km}{komorilainen}
+\csdef{ecv@nationality@kn}{sainkittsnevisläinen}
+\csdef{ecv@nationality@kp}{pohjoiskorealainen (Korean demokraattinen kansantasavalta)}
+\csdef{ecv@nationality@kr}{eteläkorealainen (Korean tasavalta)}
+\csdef{ecv@nationality@kw}{kuwaitilainen}
+\csdef{ecv@nationality@kz}{kazakstanilainen}
+\csdef{ecv@nationality@la}{laoslainen}
+\csdef{ecv@nationality@lb}{libanonilainen}
+\csdef{ecv@nationality@lc}{saintlucialainen}
+\csdef{ecv@nationality@li}{lichtensteiniläinen}
+\csdef{ecv@nationality@lk}{srilankalainen}
+\csdef{ecv@nationality@lr}{liberialainen}
+\csdef{ecv@nationality@ls}{lesotholainen}
+\csdef{ecv@nationality@lt}{liettualainen}
+\csdef{ecv@nationality@lu}{luxenburgilainen}
+\csdef{ecv@nationality@lv}{latvialainen}
+\csdef{ecv@nationality@ly}{libyalainen}
+\csdef{ecv@nationality@ma}{marokkolainen}
+\csdef{ecv@nationality@mc}{monacolainen}
+\csdef{ecv@nationality@md}{moldovolainen}
+\csdef{ecv@nationality@me}{montenegrolainen}
+\csdef{ecv@nationality@mg}{madakaskarilainen}
+\csdef{ecv@nationality@mh}{marshallinsaarelainen}
+\csdef{ecv@nationality@mk}{makedonialainen/Pohjois-Makedonian tasavallan kansalainen}
+\csdef{ecv@nationality@ml}{malilailnen}
+\csdef{ecv@nationality@mm}{burmalainen (myanmarilainen)}
+\csdef{ecv@nationality@mn}{mongolialainen}
+\csdef{ecv@nationality@mr}{mauritanialainen}
+\csdef{ecv@nationality@mt}{maltalainen}
+\csdef{ecv@nationality@mu}{mauritiuslainen}
+\csdef{ecv@nationality@mv}{malediivilainen}
+\csdef{ecv@nationality@mw}{malawilainen}
+\csdef{ecv@nationality@mx}{meksikolainen}
+\csdef{ecv@nationality@my}{malesialainen}
+\csdef{ecv@nationality@mz}{mosambikilainen}
+\csdef{ecv@nationality@na}{namibialainen}
+\csdef{ecv@nationality@nc}{kaledonialainen}
+\csdef{ecv@nationality@ne}{nigeriläinen (Niger)}
+\csdef{ecv@nationality@ng}{nigerialainen (Nigeria)}
+\csdef{ecv@nationality@ni}{nicaragualainen}
+\csdef{ecv@nationality@nl}{alankomaalainen}
+\csdef{ecv@nationality@no}{norjalainen}
+\csdef{ecv@nationality@np}{nepalilainen}
+\csdef{ecv@nationality@nr}{naurulainen}
+\csdef{ecv@nationality@nz}{uusiseelantilainen}
+\csdef{ecv@nationality@om}{omanilainen}
+\csdef{ecv@nationality@pa}{panamalainen}
+\csdef{ecv@nationality@pe}{perulainen}
+\csdef{ecv@nationality@pf}{Ranskan Polynesia}
+\csdef{ecv@nationality@pg}{papuauusiguinealainen, Papua-Uusi-Guinean kansalainen}
+\csdef{ecv@nationality@ph}{filippiiniläinen}
+\csdef{ecv@nationality@pk}{pakistanilainen}
+\csdef{ecv@nationality@pl}{puolalainen}
+\csdef{ecv@nationality@pm}{Saint-Pierren kansalainen}
+\csdef{ecv@nationality@ps}{palestiinalainen (Palestiinalaisten kansallinen hallinto)}
+\csdef{ecv@nationality@pt}{portugalilainen}
+\csdef{ecv@nationality@pw}{palaulainen}
+\csdef{ecv@nationality@py}{paraguaylainen}
+\csdef{ecv@nationality@qa}{qatarilainen}
+\csdef{ecv@nationality@ro}{romanialainen}
+\csdef{ecv@nationality@rs}{serbialainen}
+\csdef{ecv@nationality@ru}{venäläinen}
+\csdef{ecv@nationality@rw}{ruandalainen}
+\csdef{ecv@nationality@sa}{saudiarabialainen}
+\csdef{ecv@nationality@sb}{salomonsaarelainen}
+\csdef{ecv@nationality@sc}{seychelliläinen, Seychellien kansalainen}
+\csdef{ecv@nationality@sd}{sudanilainen}
+\csdef{ecv@nationality@se}{ruotsalainen}
+\csdef{ecv@nationality@sg}{singaporilainen}
+\csdef{ecv@nationality@si}{slovenialainen}
+\csdef{ecv@nationality@sk}{slovakialainen}
+\csdef{ecv@nationality@sl}{sierraleonelainen}
+\csdef{ecv@nationality@sm}{sanmarinolainen}
+\csdef{ecv@nationality@sn}{senegalilainen}
+\csdef{ecv@nationality@so}{somalialainen}
+\csdef{ecv@nationality@sr}{surinamilainen}
+\csdef{ecv@nationality@ss}{eteläsudanilainen}
+\csdef{ecv@nationality@st}{sãotométríncipeläinen, São Tomé ja Príncipen kansalainen}
+\csdef{ecv@nationality@sv}{salvadorilainen}
+\csdef{ecv@nationality@sx}{Sint Maartenin kansalainen}
+\csdef{ecv@nationality@sy}{syyrialainen}
+\csdef{ecv@nationality@sz}{swazimaalainen}
+\csdef{ecv@nationality@td}{tšadilainen}
+\csdef{ecv@nationality@tf}{ranskalainen (Ranskan alueet)}
+\csdef{ecv@nationality@tg}{togolainen}
+\csdef{ecv@nationality@th}{thaimaalainen}
+\csdef{ecv@nationality@tj}{tadžikistanilainen}
+\csdef{ecv@nationality@tl}{timorilainen}
+\csdef{ecv@nationality@tm}{turkmenistanilainen}
+\csdef{ecv@nationality@tn}{tunisialainen}
+\csdef{ecv@nationality@to}{tongalainen}
+\csdef{ecv@nationality@tr}{turkkilainen}
+\csdef{ecv@nationality@tt}{Trinidadin ja Tobagon kansalainen}
+\csdef{ecv@nationality@tv}{tuvalulainen}
+\csdef{ecv@nationality@tw}{taiwanilainen}
+\csdef{ecv@nationality@tz}{tansanialainen}
+\csdef{ecv@nationality@ua}{ukrainalainen}
+\csdef{ecv@nationality@ug}{ugandalainen}
+\csdef{ecv@nationality@uk}{brittiläinen, Iso-Britannian kansalainen}
+\csdef{ecv@nationality@us}{yhdysvaltalainen, amerikkalainen}
+\csdef{ecv@nationality@uy}{uruguaylainen}
+\csdef{ecv@nationality@uz}{uzbekistasnilainen}
+\csdef{ecv@nationality@va}{Vatikaanin kaupunkivaltion kansalainen}
+\csdef{ecv@nationality@vc}{saintvincentgrenadiiniläinen}
+\csdef{ecv@nationality@ve}{venezuelalalinen}
+\csdef{ecv@nationality@vn}{vietnamilainen}
+\csdef{ecv@nationality@vu}{vanuatulainen}
+\csdef{ecv@nationality@wf}{Wallis ja Futuna}
+\csdef{ecv@nationality@ws}{samoalainen}
+\csdef{ecv@nationality@xk}{kosovalainen}
+\csdef{ecv@nationality@ye}{jemeniläinen}
+\csdef{ecv@nationality@za}{eteläarfikkalainen}
+\csdef{ecv@nationality@zm}{sambialainen}
+\csdef{ecv@nationality@zw}{zimbabwelainen}
+\csdef{ecv@title@about-me}{Esittelyteksti}
+\csdef{ecv@title@certifications}{Sertifioinnit}
+\csdef{ecv@title@conference-seminar}{Konferenssit ja seminaarit}
+\csdef{ecv@title@creative-works}{Luova työ}
+\csdef{ecv@title@driving-licence}{Ajokortti}
+\csdef{ecv@title@education-training}{Koulutus}
+\csdef{ecv@title@hobbies-interests}{Harrastukset ja kiinnostuksen kohteet}
+\csdef{ecv@title@honour-award}{Tunnustukset ja palkinnot}
+\csdef{ecv@title@language}{Kielitaito}
+\csdef{ecv@title@membership}{Verkostot ja jäsenyydet}
+\csdef{ecv@title@profile-skills}{Taidot}
+\csdef{ecv@title@projects}{Projektit}
+\csdef{ecv@title@publication}{Julkaisut}
+\csdef{ecv@title@recommendation}{Suositukset}
+\csdef{ecv@title@social-or-political-activity}{Yhteiskunnallinen ja poliittinen toiminta}
+\csdef{ecv@title@volunteering}{Vapaaehtoistyö}
+\csdef{ecv@title@work-experience}{Työkokemus}

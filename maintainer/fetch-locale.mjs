@@ -21,7 +21,7 @@ const CE = "compact-cv-editor.cv-data-editor.";
 const LABELS = {
   dob: [`${T1}personal-information.birthdate`], gender: [`${T1}personal-information.gender`], nationality: [`${T1}personal-information.nationality`],
   phone: [`${CE}personal-information.edit-form.phone-number-label`], email: [`${T1}personal-information.emails`], website: [`${T1}personal-information.website`],
-  address: [`${T1}personal-information.addresses`], home: [`${T1}personal-information.home`], work: [`${T1}personal-information.work`], mobile: [`${T1}personal-information.mobile`],
+  address: ["profile.personal-information.label.address", `${T1}personal-information.addresses`], home: [`${T1}personal-information.home`], work: [`${T1}personal-information.work`], mobile: [`${T1}personal-information.mobile`],
   other: [`${T1}personal-information.other`], "gender-male": ["profile.personal-information.sex.male"], "gender-female": ["profile.personal-information.sex.female"],
   "gender-other": ["profile.personal-information.sex.other"], "gender-do_not_indicate": ["profile.personal-information.sex.do_not_indicate"],
   facebook: [`${T1}personal-information.facebook`], twitter: [`${T1}personal-information.twitter`], instagram: [`${T1}personal-information.instagram`],
@@ -30,7 +30,7 @@ const LABELS = {
   understanding: [`${T1}language-skills.table.understanding`], speaking: [`${T1}language-skills.table.speaking`], writing: [`${T1}language-skills.table.writing`],
   listening: [`${T1}language-skills.table.listening`], reading: [`${T1}language-skills.table.reading`], spokenproduction: [`${T1}language-skills.table.spoken-production`],
   spokeninteraction: [`${T1}language-skills.table.spoken-interaction`], cefrlevels: ["profile.language.note", `${T1}language-skills.language-note`],
-  drivinglicence: [`${T1}driving-licence.driving-licence`], current: ["global.edit-form.current"], link: [`${T1}common.link`], links: [`${T1}common.links`],
+  drivinglicence: ["profile.driving-licence.title", `${T1}driving-licence.driving-licence`], current: ["global.edit-form.current"], link: [`${T1}common.link`], links: [`${T1}common.links`],
   "business-sector": [`${C}work-experience.business-sector`], department: [`${C}work-experience.department`], "final-grade": [`${C}education-training.final-grade`],
   "eqf-level": [`${C}education-training.eqf-level`], eqf: ["courses.eqf-level"], thesis: [`${C}education-training.thesis`], "field-of-study": [`${C}education-training.field-of-study`],
   credits: [`${C}education-training.credit-number`], "credit-type": [`${C}education-training.credit-type`], authors: [`${T1}publications.author`], journal: [`${T1}publications.journal-reference`],

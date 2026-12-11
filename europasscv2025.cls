@@ -54,21 +54,48 @@
 
 % Language: the English name or the ISO 639-1 code of a language with labels in locale/
 \newcommand{\ecv@lang}{english}% Default to english
+\newcommand{\ecv@langcode}{en}
+% Capitals by the rules of the language: Greek capitals have no accents.
+\ExplSyntaxOn
+\NewDocumentCommand{\ecv@upper}{m}{\exp_args:No \text_uppercase:nn {\ecv@langcode} {#1}}
+\ExplSyntaxOff
 \newcommand{\ecv@declarelang}[2]{%
-    \DeclareOption{#1}{\renewcommand{\ecv@lang}{#2}}%
-    \DeclareOption{#2}{\renewcommand{\ecv@lang}{#2}}%
+    \DeclareOption{#1}{\renewcommand{\ecv@lang}{#2}\renewcommand{\ecv@langcode}{#1}}%
+    \DeclareOption{#2}{\renewcommand{\ecv@lang}{#2}\renewcommand{\ecv@langcode}{#1}}%
 }
 \ecv@declarelang{en}{english}
 \ecv@declarelang{de}{german}
 \ecv@declarelang{hu}{hungarian}
 \ecv@declarelang{it}{italian}
 \ecv@declarelang{ro}{romanian}
+\ecv@declarelang{fr}{french}
+\ecv@declarelang{es}{spanish}
+\ecv@declarelang{pt}{portuguese}
+\ecv@declarelang{nl}{dutch}
+\ecv@declarelang{pl}{polish}
+\ecv@declarelang{el}{greek}
+\ecv@declarelang{bg}{bulgarian}
+\ecv@declarelang{cs}{czech}
+\ecv@declarelang{da}{danish}
+\ecv@declarelang{et}{estonian}
+\ecv@declarelang{fi}{finnish}
+\ecv@declarelang{hr}{croatian}
+\ecv@declarelang{ga}{irish}
+\ecv@declarelang{is}{icelandic}
+\ecv@declarelang{lv}{latvian}
+\ecv@declarelang{lt}{lithuanian}
+\ecv@declarelang{mt}{maltese}
+\ecv@declarelang{no}{norwegian}
+\ecv@declarelang{sk}{slovak}
+\ecv@declarelang{sl}{slovenian}
+\ecv@declarelang{sv}{swedish}
 
 % Size of the text: small, medium (default) or large, as in the web editor
+\newcommand{\ecv@sizeindex}{2}% 1 small, 2 medium, 3 large
 \newcommand{\ecv@scale}{1}
-\DeclareOption{size-small}{\renewcommand{\ecv@scale}{0.9}}
-\DeclareOption{size-medium}{\renewcommand{\ecv@scale}{1}}
-\DeclareOption{size-large}{\renewcommand{\ecv@scale}{1.1}}
+\DeclareOption{size-small}{\renewcommand{\ecv@scale}{0.9}\renewcommand{\ecv@sizeindex}{1}}
+\DeclareOption{size-medium}{\renewcommand{\ecv@scale}{1}\renewcommand{\ecv@sizeindex}{2}}
+\DeclareOption{size-large}{\renewcommand{\ecv@scale}{1.1}\renewcommand{\ecv@sizeindex}{3}}
 
 % Color schemes
 \newcommand{\ecv@colorscheme}{default}% Default color scheme
@@ -141,7 +168,15 @@
 \else
     % XeLaTex and LuaLaTex
     \RequirePackage{fontspec}
-    \newcommand{\ecv@setfont}[1]{\setmainfont{#1}\setsansfont{#1}}
+    % Characters the font lacks (Chinese, Japanese, Korean) come from Noto Sans CJK when it is installed and the engine is LuaLaTeX.
+    \newcommand{\ecv@fontoptions}{}
+    \IfFontExistsTF{Noto Sans CJK JP}{%
+        \@ifundefined{directlua}{}{%
+            \directlua{luaotfload.add_fallback("ecvfallback", {"Noto Sans CJK JP:mode=node;script=*;"})}%
+            \renewcommand{\ecv@fontoptions}{RawFeature={fallback=ecvfallback}}%
+        }%
+    }{}
+    \newcommand{\ecv@setfont}[1]{\setmainfont[\ecv@fontoptions]{#1}\setsansfont[\ecv@fontoptions]{#1}}
     \newcommand{\ecv@tryfonts}[1]{%
         \@for\ecv@fontname:=#1\do{%
             \ifdefempty{\ecv@fontfound}{%
@@ -197,6 +232,8 @@
   footskip=20pt
 }
 \setlength{\topskip}{10pt}
+% With the logo on every page, the text of the pages after the first starts 34.1 pt lower.
+\AddToHook{shipout/after}{\ifecv@logoall\global\topskip=44.1pt\relax\fi}
 
 % ============================================================
 % LOAD COLORS SCHEMES
@@ -227,8 +264,17 @@
 % ============================================================
 % TEXT SIZES (scaled by the size-* option)
 % ============================================================
-% \ecv@fs{size}{leading} sets the font size and leading in points, times the scale.
-\newcommand{\ecv@fs}[2]{\fontsize{\fpeval{#1*\ecv@scale}pt}{\fpeval{#2*\ecv@scale}pt}\selectfont}
+% \ecv@fs{size}{leading} sets the size and leading of the medium design; the editor's small and large designs use
+% these sizes (the name 14 and 18 pt, the titles 10 and 13, the text 9 and 11, the dates 8 and 10), the footer stays at 8 pt.
+\newcommand{\ecv@pick}[3]{\ifcase\ecv@sizeindex\or#1\or#2\or#3\fi}
+\newcommand{\ecv@mapsize}[1]{%
+    \ifnum#1=16 \ecv@pick{14}{16}{18}\else
+    \ifnum#1=11 \ecv@pick{10}{11}{13}\else
+    \ifnum#1=10 \ecv@pick{9}{10}{11}\else
+    \ifnum#1=9 \ecv@pick{8}{9}{10}\else
+    \ifnum#1=8 8\else \fpeval{#1*\ecv@scale}\fi\fi\fi\fi\fi%
+}
+\newcommand{\ecv@fs}[2]{\edef\ecv@thesize{\ecv@mapsize{#1}}\fontsize{\ecv@thesize pt}{\fpeval{#2*\ecv@thesize/#1}pt}\selectfont}
 \newcommand{\ecv@body}{\ecv@fs{10}{12}}
 \newcommand{\ecv@small}{\ecv@fs{9}{11}}
 \newcommand{\ecv@section}{\ecv@fs{11}{13}}
@@ -273,8 +319,8 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlist{nosep}
-\setlist[itemize]{leftmargin=36.8pt,itemindent=-6.5pt,labelsep=0pt,labelwidth=0pt,label={\textbullet\hspace{3.5pt}},topsep=0pt}
-\setlist[enumerate]{leftmargin=36.8pt,itemindent=-8pt,labelsep=0pt,labelwidth=0pt,label={\arabic*.\hspace{3pt}},topsep=0pt}
+\setlist[itemize]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-6.5pt,labelsep=0pt,labelwidth=0pt,label={\textbullet\hspace{3.5pt}},topsep=0pt}
+\setlist[enumerate]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-8pt,labelsep=0pt,labelwidth=0pt,label={\arabic*.\hspace{3pt}},topsep=0pt}
 \renewcommand{\normalcolor}{\color{ecv@color@text}}
 \AtBeginDocument{\pagestyle{ecv@footer}\normalcolor\ecv@body}
 
@@ -324,7 +370,9 @@
 \newcommand{\ecvcountry}[1]{\ifcsname ecv@country@#1\endcsname\csname ecv@country@#1\endcsname\else#1\fi}
 \newcommand{\ecvnationalityname}[1]{\ifcsname ecv@nationality@#1\endcsname\csname ecv@nationality@#1\endcsname\else#1\fi}
 \newcommand{\ecvlanguagename}[1]{\ifcsname ecv@language@#1\endcsname\csname ecv@language@#1\endcsname\else#1\fi}
-\newcommand{\ecvcurrent}{\ecvlabel{current}}
+% The word for an ongoing period is capitalised in the date line of every kind of entry but work experience.
+\newcommand{\ecv@currentcase}[1]{#1}
+\newcommand{\ecvcurrent}{\ecv@currentcase{\ecvlabel{current}}}
 \newcommand{\ecvlearning}[1]{\ecvlabel{learning-#1}}
 \newcommand{\ecvlabelgender}[1]{\ecvlabel{gender-#1}}
 \newcommand{\ecveqf}[1]{\ecvlabel{eqf}~#1}
@@ -369,6 +417,12 @@
 \newcommand{\ecvsocial}[2]{\ecv@info@add{#1}{\ecvhref{#2}{\ecv@breakable{#2}}}}
 \newcommand{\ecvim}[2]{\ecv@info@add{#1}{#2}}
 
+% The header moves down with the size: the name by 1.95 pt and the items by 3.4 pt for each step from medium.
+% Without the logo the whole header is 32.6 pt higher.
+\newcommand{\ecv@logoroom}{\ifecv@nologo 0\else 32.6\fi}
+\newcommand{\ecv@namey}{\fpeval{62.5+1.95*(\ecv@sizeindex-2)-32.6+\ecv@logoroom}pt}
+\newcommand{\ecv@ruley}{\fpeval{75.5+1.95*(\ecv@sizeindex-2)-32.6+\ecv@logoroom}pt}
+\newcommand{\ecv@itemsy}{\fpeval{95.5+3.4*(\ecv@sizeindex-2)-32.6+\ecv@logoroom}pt}
 \newsavebox{\ecv@headerbox}%
 \newlength{\ecv@header@height}%
 \newlength{\ecv@header@contentwidth}%
@@ -380,17 +434,17 @@
         \parbox[t]{\ecv@header@contentwidth}{\RaggedRight\ecv@fs{10}{22.3}\color{ecv@color@info}\ecv@personalinfolist}%
     }%
     % name baseline 62.5 pt, rule 75.5 pt, first line of items 95.5 pt, 24.5 pt below the last one
-    \setlength{\ecv@header@height}{\dimexpr 95.5pt+\dp\ecv@headerbox+24.5pt\relax}%
+    \setlength{\ecv@header@height}{\dimexpr\ecv@itemsy+\dp\ecv@headerbox+24.5pt\relax}%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip-2.4pt\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
         \fill[ecv@color@accent]([yshift=-\ecv@header@height]current page.north west)rectangle(current page.north east);%
         \ifecv@nologo\else\node[anchor=north east,inner sep=0pt] at ([xshift=-14.17pt,yshift=-12.76pt]current page.north east){\ecv@logo};\fi%
-        \node[anchor=base west,inner sep=0pt] at ([xshift=14.17pt,yshift=-62.5pt]current page.north west)%
+        \node[anchor=base west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@namey]current page.north west)%
             {\color{ecv@color@title}\ecv@fs{16}{20}\ecv@heavy\ecv@info@name};%
-        \draw[ecv@color@rule,line width=1pt]([xshift=14.17pt,yshift=-75.5pt]current page.north west)--([xshift=-14.17pt,yshift=-75.5pt]current page.north east);%
+        \draw[ecv@color@rule,line width=1pt]([xshift=14.17pt,yshift=-\ecv@ruley]current page.north west)--([xshift=-14.17pt,yshift=-\ecv@ruley]current page.north east);%
         \ifecv@photo\node[anchor=north west,inner sep=0pt]at([xshift=14.17pt,yshift=-90pt]current page.north west){\begin{tikzpicture}\clip(0,0)circle(0.5\ecv@photosize);\node at(0,0){\includegraphics[width=\ecv@photosize,height=\ecv@photosize,keepaspectratio=false]{\ecv@photo}};\end{tikzpicture}};\fi%
-        \node[anchor=north west,inner sep=0pt] at ([xshift=14.17pt,yshift=-95.5pt+\fpeval{10*\ecv@scale}pt*0.8]current page.north west)%
+        \node[anchor=north west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@itemsy+\ecv@mapsize{10}pt*0.8]current page.north west)%
             {\usebox{\ecv@headerbox}};%
     \end{tikzpicture}%
     \par\nopagebreak\global\ecv@firstsectiontrue%
@@ -413,7 +467,7 @@
 \newcommand{\ecvsection}[1]{%
     \par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
     \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@dot](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
-    {\color{ecv@color@section}\ecv@section\ecv@heavy\MakeUppercase{#1}}\par\nopagebreak\vspace{-3pt}%
+    {\color{ecv@color@section}\ecv@section\ecv@heavy\ecv@upper{#1}}\par\nopagebreak\vspace{-3pt}%
     \noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{3.7pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
@@ -472,10 +526,11 @@
 % Work experience (no star) and education (star): the title in capitals, the rest after it.
 \NewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
+    \IfBooleanTF{#1}{\renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}}{\renewcommand{\ecv@currentcase}[1]{##1}}%
     \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{1.8pt}{6.5pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
     \IfBooleanTF{#1}{%
         \ifdefempty{\ecv@entry@date}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.9pt}}%
-        {\color{ecv@color@highlight}\ecv@section\textbf{\MakeUppercase{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@entry@org}}\par%
+        {\color{ecv@color@highlight}\ecv@section\textbf{\ecv@upper{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@entry@org}}\par%
         \nopagebreak\vspace{2pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par%
     }{%
         {\color{ecv@color@highlight}\textbf{\MakeUppercase{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \MakeUppercase{\ecv@entry@org}}}%
@@ -485,9 +540,10 @@
 }
 % Every other kind of entry: the date and place above, the title below, then the description and the details.
 \NewDocumentCommand{\ecvitem}{m}{%
+    \renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{\ecv@entrygap{0pt}{6.6pt}}{\ecv@entrygap{0pt}{11.2pt}}}{\ecv@entrygap{0pt}{11.2pt}}%
-    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\MakeUppercase{\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
+    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
     {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
     \nopagebreak\vspace{2.7pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak%
     \renewcommand{\ecv@nodetailsgap}{0pt}\renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
@@ -506,15 +562,15 @@
 
 \newcommand{\ecvmothertongue}[1]{%
     \ifdefempty{\ecv@mtlist}{%
-        \renewcommand{\ecv@mtlist}{\MakeUppercase{#1}}%
+        \renewcommand{\ecv@mtlist}{\ecv@upper{#1}}%
     }{%
-        \gappto{\ecv@mtlist}{\ecv@sep\MakeUppercase{#1}}%
+        \gappto{\ecv@mtlist}{\ecv@sep\ecv@upper{#1}}%
     }%
 }
 
 \newcount\ecv@langrow
 \newcommand{\ecv@languagerow}[6]{%
-    \hspace{5.7pt}\textcolor{ecv@color@tableitem}{\ecv@heavy\MakeUppercase{#1}} &%
+    \hspace{5.7pt}\textcolor{ecv@color@tableitem}{\ecv@heavy\ecv@upper{#1}} &%
     \textcolor{ecv@color@tableitem}{#2} &%
     \textcolor{ecv@color@tableitem}{#3} &%
     \textcolor{ecv@color@tableitem}{#4} &%
@@ -540,13 +596,13 @@
         \par\vspace{6.9pt}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
         \arrayrulecolor{ecv@color@tablesep}\renewcommand{\arraystretch}{2.0}\setlength{\tabcolsep}{1pt}%
         \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}X}@{}}%
-            & \multicolumn{2}{c}{\textbf{\MakeUppercase{\ecvlabel{understanding}}}} & \multicolumn{2}{c}{\textbf{\MakeUppercase{\ecvlabel{speaking}}}} & \textbf{\MakeUppercase{\ecvlabel{writing}}} \\[-9pt]
+            & \multicolumn{2}{c}{\textbf{\ecv@upper{\ecvlabel{understanding}}}} & \multicolumn{2}{c}{\textbf{\ecv@upper{\ecvlabel{speaking}}}} & \textbf{\ecv@upper{\ecvlabel{writing}}} \\[-9pt]
             \arrayrulecolor{ecv@color@tablesep!30}%
             & \ecv@body\ecvlabel{listening} & \ecv@body\ecvlabel{reading} & \ecv@body\ecvlabel{spokenproduction} & \ecv@body\ecvlabel{spokeninteraction} & \\[-7.5pt]\hline%
             \ecv@langrows%
         \end{tabularx}\par%
     }%
-    \ifecv@cefrlevels\par\vspace{6.6pt}\noindent{\ecv@small\itshape\color{ecv@color@sep}\ecvlabel{cefrlevels}}\par\fi%
+    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{6.6pt}\noindent{\ecv@small\itshape\color{ecv@color@sep}\ecvlabel{cefrlevels}}\par\fi\fi%
 }
 
 % ============================================================
@@ -577,12 +633,13 @@
 % ============================================================
 \newcommand{\ecv@licenceslist}{}
 
+% One line for each category, as the web editor sets them.
 \newcommand{\ecvdrivinglicence}[1]{%
-    \ifdefempty{\ecv@licenceslist}{\gdef\ecv@licenceslist{#1}}{\xappto\ecv@licenceslist{\unexpanded{,\ #1}}}%
+    \par\noindent{\color{ecv@color@black}\textbf{\ecvlabel{drivinglicence}:}~#1}\par\vspace{5pt}%
 }
 
 \newenvironment{ecvdrivinglicences}[1][]{%
     \gdef\ecv@licenceslist{}%
 }{%
-    \par\noindent{\color{ecv@color@black}\textbf{\ecvlabel{drivinglicence}:}~\ecv@licenceslist}\par\vspace{4pt}%
+    \vspace{-1pt}%
 }

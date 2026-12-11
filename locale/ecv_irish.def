@@ -1,0 +1,676 @@
+% ecv_irish.def
+% Irish language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+\ProvidesFile{ecv_irish.def}[Europass labels in irish]
+%
+\csdef{ecv@country@ac}{San Héilin, Oileán na Deascabhála}
+\csdef{ecv@country@ad}{Andóra}
+\csdef{ecv@country@ae}{Aontas na nÉimíríochtaí Arabacha}
+\csdef{ecv@country@af}{An Afganastáin}
+\csdef{ecv@country@ag}{Antigua agus Barbúda}
+\csdef{ecv@country@ai}{Angaíle}
+\csdef{ecv@country@al}{An Albáin}
+\csdef{ecv@country@am}{An Airméin}
+\csdef{ecv@country@ao}{Angóla}
+\csdef{ecv@country@ar}{An Airgintín}
+\csdef{ecv@country@as}{Samó Meiriceánach}
+\csdef{ecv@country@at}{An Ostair}
+\csdef{ecv@country@au}{An Astráil}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{An Asarbaiseáin}
+\csdef{ecv@country@ba}{An Bhoisnia agus an Heirseagaivéin}
+\csdef{ecv@country@bb}{Barbadós}
+\csdef{ecv@country@bd}{An Bhanglaidéis}
+\csdef{ecv@country@be}{An Bheilg}
+\csdef{ecv@country@bf}{Buircíne Fasó}
+\csdef{ecv@country@bg}{An Bhulgáir}
+\csdef{ecv@country@bh}{Bairéin}
+\csdef{ecv@country@bi}{An Bhurúin}
+\csdef{ecv@country@bj}{Beinin}
+\csdef{ecv@country@bl}{Saint-Barthélemy}
+\csdef{ecv@country@bm}{Beirmiúda}
+\csdef{ecv@country@bn}{Brúiné}
+\csdef{ecv@country@bo}{An Bholaiv}
+\csdef{ecv@country@bq}{Bonaire, Sint Eustatius agus Saba}
+\csdef{ecv@country@br}{An Bhrasaíl}
+\csdef{ecv@country@bs}{Na Bahámaí}
+\csdef{ecv@country@bt}{An Bhútáin}
+\csdef{ecv@country@bw}{An Bhotsuáin}
+\csdef{ecv@country@by}{An Bhealarúis}
+\csdef{ecv@country@bz}{An Bheilís}
+\csdef{ecv@country@ca}{Ceanada}
+\csdef{ecv@country@cd}{Poblacht Dhaonlathach an Chongó}
+\csdef{ecv@country@cf}{Poblacht na hAfraice Láir}
+\csdef{ecv@country@cg}{An Congó}
+\csdef{ecv@country@ch}{An Eilvéis}
+\csdef{ecv@country@ci}{An Cósta Eabhair}
+\csdef{ecv@country@ck}{Oileáin Cook}
+\csdef{ecv@country@cl}{An tSile}
+\csdef{ecv@country@cm}{Camarún}
+\csdef{ecv@country@cn}{An tSín}
+\csdef{ecv@country@co}{An Cholóim}
+\csdef{ecv@country@cr}{Cósta Ríce}
+\csdef{ecv@country@cu}{Cúba}
+\csdef{ecv@country@cv}{Rinn Verde}
+\csdef{ecv@country@cw}{Cúrasó}
+\csdef{ecv@country@cy}{An Chipir}
+\csdef{ecv@country@cz}{An tSeicia}
+\csdef{ecv@country@de}{An Ghearmáin}
+\csdef{ecv@country@dj}{Djibouti}
+\csdef{ecv@country@dk}{An Danmhairg}
+\csdef{ecv@country@dm}{Doiminice}
+\csdef{ecv@country@do}{An Phoblacht Dhoiminiceach}
+\csdef{ecv@country@dz}{An Ailgéir}
+\csdef{ecv@country@ec}{Eacuadór}
+\csdef{ecv@country@ee}{An Eastóin}
+\csdef{ecv@country@eg}{An Éigipt}
+\csdef{ecv@country@el}{An Ghréig}
+\csdef{ecv@country@er}{An Eiritré}
+\csdef{ecv@country@es}{An Spáinn}
+\csdef{ecv@country@et}{An Aetóip}
+\csdef{ecv@country@eu}{an tAontas Eorpach}
+\csdef{ecv@country@fi}{An Fhionlainn}
+\csdef{ecv@country@fj}{Fidsí}
+\csdef{ecv@country@fk}{Oileáin Fháclainne}
+\csdef{ecv@country@fm}{An Mhicrinéis}
+\csdef{ecv@country@fo}{Oileáin Fharó}
+\csdef{ecv@country@fr}{An Fhrainc}
+\csdef{ecv@country@ga}{An Ghabúin}
+\csdef{ecv@country@gd}{Greanáda}
+\csdef{ecv@country@ge}{An tSeoirsia}
+\csdef{ecv@country@gf}{Guáin na Fraince}
+\csdef{ecv@country@gh}{Gána}
+\csdef{ecv@country@gi}{Giobráltar}
+\csdef{ecv@country@gl}{An Ghraonlainn}
+\csdef{ecv@country@gm}{An Ghaimbia}
+\csdef{ecv@country@gn}{An Ghuine}
+\csdef{ecv@country@gp}{Guadalúip}
+\csdef{ecv@country@gq}{An Ghuine Mheánchiorclach}
+\csdef{ecv@country@gr}{An Ghréig}
+\csdef{ecv@country@gt}{Guatamala}
+\csdef{ecv@country@gu}{Guam}
+\csdef{ecv@country@gw}{Guine-Bissau}
+\csdef{ecv@country@gy}{An Ghuáin}
+\csdef{ecv@country@hk}{Hong Cong}
+\csdef{ecv@country@hn}{Hondúras}
+\csdef{ecv@country@hr}{An Chróit}
+\csdef{ecv@country@ht}{Háítí}
+\csdef{ecv@country@hu}{An Ungáir}
+\csdef{ecv@country@id}{An Indinéis}
+\csdef{ecv@country@ie}{Éire}
+\csdef{ecv@country@il}{Iosrael}
+\csdef{ecv@country@in}{An India}
+\csdef{ecv@country@io}{Críoch de chuid na Ríochta Aontaithe san Aigéin Indiach}
+\csdef{ecv@country@iq}{An Iaráic}
+\csdef{ecv@country@ir}{An Iaráin}
+\csdef{ecv@country@is}{An Íoslainn}
+\csdef{ecv@country@it}{An Iodáil}
+\csdef{ecv@country@jm}{Iamáice}
+\csdef{ecv@country@jo}{An Iordáin}
+\csdef{ecv@country@jp}{An tSeapáin}
+\csdef{ecv@country@ke}{An Chéinia}
+\csdef{ecv@country@kg}{An Chirgeastáin}
+\csdef{ecv@country@kh}{An Chambóid}
+\csdef{ecv@country@ki}{Cireabaití}
+\csdef{ecv@country@km}{Oileáin Chomóra}
+\csdef{ecv@country@kn}{San Críostóir-Nimheas}
+\csdef{ecv@country@kp}{An Chóiré Thuaidh}
+\csdef{ecv@country@kr}{An Chóiré Theas}
+\csdef{ecv@country@kw}{Cuáit}
+\csdef{ecv@country@ky}{Oileáin Cayman}
+\csdef{ecv@country@kz}{An Chasacstáin}
+\csdef{ecv@country@la}{Laos}
+\csdef{ecv@country@lb}{An Liobáin}
+\csdef{ecv@country@lc}{Saint Lucia}
+\csdef{ecv@country@li}{Lichtinstéin}
+\csdef{ecv@country@lk}{Srí Lanca}
+\csdef{ecv@country@lr}{An Libéir}
+\csdef{ecv@country@ls}{Leosóta}
+\csdef{ecv@country@lt}{An Liotuáin}
+\csdef{ecv@country@lu}{Lucsamburg}
+\csdef{ecv@country@lv}{An Laitvia}
+\csdef{ecv@country@ly}{An Libia}
+\csdef{ecv@country@ma}{Maracó}
+\csdef{ecv@country@mc}{Monacó}
+\csdef{ecv@country@md}{An Mholdóiv}
+\csdef{ecv@country@me}{Montainéagró}
+\csdef{ecv@country@mf}{Saint-Martin}
+\csdef{ecv@country@mg}{Madagascar}
+\csdef{ecv@country@mh}{Oileáin Marshall}
+\csdef{ecv@country@mk}{An Mhacadóin Thuaidh}
+\csdef{ecv@country@ml}{Mailí}
+\csdef{ecv@country@mm}{Maenmar/Burma}
+\csdef{ecv@country@mn}{An Mhongóil}
+\csdef{ecv@country@mo}{Macao}
+\csdef{ecv@country@mp}{Na hOileáin Mháirianacha Thuaidh}
+\csdef{ecv@country@mq}{Martinique}
+\csdef{ecv@country@mr}{An Mháratáin}
+\csdef{ecv@country@ms}{Montsarat}
+\csdef{ecv@country@mt}{Málta}
+\csdef{ecv@country@mu}{Oileán Mhuirís}
+\csdef{ecv@country@mv}{Oileáin Mhaildíve}
+\csdef{ecv@country@mw}{An Mhaláiv}
+\csdef{ecv@country@mx}{Meicsiceo}
+\csdef{ecv@country@my}{An Mhalaeisia}
+\csdef{ecv@country@mz}{Mósaimbíc}
+\csdef{ecv@country@na}{An Namaib}
+\csdef{ecv@country@nc}{An Nua-Chaladóin}
+\csdef{ecv@country@ne}{An Nígir}
+\csdef{ecv@country@ng}{An Nigéir}
+\csdef{ecv@country@ni}{Nicearagua}
+\csdef{ecv@country@nl}{An Ísiltír}
+\csdef{ecv@country@no}{An Iorua}
+\csdef{ecv@country@np}{Neipeal}
+\csdef{ecv@country@nr}{Nárú}
+\csdef{ecv@country@ns}{Ní shonraítear}
+\csdef{ecv@country@nu}{Niue}
+\csdef{ecv@country@nz}{An Nua-Shéalainn}
+\csdef{ecv@country@om}{Óman}
+\csdef{ecv@country@pa}{Panama}
+\csdef{ecv@country@pe}{Peiriú}
+\csdef{ecv@country@pf}{Polainéis na Fraince}
+\csdef{ecv@country@pg}{Nua-Ghuine Phapua}
+\csdef{ecv@country@ph}{Na hOileáin Fhilipíneacha}
+\csdef{ecv@country@pk}{An Phacastáin}
+\csdef{ecv@country@pl}{An Pholainn}
+\csdef{ecv@country@pm}{San Pierre agus Miquelon}
+\csdef{ecv@country@pr}{Pórtó Ríce}
+\csdef{ecv@country@ps}{An Phalaistín}
+\csdef{ecv@country@pt}{An Phortaingéil}
+\csdef{ecv@country@pw}{Oileáin Palau}
+\csdef{ecv@country@py}{Paragua}
+\csdef{ecv@country@qa}{Catar}
+\csdef{ecv@country@re}{La Réunion}
+\csdef{ecv@country@ro}{An Rómáin}
+\csdef{ecv@country@rs}{An tSeirbia}
+\csdef{ecv@country@ru}{An Rúis}
+\csdef{ecv@country@rw}{Ruanda}
+\csdef{ecv@country@sa}{An Araib Shádach}
+\csdef{ecv@country@sb}{Oileáin Sholomón}
+\csdef{ecv@country@sc}{Na Séiséil}
+\csdef{ecv@country@sd}{An tSúdáin}
+\csdef{ecv@country@se}{An tSualainn}
+\csdef{ecv@country@sg}{Singeapór}
+\csdef{ecv@country@sh}{agus Tristan da Cunha}
+\csdef{ecv@country@si}{An tSlóivéin}
+\csdef{ecv@country@sk}{An tSlóvaic}
+\csdef{ecv@country@sl}{Siarra Leon}
+\csdef{ecv@country@sm}{San Mairíne}
+\csdef{ecv@country@sn}{An tSeineagáil}
+\csdef{ecv@country@so}{An tSomáil}
+\csdef{ecv@country@sr}{Suranam}
+\csdef{ecv@country@ss}{An tSúdáin Theas}
+\csdef{ecv@country@st}{São Tomé agus Príncipe}
+\csdef{ecv@country@sv}{An tSalvadóir}
+\csdef{ecv@country@sx}{Sint Maarten}
+\csdef{ecv@country@sy}{An tSiria}
+\csdef{ecv@country@sz}{Eswatini}
+\csdef{ecv@country@tc}{Oileáin Turks-et-Caicos}
+\csdef{ecv@country@td}{Sead}
+\csdef{ecv@country@tf}{Críocha an Deiscirt agus an Antartaigh de chuid na Fraince}
+\csdef{ecv@country@tg}{Tóga}
+\csdef{ecv@country@th}{An Téalainn}
+\csdef{ecv@country@tj}{An Táidsíceastáin}
+\csdef{ecv@country@tk}{Tokélaou}
+\csdef{ecv@country@tl}{Tíomór Thoir}
+\csdef{ecv@country@tm}{An Tuircméanastáin}
+\csdef{ecv@country@tn}{An Túinéis}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{An Tuirc}
+\csdef{ecv@country@tt}{Oileán na Tríonóide agus Tobága}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{An Téaváin}
+\csdef{ecv@country@tz}{An Tansáin}
+\csdef{ecv@country@ua}{An Úcráin}
+\csdef{ecv@country@ug}{Uganda}
+\csdef{ecv@country@uk}{An Ríocht Aontaithe}
+\csdef{ecv@country@us}{Na Stáit Aontaithe}
+\csdef{ecv@country@uy}{Uragua}
+\csdef{ecv@country@uz}{An Úisbéiceastáin}
+\csdef{ecv@country@va}{An Suí Naofa}
+\csdef{ecv@country@vc}{San Uinseann agus na Greanáidíní}
+\csdef{ecv@country@ve}{Veiniséala}
+\csdef{ecv@country@vg}{Oileáin Bhriotanacha na Maighdean}
+\csdef{ecv@country@vi}{Oileáin Mheiriceánacha na Maighdean}
+\csdef{ecv@country@vn}{Vítneam}
+\csdef{ecv@country@vu}{Vanuatú}
+\csdef{ecv@country@wf}{Vailís agus Futúna}
+\csdef{ecv@country@ws}{Samó}
+\csdef{ecv@country@xk}{An Chosaiv}
+\csdef{ecv@country@ye}{Éimin}
+\csdef{ecv@country@yt}{Mayotte}
+\csdef{ecv@country@za}{An Afraic Theas}
+\csdef{ecv@country@zm}{An tSaimbia}
+\csdef{ecv@country@zw}{An tSiombáib}
+\csdef{ecv@label@address}{Seoladh}
+\csdef{ecv@label@authors}{Údair}
+\csdef{ecv@label@business-sector}{Gnó nó earnáil}
+\csdef{ecv@label@cefrlevels}{Leibhéil: A1 agus A2: Bunúsáideoir; B1 agus B2: Úsáideoir neamhspleách; C1 agus C2: Úsáideoir cumasach}
+\csdef{ecv@label@credit-type}{Cineál creidiúintí}
+\csdef{ecv@label@credits}{Líon na gcreidiúintí}
+\csdef{ecv@label@current}{Reatha}
+\csdef{ecv@label@department}{Roinn}
+\csdef{ecv@label@dob}{Dáta breithe}
+\csdef{ecv@label@drivinglicence}{Ceadúnas Tiomána}
+\csdef{ecv@label@email}{Seoladh ríomhphoist}
+\csdef{ecv@label@eqf-level}{Leibhéal EQF}
+\csdef{ecv@label@eqf}{Leibhéal EQF}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Réimse staidéir}
+\csdef{ecv@label@final-grade}{Grád deiridh}
+\csdef{ecv@label@gender-do_not_indicate}{Ná cuir san áireamh}
+\csdef{ecv@label@gender-female}{Baineann}
+\csdef{ecv@label@gender-male}{Fireann}
+\csdef{ecv@label@gender-other}{Eile}
+\csdef{ecv@label@gender}{Inscne}
+\csdef{ecv@label@home}{Baile}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Ainm na hirise}
+\csdef{ecv@label@learning-blended}{Cumaiscthe}
+\csdef{ecv@label@learning-hybrid}{Hibrideach}
+\csdef{ecv@label@learning-online}{Ar líne}
+\csdef{ecv@label@learning-presential}{I láthair}
+\csdef{ecv@label@learning-projectbased}{Bunaithe ar thionscal}
+\csdef{ecv@label@learning-researchlabbased}{Bunaithe ar thaighde nó ar obair shaotharlainne}
+\csdef{ecv@label@learning-workbased}{Obairbhunaithe}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Naisc}
+\csdef{ecv@label@link}{Nasc}
+\csdef{ecv@label@listening}{Éisteacht}
+\csdef{ecv@label@mobile}{Fóin póca}
+\csdef{ecv@label@mode-of-learning}{An modh foghlama}
+\csdef{ecv@label@mothertongue}{Máthairtheanga / máthairtheangacha}
+\csdef{ecv@label@nationality}{Náisiúntacht}
+\csdef{ecv@label@otherlanguages}{Teanga/teangacha eile}
+\csdef{ecv@label@other}{Eile}
+\csdef{ecv@label@page}{Leathanach}
+\csdef{ecv@label@phone}{Uimhir ghutháin}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Foilsitheoir}
+\csdef{ecv@label@reading}{Léamh}
+\csdef{ecv@label@referee-email}{Seoladh ríomhphoist}
+\csdef{ecv@label@referee-phone}{Guthán}
+\csdef{ecv@label@reference}{Tagairt}
+\csdef{ecv@label@speaking}{Labhairt}
+\csdef{ecv@label@spokeninteraction}{Cumarsáid labhartha}
+\csdef{ecv@label@spokenproduction}{Táirgeadh labhartha}
+\csdef{ecv@label@thesis}{Tráchtas}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Tuiscint}
+\csdef{ecv@label@volume}{Imleabhar, eagrán agus leathanaigh}
+\csdef{ecv@label@website}{Suíomh gréasáin}
+\csdef{ecv@label@work}{Obair}
+\csdef{ecv@label@writing}{Scríobh}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{Armenian Sign Language}
+\csdef{ecv@language@alb}{Albainis}
+\csdef{ecv@language@ara}{Araibis}
+\csdef{ecv@language@arm}{Airméinis}
+\csdef{ecv@language@aze}{Asarbaiseáinis}
+\csdef{ecv@language@baq}{Bascais}
+\csdef{ecv@language@bel}{Bealarúisis}
+\csdef{ecv@language@ben}{Bengali}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{Bosnis}
+\csdef{ecv@language@bqn}{Bulgarian Sign Language}
+\csdef{ecv@language@bul}{Bulgáiris}
+\csdef{ecv@language@cat}{Catalóinis}
+\csdef{ecv@language@chi}{Sínis}
+\csdef{ecv@language@cnr}{Montainéigris}
+\csdef{ecv@language@csc}{Catalan Sign Language}
+\csdef{ecv@language@cse}{Czech Sign Language}
+\csdef{ecv@language@csl}{Chinese Sign Language}
+\csdef{ecv@language@csq}{Croatian Sign Language}
+\csdef{ecv@language@cze}{Seicis}
+\csdef{ecv@language@dan}{Danmhairgis}
+\csdef{ecv@language@dse}{Dutch Sign Language}
+\csdef{ecv@language@dsl}{Danish Sign Language}
+\csdef{ecv@language@dut}{Ollainnis}
+\csdef{ecv@language@eng}{Béarla}
+\csdef{ecv@language@eso}{Estonian Sign Language}
+\csdef{ecv@language@est}{Eastóinis}
+\csdef{ecv@language@fin}{Fionlainnis}
+\csdef{ecv@language@fre}{Fraincis}
+\csdef{ecv@language@fse}{Finnish Sign Language}
+\csdef{ecv@language@fsl}{French Sign Language}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{Seoirsis}
+\csdef{ecv@language@ger}{Gearmáinis}
+\csdef{ecv@language@gle}{Gaeilge}
+\csdef{ecv@language@glg}{Gailísis}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{Gréigis}
+\csdef{ecv@language@gsg}{German Sign Language}
+\csdef{ecv@language@gss}{Greek Sign Language}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{Eabhrais}
+\csdef{ecv@language@hin}{Hiondúis}
+\csdef{ecv@language@hrv}{Cróitis}
+\csdef{ecv@language@hsh}{Hungarian Sign Language}
+\csdef{ecv@language@hun}{Ungáiris}
+\csdef{ecv@language@ice}{Íoslainnis}
+\csdef{ecv@language@icl}{Icelandic Sign Language}
+\csdef{ecv@language@ise}{Italian Sign Language}
+\csdef{ecv@language@isg}{Teanga Chomharthaíochta na hÉireann}
+\csdef{ecv@language@ita}{Iodáilis}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{Seapáinis}
+\csdef{ecv@language@jsl}{Japanese Sign Language}
+\csdef{ecv@language@kaz}{Casaicis}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{Cóiréis}
+\csdef{ecv@language@kur}{Kurdis}
+\csdef{ecv@language@kvk}{Korean Sign Language}
+\csdef{ecv@language@lat}{Laidin}
+\csdef{ecv@language@lav}{Laitvis}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{Liotuáinis}
+\csdef{ecv@language@lls}{Lithuanian Sign Language}
+\csdef{ecv@language@lsl}{Latvian Sign Language}
+\csdef{ecv@language@ltz}{Lucsamburg}
+\csdef{ecv@language@mac}{Mhacadóinis}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{Malaeis}
+\csdef{ecv@language@mdl}{Maltese Sign Language}
+\csdef{ecv@language@mlt}{Máltais}
+\csdef{ecv@language@nor}{Ioruais}
+\csdef{ecv@language@nsl}{Norwegian Sign Language}
+\csdef{ecv@language@oci}{Ocsatáinis}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{Peirsis}
+\csdef{ecv@language@pol}{Polainnis}
+\csdef{ecv@language@por}{Portaingéilis}
+\csdef{ecv@language@psc}{Persian Sign Language}
+\csdef{ecv@language@pso}{Polish Sign Language}
+\csdef{ecv@language@psr}{Portuguese Sign Language}
+\csdef{ecv@language@rms}{Romanian Sign Language}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{Russian Sign Language}
+\csdef{ecv@language@rum}{Rómáinis}
+\csdef{ecv@language@rus}{Rúisis}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{Slóvaicis}
+\csdef{ecv@language@slv}{Slóivéinis}
+\csdef{ecv@language@spa}{Spáinnis}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{Seirbis}
+\csdef{ecv@language@ssp}{Spanish Sign Language}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{Slovakian Sign Language}
+\csdef{ecv@language@swe}{Sualainnis}
+\csdef{ecv@language@swl}{Swedish Sign Language}
+\csdef{ecv@language@tam}{Tamailis}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{Turkish Sign Language}
+\csdef{ecv@language@tur}{Tuircis}
+\csdef{ecv@language@ukl}{Ukrainian Sign Language}
+\csdef{ecv@language@ukr}{Úcráinis}
+\csdef{ecv@language@urd}{Urdais}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{Vítneaimis}
+\csdef{ecv@language@wel}{Breatnais}
+\csdef{ecv@language@wln}{Vallúinis}
+\csdef{ecv@language@xml}{Malaysian Sign Language}
+\csdef{ecv@language@yid}{Giúdais}
+\csdef{ecv@nace@A}{Agriculture, forestry and fishing}
+\csdef{ecv@nace@B}{Mining and quarrying}
+\csdef{ecv@nace@C}{Manufacturing}
+\csdef{ecv@nace@D}{Electricity, gas, steam and air conditioning supply}
+\csdef{ecv@nace@E}{Water supply; sewerage, waste management and remediation activities}
+\csdef{ecv@nace@F}{Construction}
+\csdef{ecv@nace@G}{Wholesale and retail trade; repair of motor vehicles and motorcycles}
+\csdef{ecv@nace@H}{Iompar agus stóráil}
+\csdef{ecv@nace@I}{Accommodation and food service activities}
+\csdef{ecv@nace@J}{Information and communication}
+\csdef{ecv@nace@K}{Financial and insurance activities}
+\csdef{ecv@nace@L}{Real estate activities}
+\csdef{ecv@nace@M}{Professional, scientific and technical activities}
+\csdef{ecv@nace@N}{Administrative and support service activities}
+\csdef{ecv@nace@O}{Public administration and defence; compulsory social security}
+\csdef{ecv@nace@P}{Education}
+\csdef{ecv@nace@Q}{Human health and social work activities}
+\csdef{ecv@nace@R}{Arts, entertainment and recreation}
+\csdef{ecv@nace@S}{Gníomhaíochtaí seirbhíse de chineál eile}
+\csdef{ecv@nace@T}{Gníomhaíochtaí teaghlach agus iad ag feidhmiú i gcáil fostóirí;earraí neamhdhifreáilte - agus seirbhísí - gníomhaíochtaí táirgthe teaghlach dá n-úsáid féin}
+\csdef{ecv@nace@U}{Activities of extraterritorial organisations and bodies}
+\csdef{ecv@nationality@ad}{Andóra}
+\csdef{ecv@nationality@ae}{Aontas na nÉimíríochtaí Arabacha}
+\csdef{ecv@nationality@af}{An Afganastáin}
+\csdef{ecv@nationality@ag}{Antigua agus Barbúda}
+\csdef{ecv@nationality@al}{An Albáin}
+\csdef{ecv@nationality@am}{An Airméin}
+\csdef{ecv@nationality@ao}{Angóla}
+\csdef{ecv@nationality@ar}{An Airgintín}
+\csdef{ecv@nationality@at}{An Ostair}
+\csdef{ecv@nationality@au}{An Astráil}
+\csdef{ecv@nationality@aw}{Arúbach}
+\csdef{ecv@nationality@az}{An Asarbaiseáin}
+\csdef{ecv@nationality@ba}{An Bhoisnia agus an Heirseagaivéin}
+\csdef{ecv@nationality@bb}{Barbadós}
+\csdef{ecv@nationality@bd}{An Bhanglaidéis}
+\csdef{ecv@nationality@be}{An Bheilg}
+\csdef{ecv@nationality@bf}{Buircíne Fasó}
+\csdef{ecv@nationality@bg}{An Bhulgáir}
+\csdef{ecv@nationality@bh}{Bairéin}
+\csdef{ecv@nationality@bi}{An Bhurúin}
+\csdef{ecv@nationality@bj}{Beinin}
+\csdef{ecv@nationality@bl}{Saint-Barthélemian}
+\csdef{ecv@nationality@bn}{Brúiné}
+\csdef{ecv@nationality@bo}{An Bholaiv}
+\csdef{ecv@nationality@bq}{Bonaireach}
+\csdef{ecv@nationality@br}{An Bhrasaíl}
+\csdef{ecv@nationality@bs}{Na Bahámaí}
+\csdef{ecv@nationality@bt}{An Bhútáin}
+\csdef{ecv@nationality@bw}{An Bhotsuáin}
+\csdef{ecv@nationality@by}{An Bhealarúis}
+\csdef{ecv@nationality@bz}{An Bheilís}
+\csdef{ecv@nationality@ca}{Ceanada}
+\csdef{ecv@nationality@cd}{Poblacht Dhaonlathach an Chongó}
+\csdef{ecv@nationality@cf}{Poblacht na hAfraice Láir}
+\csdef{ecv@nationality@cg}{An Congó}
+\csdef{ecv@nationality@ch}{An Eilvéis}
+\csdef{ecv@nationality@ci}{An Cósta Eabhair}
+\csdef{ecv@nationality@cl}{An tSile}
+\csdef{ecv@nationality@cm}{Camarún}
+\csdef{ecv@nationality@cn}{An tSín}
+\csdef{ecv@nationality@co}{An Cholóim}
+\csdef{ecv@nationality@cr}{Cósta Ríce}
+\csdef{ecv@nationality@cu}{Cúba}
+\csdef{ecv@nationality@cv}{Rinn Verde}
+\csdef{ecv@nationality@cw}{Cúrasóch}
+\csdef{ecv@nationality@cy}{An Chipir}
+\csdef{ecv@nationality@cz}{An tSeicia}
+\csdef{ecv@nationality@de}{An Ghearmáin}
+\csdef{ecv@nationality@dj}{Djibouti}
+\csdef{ecv@nationality@dk}{An Danmhairg}
+\csdef{ecv@nationality@dm}{Doiminice}
+\csdef{ecv@nationality@do}{An Phoblacht Dhoiminiceach}
+\csdef{ecv@nationality@dz}{An Ailgéir}
+\csdef{ecv@nationality@ec}{Eacuadór}
+\csdef{ecv@nationality@ee}{An Eastóin}
+\csdef{ecv@nationality@eg}{An Éigipt}
+\csdef{ecv@nationality@el}{An Ghréig}
+\csdef{ecv@nationality@er}{An Eiritré}
+\csdef{ecv@nationality@es}{An Spáinn}
+\csdef{ecv@nationality@et}{An Aetóip}
+\csdef{ecv@nationality@fi}{An Fhionlainn}
+\csdef{ecv@nationality@fj}{Fidsí}
+\csdef{ecv@nationality@fm}{An Mhicrinéis}
+\csdef{ecv@nationality@fr}{An Fhrainc}
+\csdef{ecv@nationality@ga}{An Ghabúin}
+\csdef{ecv@nationality@gd}{Greanáda}
+\csdef{ecv@nationality@ge}{An tSeoirsia}
+\csdef{ecv@nationality@gh}{Gána}
+\csdef{ecv@nationality@gi}{Briotanach (Giobráltar)}
+\csdef{ecv@nationality@gl}{An Ghraonlainn}
+\csdef{ecv@nationality@gm}{An Ghaimbia}
+\csdef{ecv@nationality@gn}{An Ghuine}
+\csdef{ecv@nationality@gq}{An Ghuine Mheánchiorclach}
+\csdef{ecv@nationality@gt}{Guatamala}
+\csdef{ecv@nationality@gw}{Guine-Bissau}
+\csdef{ecv@nationality@gy}{An Ghuáin}
+\csdef{ecv@nationality@hn}{Hondúras}
+\csdef{ecv@nationality@hr}{An Chróit}
+\csdef{ecv@nationality@ht}{Háítí}
+\csdef{ecv@nationality@hu}{An Ungáir}
+\csdef{ecv@nationality@id}{An Indinéis}
+\csdef{ecv@nationality@ie}{Éire}
+\csdef{ecv@nationality@il}{Iosrael}
+\csdef{ecv@nationality@in}{An India}
+\csdef{ecv@nationality@iq}{An Iaráic}
+\csdef{ecv@nationality@ir}{An Iaráin}
+\csdef{ecv@nationality@is}{An Íoslainn}
+\csdef{ecv@nationality@it}{An Iodáil}
+\csdef{ecv@nationality@jm}{Iamáice}
+\csdef{ecv@nationality@jo}{An Iordáin}
+\csdef{ecv@nationality@jp}{An tSeapáin}
+\csdef{ecv@nationality@ke}{An Chéinia}
+\csdef{ecv@nationality@kg}{An Chirgeastáin}
+\csdef{ecv@nationality@kh}{An Chambóid}
+\csdef{ecv@nationality@ki}{Cireabaití}
+\csdef{ecv@nationality@km}{Oileáin Chomóra}
+\csdef{ecv@nationality@kn}{San Críostóir-Nimheas}
+\csdef{ecv@nationality@kp}{An Chóiré Thuaidh}
+\csdef{ecv@nationality@kr}{An Chóiré Theas}
+\csdef{ecv@nationality@kw}{Cuáit}
+\csdef{ecv@nationality@kz}{An Chasacstáin}
+\csdef{ecv@nationality@la}{Laos}
+\csdef{ecv@nationality@lb}{An Liobáin}
+\csdef{ecv@nationality@lc}{Saint Lucia}
+\csdef{ecv@nationality@li}{Lichtinstéin}
+\csdef{ecv@nationality@lk}{Srí Lanca}
+\csdef{ecv@nationality@lr}{An Libéir}
+\csdef{ecv@nationality@ls}{Leosóta}
+\csdef{ecv@nationality@lt}{An Liotuáin}
+\csdef{ecv@nationality@lu}{Lucsamburg}
+\csdef{ecv@nationality@lv}{An Laitvia}
+\csdef{ecv@nationality@ly}{An Libia}
+\csdef{ecv@nationality@ma}{Maracó}
+\csdef{ecv@nationality@mc}{Monacó}
+\csdef{ecv@nationality@md}{An Mholdóiv}
+\csdef{ecv@nationality@me}{Montainéagró}
+\csdef{ecv@nationality@mg}{Madagascar}
+\csdef{ecv@nationality@mh}{Oileáin Marshall}
+\csdef{ecv@nationality@mk}{An Mhacadóin Thuaidh}
+\csdef{ecv@nationality@ml}{Mailí}
+\csdef{ecv@nationality@mm}{Maenmar/Burma}
+\csdef{ecv@nationality@mn}{An Mhongóil}
+\csdef{ecv@nationality@mr}{An Mháratáin}
+\csdef{ecv@nationality@mt}{Málta}
+\csdef{ecv@nationality@mu}{Oileán Mhuirís}
+\csdef{ecv@nationality@mv}{Oileáin Mhaildíve}
+\csdef{ecv@nationality@mw}{An Mhaláiv}
+\csdef{ecv@nationality@mx}{Meicsiceo}
+\csdef{ecv@nationality@my}{An Mhalaeisia}
+\csdef{ecv@nationality@mz}{Mósaimbíc}
+\csdef{ecv@nationality@na}{An Namaib}
+\csdef{ecv@nationality@nc}{Caladónach}
+\csdef{ecv@nationality@ne}{An Nígir}
+\csdef{ecv@nationality@ng}{An Nigéir}
+\csdef{ecv@nationality@ni}{Nicearagua}
+\csdef{ecv@nationality@nl}{An Ísiltír}
+\csdef{ecv@nationality@no}{An Iorua}
+\csdef{ecv@nationality@np}{Neipeal}
+\csdef{ecv@nationality@nr}{Nárú}
+\csdef{ecv@nationality@nz}{An Nua-Shéalainn}
+\csdef{ecv@nationality@om}{Óman}
+\csdef{ecv@nationality@pa}{Panama}
+\csdef{ecv@nationality@pe}{Peiriú}
+\csdef{ecv@nationality@pf}{Polainéis na Fraince}
+\csdef{ecv@nationality@pg}{Nua-Ghuine Phapua}
+\csdef{ecv@nationality@ph}{Na hOileáin Fhilipíneacha}
+\csdef{ecv@nationality@pk}{An Phacastáin}
+\csdef{ecv@nationality@pl}{An Pholainn}
+\csdef{ecv@nationality@pm}{Saint-Pierrais}
+\csdef{ecv@nationality@ps}{An Phalaistín}
+\csdef{ecv@nationality@pt}{An Phortaingéil}
+\csdef{ecv@nationality@pw}{Oileáin Palau}
+\csdef{ecv@nationality@py}{Paragua}
+\csdef{ecv@nationality@qa}{Catar}
+\csdef{ecv@nationality@ro}{An Rómáin}
+\csdef{ecv@nationality@rs}{An tSeirbia}
+\csdef{ecv@nationality@ru}{An Rúis}
+\csdef{ecv@nationality@rw}{Ruanda}
+\csdef{ecv@nationality@sa}{An Araib Shádach}
+\csdef{ecv@nationality@sb}{Oileáin Sholomón}
+\csdef{ecv@nationality@sc}{Na Séiséil}
+\csdef{ecv@nationality@sd}{An tSúdáin}
+\csdef{ecv@nationality@se}{An tSualainn}
+\csdef{ecv@nationality@sg}{Singeapór}
+\csdef{ecv@nationality@si}{An tSlóivéin}
+\csdef{ecv@nationality@sk}{An tSlóvaic}
+\csdef{ecv@nationality@sl}{Siarra Leon}
+\csdef{ecv@nationality@sm}{San Mairíne}
+\csdef{ecv@nationality@sn}{An tSeineagáil}
+\csdef{ecv@nationality@so}{An tSomáil}
+\csdef{ecv@nationality@sr}{Suranam}
+\csdef{ecv@nationality@ss}{An tSúdáin Theas}
+\csdef{ecv@nationality@st}{São Tomé agus Príncipe}
+\csdef{ecv@nationality@sv}{An tSalvadóir}
+\csdef{ecv@nationality@sx}{Sint Maartener}
+\csdef{ecv@nationality@sy}{An tSiria}
+\csdef{ecv@nationality@sz}{Eswatini}
+\csdef{ecv@nationality@td}{Sead}
+\csdef{ecv@nationality@tf}{Francach (Críocha na Fraince)}
+\csdef{ecv@nationality@tg}{Tóga}
+\csdef{ecv@nationality@th}{An Téalainn}
+\csdef{ecv@nationality@tj}{An Táidsíceastáin}
+\csdef{ecv@nationality@tl}{Tíomór Thoir}
+\csdef{ecv@nationality@tm}{An Tuircméanastáin}
+\csdef{ecv@nationality@tn}{An Túinéis}
+\csdef{ecv@nationality@to}{Tonga}
+\csdef{ecv@nationality@tr}{An Tuirc}
+\csdef{ecv@nationality@tt}{Oileán na Tríonóide agus Tobága}
+\csdef{ecv@nationality@tv}{Tuvalu}
+\csdef{ecv@nationality@tw}{Téavánach}
+\csdef{ecv@nationality@tz}{An Tansáin}
+\csdef{ecv@nationality@ua}{An Úcráin}
+\csdef{ecv@nationality@ug}{Uganda}
+\csdef{ecv@nationality@uk}{An Ríocht Aontaithe}
+\csdef{ecv@nationality@us}{Na Stáit Aontaithe}
+\csdef{ecv@nationality@uy}{Uragua}
+\csdef{ecv@nationality@uz}{An Úisbéiceastáin}
+\csdef{ecv@nationality@va}{An Suí Naofa}
+\csdef{ecv@nationality@vc}{San Uinseann agus na Greanáidíní}
+\csdef{ecv@nationality@ve}{Veiniséala}
+\csdef{ecv@nationality@vn}{Vítneam}
+\csdef{ecv@nationality@vu}{Vanuatú}
+\csdef{ecv@nationality@wf}{Vailís agus Futúna}
+\csdef{ecv@nationality@ws}{Samó}
+\csdef{ecv@nationality@xk}{An Chosaiv}
+\csdef{ecv@nationality@ye}{Éimin}
+\csdef{ecv@nationality@za}{An Afraic Theas}
+\csdef{ecv@nationality@zm}{An tSaimbia}
+\csdef{ecv@nationality@zw}{An tSiombáib}
+\csdef{ecv@title@about-me}{Eolas fúm}
+\csdef{ecv@title@certifications}{Deimhnithe}
+\csdef{ecv@title@conference-seminar}{Comhdhálacha agus seimineáir}
+\csdef{ecv@title@creative-works}{Saothair chruthaitheacha}
+\csdef{ecv@title@driving-licence}{Ceadúnas Tiomána}
+\csdef{ecv@title@education-training}{Oideachas agus oiliúint}
+\csdef{ecv@title@hobbies-interests}{Caitheamh Aimsire agus Réimsí Spéise}
+\csdef{ecv@title@honour-award}{Onóracha agus gradaim}
+\csdef{ecv@title@language}{Scileanna teanga}
+\csdef{ecv@title@membership}{Líonraí agus ballraíochtaí}
+\csdef{ecv@title@profile-skills}{Scileanna}
+\csdef{ecv@title@projects}{Tionscadail}
+\csdef{ecv@title@publication}{Foilseacháin}
+\csdef{ecv@title@recommendation}{Teistiméireachtaí}
+\csdef{ecv@title@social-or-political-activity}{Gníomhaíochtaí sóisialta agus polaitiúla}
+\csdef{ecv@title@volunteering}{obair dheonach}
+\csdef{ecv@title@work-experience}{Taithí oibre}

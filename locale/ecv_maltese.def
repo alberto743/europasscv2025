@@ -1,0 +1,676 @@
+% ecv_maltese.def
+% Maltese language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+\ProvidesFile{ecv_maltese.def}[Europass labels in maltese]
+%
+\csdef{ecv@country@ac}{Axxensjoni}
+\csdef{ecv@country@ad}{Andorra}
+\csdef{ecv@country@ae}{L-Emirati Għarab Magħquda}
+\csdef{ecv@country@af}{L-Afganistan}
+\csdef{ecv@country@ag}{Antigwa u Barbuda}
+\csdef{ecv@country@ai}{Angwilla}
+\csdef{ecv@country@al}{L-Albanija}
+\csdef{ecv@country@am}{L-Armenja}
+\csdef{ecv@country@ao}{L-Angola}
+\csdef{ecv@country@ar}{L-Arġentina}
+\csdef{ecv@country@as}{Is-Samoa Amerikana}
+\csdef{ecv@country@at}{L-Awstrija}
+\csdef{ecv@country@au}{L-Awstralja}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{L-Azerbajġan}
+\csdef{ecv@country@ba}{Il-Bosnja-Ħerzegovina}
+\csdef{ecv@country@bb}{Il-Barbados}
+\csdef{ecv@country@bd}{Il-Bangladexx}
+\csdef{ecv@country@be}{Il-Belġju}
+\csdef{ecv@country@bf}{Burkina Faso}
+\csdef{ecv@country@bg}{Il-Bulgarija}
+\csdef{ecv@country@bh}{Il-Baħrejn}
+\csdef{ecv@country@bi}{Il-Burundi}
+\csdef{ecv@country@bj}{Il-Benin}
+\csdef{ecv@country@bl}{Saint Barthélemy}
+\csdef{ecv@country@bm}{Il-Bermuda}
+\csdef{ecv@country@bn}{Il-Brunej}
+\csdef{ecv@country@bo}{Il-Bolivja}
+\csdef{ecv@country@bq}{Bonaire, Saint Eustatius u Saba}
+\csdef{ecv@country@br}{Il-Brażil}
+\csdef{ecv@country@bs}{Il-Baħamas}
+\csdef{ecv@country@bt}{Il-Butan}
+\csdef{ecv@country@bw}{Il-Botswana}
+\csdef{ecv@country@by}{Il-Bjelorussja}
+\csdef{ecv@country@bz}{Il-Beliże}
+\csdef{ecv@country@ca}{Il-Kanada}
+\csdef{ecv@country@cd}{Ir-Repubblika Demokratika tal-Kongo}
+\csdef{ecv@country@cf}{Ir-Repubblika Ċentru-Afrikana}
+\csdef{ecv@country@cg}{Il-Kongo}
+\csdef{ecv@country@ch}{L-Isvizzera}
+\csdef{ecv@country@ci}{Il-Côte d’Ivoire}
+\csdef{ecv@country@ck}{Il-Gżejjer Cook}
+\csdef{ecv@country@cl}{Iċ-Ċilì}
+\csdef{ecv@country@cm}{Il-Kamerun}
+\csdef{ecv@country@cn}{Iċ-Ċina}
+\csdef{ecv@country@co}{Il-Kolombja}
+\csdef{ecv@country@cr}{Il-Kosta Rika}
+\csdef{ecv@country@cu}{Kuba}
+\csdef{ecv@country@cv}{Cape Verde}
+\csdef{ecv@country@cw}{Curaçao}
+\csdef{ecv@country@cy}{Ċipru}
+\csdef{ecv@country@cz}{Iċ-Ċekja}
+\csdef{ecv@country@de}{Il-Ġermanja}
+\csdef{ecv@country@dj}{Ġibuti}
+\csdef{ecv@country@dk}{Id-Danimarka}
+\csdef{ecv@country@dm}{Dominika}
+\csdef{ecv@country@do}{Ir-Repubblika Dominikana}
+\csdef{ecv@country@dz}{L-Alġerija}
+\csdef{ecv@country@ec}{L-Ekwador}
+\csdef{ecv@country@ee}{L-Estonja}
+\csdef{ecv@country@eg}{L-Eġittu}
+\csdef{ecv@country@el}{Il-Greċja}
+\csdef{ecv@country@er}{L-Eritrea}
+\csdef{ecv@country@es}{Spanja}
+\csdef{ecv@country@et}{L-Etjopja}
+\csdef{ecv@country@eu}{L-Unjoni Ewropea}
+\csdef{ecv@country@fi}{Il-Finlandja}
+\csdef{ecv@country@fj}{Fiġi}
+\csdef{ecv@country@fk}{Il-Gżejjer Falkland}
+\csdef{ecv@country@fm}{Il-Mikroneżja}
+\csdef{ecv@country@fo}{Il-Gżejjer Faeroe}
+\csdef{ecv@country@fr}{Franza}
+\csdef{ecv@country@ga}{Il-Gabon}
+\csdef{ecv@country@gd}{Grenada}
+\csdef{ecv@country@ge}{Il-Ġeorġja}
+\csdef{ecv@country@gf}{Il-Gujana Franċiża}
+\csdef{ecv@country@gh}{Il-Gana}
+\csdef{ecv@country@gi}{Ġibiltà}
+\csdef{ecv@country@gl}{Il-Groenlandja}
+\csdef{ecv@country@gm}{Il-Gambja}
+\csdef{ecv@country@gn}{Il-Ginea}
+\csdef{ecv@country@gp}{Il-Gwadelup}
+\csdef{ecv@country@gq}{Il-Ginea Ekwatorjali}
+\csdef{ecv@country@gr}{Il-Greċja}
+\csdef{ecv@country@gt}{Il-Gwatemala}
+\csdef{ecv@country@gu}{Gwam}
+\csdef{ecv@country@gw}{Il-Ginea Bissaw}
+\csdef{ecv@country@gy}{Il-Gujana}
+\csdef{ecv@country@hk}{Ħong Kong}
+\csdef{ecv@country@hn}{Il-Ħonduras}
+\csdef{ecv@country@hr}{Il-Kroazja}
+\csdef{ecv@country@ht}{Ħaiti}
+\csdef{ecv@country@hu}{L-Ungerija}
+\csdef{ecv@country@id}{L-Indoneżja}
+\csdef{ecv@country@ie}{L-Irlanda}
+\csdef{ecv@country@il}{L-Iżrael}
+\csdef{ecv@country@in}{L-Indja}
+\csdef{ecv@country@io}{It-Territorju Brittaniku tal-Oċean Indjan}
+\csdef{ecv@country@iq}{L-Iraq}
+\csdef{ecv@country@ir}{L-Iran}
+\csdef{ecv@country@is}{L-Islanda}
+\csdef{ecv@country@it}{L-Italja}
+\csdef{ecv@country@jm}{Il-Ġamajka}
+\csdef{ecv@country@jo}{Il-Ġordan}
+\csdef{ecv@country@jp}{Il-Ġappun}
+\csdef{ecv@country@ke}{Il-Kenja}
+\csdef{ecv@country@kg}{Il-Kirgiżistan}
+\csdef{ecv@country@kh}{Il-Kambodja}
+\csdef{ecv@country@ki}{Kiribati}
+\csdef{ecv@country@km}{Il-Komoros}
+\csdef{ecv@country@kn}{Saint Kitts u Nevis}
+\csdef{ecv@country@kp}{Il-Korea ta’ Fuq}
+\csdef{ecv@country@kr}{Il-Korea t’Isfel}
+\csdef{ecv@country@kw}{Il-Kuwajt}
+\csdef{ecv@country@ky}{Il-Gżejjer Kajman}
+\csdef{ecv@country@kz}{Il-Kazakistan}
+\csdef{ecv@country@la}{Il-Laos}
+\csdef{ecv@country@lb}{Il-Libanu}
+\csdef{ecv@country@lc}{Santa Luċija}
+\csdef{ecv@country@li}{Il-Liechtenstein}
+\csdef{ecv@country@lk}{Is-Sri Lanka}
+\csdef{ecv@country@lr}{Il-Liberja}
+\csdef{ecv@country@ls}{Il-Lesoto}
+\csdef{ecv@country@lt}{Il-Litwanja}
+\csdef{ecv@country@lu}{Il-Lussemburgu}
+\csdef{ecv@country@lv}{Il-Latvja}
+\csdef{ecv@country@ly}{Il-Libja}
+\csdef{ecv@country@ma}{Il-Marokk}
+\csdef{ecv@country@mc}{Monako}
+\csdef{ecv@country@md}{Il-Moldova}
+\csdef{ecv@country@me}{Il-Montenegro}
+\csdef{ecv@country@mf}{Saint Martin}
+\csdef{ecv@country@mg}{Il-Madagaskar}
+\csdef{ecv@country@mh}{Il-Gżejjer Marshall}
+\csdef{ecv@country@mk}{Il-Maċedonja ta' Fuq}
+\csdef{ecv@country@ml}{Mali}
+\csdef{ecv@country@mm}{Il-Mjanmar/Burma}
+\csdef{ecv@country@mn}{Il-Mongolja}
+\csdef{ecv@country@mo}{Il-Makaw}
+\csdef{ecv@country@mp}{Il-Gżejjer tal-Marjanas tat-Tramuntana}
+\csdef{ecv@country@mq}{Martinique}
+\csdef{ecv@country@mr}{Il-Mawritanja}
+\csdef{ecv@country@ms}{Montserrat}
+\csdef{ecv@country@mt}{Malta}
+\csdef{ecv@country@mu}{Il-Mawrizju}
+\csdef{ecv@country@mv}{Il-Maldive}
+\csdef{ecv@country@mw}{Il-Malawi}
+\csdef{ecv@country@mx}{Il-Messiku}
+\csdef{ecv@country@my}{Il-Malasja}
+\csdef{ecv@country@mz}{Il-Możambik}
+\csdef{ecv@country@na}{In-Namibja}
+\csdef{ecv@country@nc}{New Caledonia}
+\csdef{ecv@country@ne}{In-Niġer}
+\csdef{ecv@country@ng}{In-Niġerja}
+\csdef{ecv@country@ni}{In-Nikaragwa}
+\csdef{ecv@country@nl}{In-Netherlands}
+\csdef{ecv@country@no}{In-Norveġja}
+\csdef{ecv@country@np}{In-Nepal}
+\csdef{ecv@country@nr}{Nauru}
+\csdef{ecv@country@ns}{Mhux speċifikata}
+\csdef{ecv@country@nu}{Nju}
+\csdef{ecv@country@nz}{In-New Zealand}
+\csdef{ecv@country@om}{L-Oman}
+\csdef{ecv@country@pa}{Il-Panama}
+\csdef{ecv@country@pe}{Il-Perù}
+\csdef{ecv@country@pf}{Il-Polineżja Franċiża}
+\csdef{ecv@country@pg}{Il-Papwa Ginea Ġdida}
+\csdef{ecv@country@ph}{Il-Filippini}
+\csdef{ecv@country@pk}{Il-Pakistan}
+\csdef{ecv@country@pl}{Il-Polonja}
+\csdef{ecv@country@pm}{Saint Pierre u Miquelon}
+\csdef{ecv@country@pr}{Puerto Riko}
+\csdef{ecv@country@ps}{Territorji Palestinjani awtonomi}
+\csdef{ecv@country@pt}{Il-Portugall}
+\csdef{ecv@country@pw}{Il-Palaw}
+\csdef{ecv@country@py}{Il-Paragwaj}
+\csdef{ecv@country@qa}{Il-Qatar}
+\csdef{ecv@country@re}{Réunion}
+\csdef{ecv@country@ro}{Ir-Rumanija}
+\csdef{ecv@country@rs}{Is-Serbja}
+\csdef{ecv@country@ru}{Ir-Russja}
+\csdef{ecv@country@rw}{Ir-Rwanda}
+\csdef{ecv@country@sa}{L-Arabja Sawdija}
+\csdef{ecv@country@sb}{Il-Gżejjer Solomon}
+\csdef{ecv@country@sc}{Is-Seychelles}
+\csdef{ecv@country@sd}{Is-Sudan}
+\csdef{ecv@country@se}{L-Isvezja}
+\csdef{ecv@country@sg}{Singapor}
+\csdef{ecv@country@sh}{Saint Helena u Tristan da Cunha}
+\csdef{ecv@country@si}{Is-Slovenja}
+\csdef{ecv@country@sk}{Is-Slovakkja}
+\csdef{ecv@country@sl}{Sjerra Leone}
+\csdef{ecv@country@sm}{San Marino}
+\csdef{ecv@country@sn}{Is-Senegal}
+\csdef{ecv@country@so}{Is-Somalja}
+\csdef{ecv@country@sr}{Is-Surinam}
+\csdef{ecv@country@ss}{Is-Sudan t’Isfel}
+\csdef{ecv@country@st}{São Tomé u Príncipe}
+\csdef{ecv@country@sv}{El Salvador}
+\csdef{ecv@country@sx}{Sint Maarten}
+\csdef{ecv@country@sy}{Is-Sirja}
+\csdef{ecv@country@sz}{L-Eswatini}
+\csdef{ecv@country@tc}{Il-Gżejjer Turks u Kajkos}
+\csdef{ecv@country@td}{Iċ-Ċad}
+\csdef{ecv@country@tf}{Mit-Territorji Franċiżi tan-Nofsinhar u tal-Antartiku}
+\csdef{ecv@country@tg}{It-Togo}
+\csdef{ecv@country@th}{It-Tajlandja}
+\csdef{ecv@country@tj}{It-Taġikistan}
+\csdef{ecv@country@tk}{It-Tokelaw}
+\csdef{ecv@country@tl}{Timor Leste}
+\csdef{ecv@country@tm}{It-Turkmenistan}
+\csdef{ecv@country@tn}{It-Tuneżija}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{It-Turkija}
+\csdef{ecv@country@tt}{Trinidad u Tobago}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{It-Tajwan}
+\csdef{ecv@country@tz}{It-Tanzanija}
+\csdef{ecv@country@ua}{L-Ukraina}
+\csdef{ecv@country@ug}{L-Uganda}
+\csdef{ecv@country@uk}{Ir-Renju Unit}
+\csdef{ecv@country@us}{L-Istati Uniti}
+\csdef{ecv@country@uy}{L-Urugwaj}
+\csdef{ecv@country@uz}{L-Uzbekistan}
+\csdef{ecv@country@va}{L-Istat tal-Belt tal-Vatikan}
+\csdef{ecv@country@vc}{Saint Vincent u l-Grenadini}
+\csdef{ecv@country@ve}{Il-Venezwela}
+\csdef{ecv@country@vg}{Il-Gżejjer Verġni Brittaniċi}
+\csdef{ecv@country@vi}{Il-Gżejjer Verġni Amerikani}
+\csdef{ecv@country@vn}{Il-Vjetnam}
+\csdef{ecv@country@vu}{Il-Vanwatu}
+\csdef{ecv@country@wf}{Wallis u Futuna}
+\csdef{ecv@country@ws}{Samoa}
+\csdef{ecv@country@xk}{Il-Kosovo}
+\csdef{ecv@country@ye}{Il-Jemen}
+\csdef{ecv@country@yt}{Il-Majott}
+\csdef{ecv@country@za}{L-Afrika t’Isfel}
+\csdef{ecv@country@zm}{Iż-Żambja}
+\csdef{ecv@country@zw}{Iż-Żimbabwe}
+\csdef{ecv@label@address}{Indirizz}
+\csdef{ecv@label@authors}{Awturi}
+\csdef{ecv@label@business-sector}{Negozju jew settur}
+\csdef{ecv@label@cefrlevels}{Livelli: A1 u A2: Utent bażiku; B1 u B2: Utent indipendenti; C1 u C2: Utent profiċjenti}
+\csdef{ecv@label@credit-type}{Tip ta’ krediti}
+\csdef{ecv@label@credits}{Numru ta’ krediti}
+\csdef{ecv@label@current}{Attwali}
+\csdef{ecv@label@department}{Dipartiment}
+\csdef{ecv@label@dob}{Data tat-twelid}
+\csdef{ecv@label@drivinglicence}{Liċenzja tas-Sewqan}
+\csdef{ecv@label@email}{Indirizz tal-email}
+\csdef{ecv@label@eqf-level}{Livell fil-QEK}
+\csdef{ecv@label@eqf}{Livell tal-QEK}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Qasam tal-istudju}
+\csdef{ecv@label@final-grade}{Grad finali}
+\csdef{ecv@label@gender-do_not_indicate}{Tagħtix indikazzjoni}
+\csdef{ecv@label@gender-female}{Mara}
+\csdef{ecv@label@gender-male}{Raġel}
+\csdef{ecv@label@gender-other}{Ieħor}
+\csdef{ecv@label@gender}{Ġeneru}
+\csdef{ecv@label@home}{Dar}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Isem il-Ġurnal}
+\csdef{ecv@label@learning-blended}{Imħallat}
+\csdef{ecv@label@learning-hybrid}{Ibridu}
+\csdef{ecv@label@learning-online}{Online}
+\csdef{ecv@label@learning-presential}{Preżenzjali}
+\csdef{ecv@label@learning-projectbased}{Ibbażat fuq il-proġett}
+\csdef{ecv@label@learning-researchlabbased}{Ibbażat fuq ir-Riċerka fil-Laboratorju}
+\csdef{ecv@label@learning-workbased}{Ibbażat fuq ix-xogħol}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Links}
+\csdef{ecv@label@link}{Illinkja}
+\csdef{ecv@label@listening}{Smigħ}
+\csdef{ecv@label@mobile}{Mobile}
+\csdef{ecv@label@mode-of-learning}{Mod ta’ tagħlim}
+\csdef{ecv@label@mothertongue}{Lingwa/i materna/i}
+\csdef{ecv@label@nationality}{Nazzjonalità}
+\csdef{ecv@label@otherlanguages}{Lingwa/i oħra}
+\csdef{ecv@label@other}{Ieħor}
+\csdef{ecv@label@page}{Paġna}
+\csdef{ecv@label@phone}{Numru tat-telefown}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Pubblikatur}
+\csdef{ecv@label@reading}{Qari}
+\csdef{ecv@label@referee-email}{Email}
+\csdef{ecv@label@referee-phone}{Nru tat-telefown}
+\csdef{ecv@label@reference}{Referenza}
+\csdef{ecv@label@speaking}{Taħdit}
+\csdef{ecv@label@spokeninteraction}{Taħdit Interattiv}
+\csdef{ecv@label@spokenproduction}{Taħdit Produttiv}
+\csdef{ecv@label@thesis}{Teżi}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Komprensjoni}
+\csdef{ecv@label@volume}{Volum, Ħarġa u Paġni}
+\csdef{ecv@label@website}{Sit web}
+\csdef{ecv@label@work}{Xogħol}
+\csdef{ecv@label@writing}{Kitba}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{Armenian Sign Language}
+\csdef{ecv@language@alb}{Albaniż}
+\csdef{ecv@language@ara}{Għarbi}
+\csdef{ecv@language@arm}{Armen}
+\csdef{ecv@language@aze}{Ażeri}
+\csdef{ecv@language@baq}{Bask}
+\csdef{ecv@language@bel}{Bjelorussu}
+\csdef{ecv@language@ben}{Bengaliża}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{Bosnjan}
+\csdef{ecv@language@bqn}{Bulgarian Sign Language}
+\csdef{ecv@language@bul}{Bulgaru}
+\csdef{ecv@language@cat}{Katalan}
+\csdef{ecv@language@chi}{Ċiniż}
+\csdef{ecv@language@cnr}{Montenegrin}
+\csdef{ecv@language@csc}{Catalan Sign Language}
+\csdef{ecv@language@cse}{Czech Sign Language}
+\csdef{ecv@language@csl}{Chinese Sign Language}
+\csdef{ecv@language@csq}{Croatian Sign Language}
+\csdef{ecv@language@cze}{Ċek}
+\csdef{ecv@language@dan}{Daniż}
+\csdef{ecv@language@dse}{Lingwa tas-Sinjali Olandiża}
+\csdef{ecv@language@dsl}{Danish Sign Language}
+\csdef{ecv@language@dut}{Olandiż}
+\csdef{ecv@language@eng}{Ingliż}
+\csdef{ecv@language@eso}{Estonian Sign Language}
+\csdef{ecv@language@est}{Eston}
+\csdef{ecv@language@fin}{Finlandiż}
+\csdef{ecv@language@fre}{Franċiż}
+\csdef{ecv@language@fse}{Lingwa tas-Sinjali Finlandiża}
+\csdef{ecv@language@fsl}{Lingwa tas-Sinjali Franċiża}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{Ġeorġjan}
+\csdef{ecv@language@ger}{Ġermaniż}
+\csdef{ecv@language@gle}{Irlandiż}
+\csdef{ecv@language@glg}{Galizjan}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{Grieg}
+\csdef{ecv@language@gsg}{German Sign Language}
+\csdef{ecv@language@gss}{Greek Sign Language}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{Ebrajk}
+\csdef{ecv@language@hin}{Ħindi}
+\csdef{ecv@language@hrv}{Kroat}
+\csdef{ecv@language@hsh}{Hungarian Sign Language}
+\csdef{ecv@language@hun}{Ungeriż}
+\csdef{ecv@language@ice}{Islandiż}
+\csdef{ecv@language@icl}{Icelandic Sign Language}
+\csdef{ecv@language@ise}{Lingwa tas-Sinjali Taljana}
+\csdef{ecv@language@isg}{Irish Sign Language}
+\csdef{ecv@language@ita}{Taljan}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{Ġappuniż}
+\csdef{ecv@language@jsl}{Japanese Sign Language}
+\csdef{ecv@language@kaz}{Każak}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{Korean}
+\csdef{ecv@language@kur}{Kurd}
+\csdef{ecv@language@kvk}{Korean Sign Language}
+\csdef{ecv@language@lat}{Latin}
+\csdef{ecv@language@lav}{Latvjan}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{Litwan}
+\csdef{ecv@language@lls}{Lithuanian Sign Language}
+\csdef{ecv@language@lsl}{Latvian Sign Language}
+\csdef{ecv@language@ltz}{Lussemburgu}
+\csdef{ecv@language@mac}{Maċedonjan}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{Malażjan}
+\csdef{ecv@language@mdl}{Maltese Sign Language}
+\csdef{ecv@language@mlt}{Malti}
+\csdef{ecv@language@nor}{Norveġiż}
+\csdef{ecv@language@nsl}{Norwegian Sign Language}
+\csdef{ecv@language@oci}{Oċċitan}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{Persjan}
+\csdef{ecv@language@pol}{Pollakk}
+\csdef{ecv@language@por}{Portugiż}
+\csdef{ecv@language@psc}{Persian Sign Language}
+\csdef{ecv@language@pso}{Polish Sign Language}
+\csdef{ecv@language@psr}{Portuguese Sign Language}
+\csdef{ecv@language@rms}{Romanian Sign Language}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{Russian Sign Language}
+\csdef{ecv@language@rum}{Rumen}
+\csdef{ecv@language@rus}{Russu}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{Slovakk}
+\csdef{ecv@language@slv}{Sloven}
+\csdef{ecv@language@spa}{Spanjol}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{Serb}
+\csdef{ecv@language@ssp}{Spanish Sign Language}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{Slovakian Sign Language}
+\csdef{ecv@language@swe}{Svediż}
+\csdef{ecv@language@swl}{Swedish Sign Language}
+\csdef{ecv@language@tam}{Tamil}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{Turkish Sign Language}
+\csdef{ecv@language@tur}{Tork}
+\csdef{ecv@language@ukl}{Ukrainian Sign Language}
+\csdef{ecv@language@ukr}{Ukran}
+\csdef{ecv@language@urd}{Urdu}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{Vietnamese}
+\csdef{ecv@language@wel}{Galliż}
+\csdef{ecv@language@wln}{Wallonja}
+\csdef{ecv@language@xml}{Malaysian Sign Language}
+\csdef{ecv@language@yid}{Jiddixx}
+\csdef{ecv@nace@A}{Agrikoltura, forestrija u sajd}
+\csdef{ecv@nace@B}{Minjieri u barrieri}
+\csdef{ecv@nace@C}{Manifattura}
+\csdef{ecv@nace@D}{Provvista ta' elettriku, gass, fwar u arja kundizzjonata}
+\csdef{ecv@nace@E}{Provvista tal-Ilma; sistema ta' drenaġġi, immaniġġar tal-iskart u attivitajiet ta' rimedju}
+\csdef{ecv@nace@F}{Kostruzzjoni}
+\csdef{ecv@nace@G}{Negozju bl-Ingrossa u bl-Imnut; tiswija ta' vetturi bil-mutur u muturi}
+\csdef{ecv@nace@H}{Ġarr u ħżin}
+\csdef{ecv@nace@I}{Akkomodazzjoni u attivitajiet tas-servizzi tal-ikel}
+\csdef{ecv@nace@J}{Informatika u komunikazzjoni}
+\csdef{ecv@nace@K}{Attivitajet finanzjarji u marbuta mal-assigurazzjoni}
+\csdef{ecv@nace@L}{Attivitajiet marbuta ma' proprjetà immobbli}
+\csdef{ecv@nace@M}{Attivitajiet professjonali, xjentifiċi u tekniċi}
+\csdef{ecv@nace@N}{Attivitajiet ta' servizzi amministrattivi u ta' sostenn}
+\csdef{ecv@nace@O}{Amministrazzjoni pubblika u difiża; sigurtà soċjali obbligatorja}
+\csdef{ecv@nace@P}{Edukazzjoni}
+\csdef{ecv@nace@Q}{Attivitajiet marbuta mas-saħħa umana u mal-ħidma soċjali}
+\csdef{ecv@nace@R}{Arti, divertiment u rikreazzjoni}
+\csdef{ecv@nace@S}{Attivitajiet ta’ servizzi oħra}
+\csdef{ecv@nace@T}{Attivitajiet tal-unitajiet domestiċi bħala impjegaturi; attivitajiet ta’ produzzjoni ta’ oġġetti u servizzi mhux differenzjati tal-unitajiet domestiċi għall-użu proprju}
+\csdef{ecv@nace@U}{Attivitajiet ta' organizzazzjonijiet u korpi extraterritorjali}
+\csdef{ecv@nationality@ad}{Andorra}
+\csdef{ecv@nationality@ae}{Emirati Għarab Magħquda}
+\csdef{ecv@nationality@af}{Afganistan}
+\csdef{ecv@nationality@ag}{Antigua and Barbuda}
+\csdef{ecv@nationality@al}{Albanja}
+\csdef{ecv@nationality@am}{Armenja}
+\csdef{ecv@nationality@ao}{L-Angola}
+\csdef{ecv@nationality@ar}{Argentina}
+\csdef{ecv@nationality@at}{Awstrija}
+\csdef{ecv@nationality@au}{Awstralja}
+\csdef{ecv@nationality@aw}{Ta’ Aruba}
+\csdef{ecv@nationality@az}{Azerbaijan}
+\csdef{ecv@nationality@ba}{Bosnia-Herzegovina}
+\csdef{ecv@nationality@bb}{Barbados}
+\csdef{ecv@nationality@bd}{Bangladesh}
+\csdef{ecv@nationality@be}{Belġju}
+\csdef{ecv@nationality@bf}{Burkina Faso}
+\csdef{ecv@nationality@bg}{Bulgarja}
+\csdef{ecv@nationality@bh}{Bahrain}
+\csdef{ecv@nationality@bi}{Il-Burundi}
+\csdef{ecv@nationality@bj}{Benin}
+\csdef{ecv@nationality@bl}{Ta’ Saint Barthélemy}
+\csdef{ecv@nationality@bn}{Brunei}
+\csdef{ecv@nationality@bo}{Bolivja}
+\csdef{ecv@nationality@bq}{Ta’ Bonaire}
+\csdef{ecv@nationality@br}{Brazil}
+\csdef{ecv@nationality@bs}{Bahamas}
+\csdef{ecv@nationality@bt}{Il-Bhutan}
+\csdef{ecv@nationality@bw}{Botswana}
+\csdef{ecv@nationality@by}{Belarus}
+\csdef{ecv@nationality@bz}{Belize}
+\csdef{ecv@nationality@ca}{Kanada}
+\csdef{ecv@nationality@cd}{Repubblika Demokratika tal-Kongo}
+\csdef{ecv@nationality@cf}{Ir-Repubblika Ċentrali Affrikana}
+\csdef{ecv@nationality@cg}{Repubblika tal-Kongo}
+\csdef{ecv@nationality@ch}{Svizzera}
+\csdef{ecv@nationality@ci}{Il-Kosta ta’ l-Avorju}
+\csdef{ecv@nationality@cl}{Iċ-Ċili}
+\csdef{ecv@nationality@cm}{Il-Kamerun}
+\csdef{ecv@nationality@cn}{Iċ-Ċina}
+\csdef{ecv@nationality@co}{Kolumbja}
+\csdef{ecv@nationality@cr}{Il-Kosta Rika}
+\csdef{ecv@nationality@cu}{Kuba}
+\csdef{ecv@nationality@cv}{Cape Verde}
+\csdef{ecv@nationality@cw}{Ta’ Curaçao}
+\csdef{ecv@nationality@cy}{Ċipru}
+\csdef{ecv@nationality@cz}{Repubblika Ċeka}
+\csdef{ecv@nationality@de}{Ġermanja}
+\csdef{ecv@nationality@dj}{Djibouti}
+\csdef{ecv@nationality@dk}{Danimarka}
+\csdef{ecv@nationality@dm}{Danimarka}
+\csdef{ecv@nationality@do}{Ir-Repubblika Domenikana}
+\csdef{ecv@nationality@dz}{Algeria}
+\csdef{ecv@nationality@ec}{L-Ekwador}
+\csdef{ecv@nationality@ee}{L-Estonja}
+\csdef{ecv@nationality@eg}{Eġittu}
+\csdef{ecv@nationality@el}{Il-Greċja*}
+\csdef{ecv@nationality@er}{Eritreja}
+\csdef{ecv@nationality@es}{Spanja}
+\csdef{ecv@nationality@et}{Etjopja}
+\csdef{ecv@nationality@fi}{Finlandja}
+\csdef{ecv@nationality@fj}{il-Gzejjer Fiji}
+\csdef{ecv@nationality@fm}{Messiku}
+\csdef{ecv@nationality@fr}{Franza}
+\csdef{ecv@nationality@ga}{Gabon}
+\csdef{ecv@nationality@gd}{Grenada}
+\csdef{ecv@nationality@ge}{Il-Ġeorġja}
+\csdef{ecv@nationality@gh}{Il-Gana}
+\csdef{ecv@nationality@gi}{Britannika (Ġibiltà)}
+\csdef{ecv@nationality@gl}{Greenland}
+\csdef{ecv@nationality@gm}{Il-Gambja}
+\csdef{ecv@nationality@gn}{Il-Gwinea}
+\csdef{ecv@nationality@gq}{Il-Gwinea Ekwatorjali}
+\csdef{ecv@nationality@gt}{Il-Gwatemala}
+\csdef{ecv@nationality@gw}{Guinea-Bissau}
+\csdef{ecv@nationality@gy}{Il-Gujana}
+\csdef{ecv@nationality@hn}{Il-Ħonduras}
+\csdef{ecv@nationality@hr}{Kroazja}
+\csdef{ecv@nationality@ht}{Ħajiti}
+\csdef{ecv@nationality@hu}{Ungerija}
+\csdef{ecv@nationality@id}{L-Indoneżja}
+\csdef{ecv@nationality@ie}{Irlanda}
+\csdef{ecv@nationality@il}{L-Iżrael}
+\csdef{ecv@nationality@in}{Indja}
+\csdef{ecv@nationality@iq}{I-Iraq}
+\csdef{ecv@nationality@ir}{I-Iran}
+\csdef{ecv@nationality@is}{Islanda}
+\csdef{ecv@nationality@it}{Italja}
+\csdef{ecv@nationality@jm}{Il-Ġamajka}
+\csdef{ecv@nationality@jo}{Il-Ġordan}
+\csdef{ecv@nationality@jp}{Ġappun}
+\csdef{ecv@nationality@ke}{Il-Kenja}
+\csdef{ecv@nationality@kg}{Il-Kyrgyzstan}
+\csdef{ecv@nationality@kh}{Il-Kambodja}
+\csdef{ecv@nationality@ki}{Kiribati}
+\csdef{ecv@nationality@km}{Comoros}
+\csdef{ecv@nationality@kn}{Saint Kitts and Nevis}
+\csdef{ecv@nationality@kp}{il-Korea ta' Fuq (Ir-Repubblika popolari Demokratika tal-Korea)}
+\csdef{ecv@nationality@kr}{Korea t'Isfel (Repubblika tal-Korea)}
+\csdef{ecv@nationality@kw}{Il-Kuwajt}
+\csdef{ecv@nationality@kz}{Il-Każakstan}
+\csdef{ecv@nationality@la}{Laos}
+\csdef{ecv@nationality@lb}{Libanu}
+\csdef{ecv@nationality@lc}{Saint Lucia}
+\csdef{ecv@nationality@li}{Liechtenstein}
+\csdef{ecv@nationality@lk}{Is-Sri Lanka}
+\csdef{ecv@nationality@lr}{Il-Liberja}
+\csdef{ecv@nationality@ls}{Il-Lesoto}
+\csdef{ecv@nationality@lt}{Litwanja}
+\csdef{ecv@nationality@lu}{Lussemburgu}
+\csdef{ecv@nationality@lv}{Il-Latvja}
+\csdef{ecv@nationality@ly}{Libja}
+\csdef{ecv@nationality@ma}{Marokk}
+\csdef{ecv@nationality@mc}{Monako}
+\csdef{ecv@nationality@md}{Moldavja}
+\csdef{ecv@nationality@me}{Montenegro}
+\csdef{ecv@nationality@mg}{Il-Madagaskar}
+\csdef{ecv@nationality@mh}{Gżejjer Marshall}
+\csdef{ecv@nationality@mk}{Maċedonjan/Ċittadini tar-Repubblika tal-Maċedonja ta’ Fuq}
+\csdef{ecv@nationality@ml}{Mali}
+\csdef{ecv@nationality@mm}{Myanmar}
+\csdef{ecv@nationality@mn}{Mongolja}
+\csdef{ecv@nationality@mr}{Il-Mawritanja}
+\csdef{ecv@nationality@mt}{Malta}
+\csdef{ecv@nationality@mu}{Il-Mawrixus}
+\csdef{ecv@nationality@mv}{Maldivi}
+\csdef{ecv@nationality@mw}{Il-Malawi}
+\csdef{ecv@nationality@mx}{Messiku}
+\csdef{ecv@nationality@my}{Malasja}
+\csdef{ecv@nationality@mz}{Il-Możambik}
+\csdef{ecv@nationality@na}{In-Namibia}
+\csdef{ecv@nationality@nc}{Ta’ New Caledonia}
+\csdef{ecv@nationality@ne}{In-Niġer (In-Niġer)}
+\csdef{ecv@nationality@ng}{In-Niġerja (In-Niġerja)}
+\csdef{ecv@nationality@ni}{In-Nikaragwa}
+\csdef{ecv@nationality@nl}{L-Olanda}
+\csdef{ecv@nationality@no}{Norvegja}
+\csdef{ecv@nationality@np}{In-Nepal}
+\csdef{ecv@nationality@nr}{Nauru}
+\csdef{ecv@nationality@nz}{New Zealand}
+\csdef{ecv@nationality@om}{L-Oman}
+\csdef{ecv@nationality@pa}{Il-Panama}
+\csdef{ecv@nationality@pe}{Il-Peru}
+\csdef{ecv@nationality@pf}{Il-Polineżja Franċiża}
+\csdef{ecv@nationality@pg}{Il-Papua New Guinea}
+\csdef{ecv@nationality@ph}{Il-Filippini}
+\csdef{ecv@nationality@pk}{Il-Pakistan}
+\csdef{ecv@nationality@pl}{Polonja}
+\csdef{ecv@nationality@pm}{Ta’ Saint-Pierre}
+\csdef{ecv@nationality@ps}{Territorji Palestinjani awtonomi}
+\csdef{ecv@nationality@pt}{Portugall}
+\csdef{ecv@nationality@pw}{Palau}
+\csdef{ecv@nationality@py}{Il-Paragwaj}
+\csdef{ecv@nationality@qa}{Il-Qatar}
+\csdef{ecv@nationality@ro}{Romanija}
+\csdef{ecv@nationality@rs}{s-Serbja}
+\csdef{ecv@nationality@ru}{Russja}
+\csdef{ecv@nationality@rw}{Ir-Ruwanda}
+\csdef{ecv@nationality@sa}{Sawdi Arabja}
+\csdef{ecv@nationality@sb}{Solomon Islands}
+\csdef{ecv@nationality@sc}{Seychelles}
+\csdef{ecv@nationality@sd}{Is-Sudan}
+\csdef{ecv@nationality@se}{l-iSvezja}
+\csdef{ecv@nationality@sg}{Singapor}
+\csdef{ecv@nationality@si}{Slovenja}
+\csdef{ecv@nationality@sk}{Slovakkja}
+\csdef{ecv@nationality@sl}{Is-Sjerra Leone}
+\csdef{ecv@nationality@sm}{San Marino}
+\csdef{ecv@nationality@sn}{Is-Senegal}
+\csdef{ecv@nationality@so}{Is-Somalia}
+\csdef{ecv@nationality@sr}{Suriname}
+\csdef{ecv@nationality@ss}{Is-Sudan t'Isfel}
+\csdef{ecv@nationality@st}{São Tomé and Príncipe}
+\csdef{ecv@nationality@sv}{El Salvador}
+\csdef{ecv@nationality@sx}{Ta’ Sint Maarten}
+\csdef{ecv@nationality@sy}{Ir-Repubblika Għarbija Sirjana}
+\csdef{ecv@nationality@sz}{Swaziland}
+\csdef{ecv@nationality@td}{Chad}
+\csdef{ecv@nationality@tf}{Franċiża (It-Territorji Franċiżi)}
+\csdef{ecv@nationality@tg}{Togo}
+\csdef{ecv@nationality@th}{It-Tajlandja}
+\csdef{ecv@nationality@tj}{It-Taġikistan}
+\csdef{ecv@nationality@tl}{Timor tal-Lvant}
+\csdef{ecv@nationality@tm}{It-Turkmenistan}
+\csdef{ecv@nationality@tn}{It-Tuneżija}
+\csdef{ecv@nationality@to}{Tonga}
+\csdef{ecv@nationality@tr}{It-Turkija}
+\csdef{ecv@nationality@tt}{Trinidad u Tobago}
+\csdef{ecv@nationality@tv}{Tuvalu}
+\csdef{ecv@nationality@tw}{Tajwaniża}
+\csdef{ecv@nationality@tz}{Tanżanija}
+\csdef{ecv@nationality@ua}{L-Ukrajna}
+\csdef{ecv@nationality@ug}{L-Uganda}
+\csdef{ecv@nationality@uk}{ir-Renju Unit}
+\csdef{ecv@nationality@us}{l-Istati Uniti}
+\csdef{ecv@nationality@uy}{L-Urugwaj}
+\csdef{ecv@nationality@uz}{L-Użbekistan}
+\csdef{ecv@nationality@va}{Is-Santa Sede (Il-Belt tal-Vatikan)}
+\csdef{ecv@nationality@vc}{Saint Vincent and the Grenadines}
+\csdef{ecv@nationality@ve}{Il-Veneżwela}
+\csdef{ecv@nationality@vn}{Il-Vjetnam}
+\csdef{ecv@nationality@vu}{Vanuatu}
+\csdef{ecv@nationality@wf}{Wallis u Futuna}
+\csdef{ecv@nationality@ws}{Samoa}
+\csdef{ecv@nationality@xk}{Kosovar}
+\csdef{ecv@nationality@ye}{Il-Jemen}
+\csdef{ecv@nationality@za}{l-Afrika t'Isfel}
+\csdef{ecv@nationality@zm}{Iż-Żambja}
+\csdef{ecv@nationality@zw}{Iż-Żimbabwe}
+\csdef{ecv@title@about-me}{Dwari}
+\csdef{ecv@title@certifications}{Ċertifikati}
+\csdef{ecv@title@conference-seminar}{Konferenzi u seminars}
+\csdef{ecv@title@creative-works}{Xogħlijiet kreattivi}
+\csdef{ecv@title@driving-licence}{Liċenzja tas-Sewqan}
+\csdef{ecv@title@education-training}{Edukazzjoni u taħriġ}
+\csdef{ecv@title@hobbies-interests}{Delizzji u interessi}
+\csdef{ecv@title@honour-award}{Unuri u premjijiet}
+\csdef{ecv@title@language}{Ħiliet lingwistiċi}
+\csdef{ecv@title@membership}{Networks u sħubiji}
+\csdef{ecv@title@profile-skills}{Ħiliet}
+\csdef{ecv@title@projects}{Proġetti}
+\csdef{ecv@title@publication}{Pubblikazzjonijiet}
+\csdef{ecv@title@recommendation}{Rakkomandazzjonijiet}
+\csdef{ecv@title@social-or-political-activity}{Attivitajiet soċjali u politiċi}
+\csdef{ecv@title@volunteering}{Volontarjat}
+\csdef{ecv@title@work-experience}{Esperjenza ta’ xogħol}

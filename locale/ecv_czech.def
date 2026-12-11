@@ -1,0 +1,676 @@
+% ecv_czech.def
+% Czech language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+\ProvidesFile{ecv_czech.def}[Europass labels in czech]
+%
+\csdef{ecv@country@ac}{Ascension}
+\csdef{ecv@country@ad}{Andorra}
+\csdef{ecv@country@ae}{Spojené arabské emiráty}
+\csdef{ecv@country@af}{Afghánistán}
+\csdef{ecv@country@ag}{Antigua a Barbuda}
+\csdef{ecv@country@ai}{Anguilla}
+\csdef{ecv@country@al}{Albánie}
+\csdef{ecv@country@am}{Arménie}
+\csdef{ecv@country@ao}{Angola}
+\csdef{ecv@country@ar}{Argentina}
+\csdef{ecv@country@as}{Americká Samoa}
+\csdef{ecv@country@at}{Rakousko}
+\csdef{ecv@country@au}{Austrálie}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{Ázerbájdžán}
+\csdef{ecv@country@ba}{Bosna a Hercegovina}
+\csdef{ecv@country@bb}{Barbados}
+\csdef{ecv@country@bd}{Bangladéš}
+\csdef{ecv@country@be}{Belgie}
+\csdef{ecv@country@bf}{Burkina Faso}
+\csdef{ecv@country@bg}{Bulharsko}
+\csdef{ecv@country@bh}{Bahrajn}
+\csdef{ecv@country@bi}{Burundi}
+\csdef{ecv@country@bj}{Benin}
+\csdef{ecv@country@bl}{Svatý Bartoloměj}
+\csdef{ecv@country@bm}{Bermudy}
+\csdef{ecv@country@bn}{Brunej}
+\csdef{ecv@country@bo}{Bolívie}
+\csdef{ecv@country@bq}{Bonaire, Svatý Eustach a Saba}
+\csdef{ecv@country@br}{Brazílie}
+\csdef{ecv@country@bs}{Bahamy}
+\csdef{ecv@country@bt}{Bhútán}
+\csdef{ecv@country@bw}{Botswana}
+\csdef{ecv@country@by}{Bělorusko}
+\csdef{ecv@country@bz}{Belize}
+\csdef{ecv@country@ca}{Kanada}
+\csdef{ecv@country@cd}{Demokratická republika Kongo}
+\csdef{ecv@country@cf}{Středoafrická republika}
+\csdef{ecv@country@cg}{Kongo}
+\csdef{ecv@country@ch}{Švýcarsko}
+\csdef{ecv@country@ci}{Pobřeží slonoviny}
+\csdef{ecv@country@ck}{Cookovy ostrovy}
+\csdef{ecv@country@cl}{Chile}
+\csdef{ecv@country@cm}{Kamerun}
+\csdef{ecv@country@cn}{Čína}
+\csdef{ecv@country@co}{Kolumbie}
+\csdef{ecv@country@cr}{Kostarika}
+\csdef{ecv@country@cu}{Kuba}
+\csdef{ecv@country@cv}{Kapverdy}
+\csdef{ecv@country@cw}{Curaçao}
+\csdef{ecv@country@cy}{Kypr}
+\csdef{ecv@country@cz}{Česko}
+\csdef{ecv@country@de}{Německo}
+\csdef{ecv@country@dj}{Džibutsko}
+\csdef{ecv@country@dk}{Dánsko}
+\csdef{ecv@country@dm}{Dominika}
+\csdef{ecv@country@do}{Dominikánská republika}
+\csdef{ecv@country@dz}{Alžírsko}
+\csdef{ecv@country@ec}{Ekvádor}
+\csdef{ecv@country@ee}{Estonsko}
+\csdef{ecv@country@eg}{Egypt}
+\csdef{ecv@country@el}{Řecko}
+\csdef{ecv@country@er}{Eritrea}
+\csdef{ecv@country@es}{Španělsko}
+\csdef{ecv@country@et}{Etiopie}
+\csdef{ecv@country@eu}{Evropská unie}
+\csdef{ecv@country@fi}{Finsko}
+\csdef{ecv@country@fj}{Fidži}
+\csdef{ecv@country@fk}{Falklandské ostrovy}
+\csdef{ecv@country@fm}{Mikronésie}
+\csdef{ecv@country@fo}{Faerské ostrovy}
+\csdef{ecv@country@fr}{Francie}
+\csdef{ecv@country@ga}{Gabon}
+\csdef{ecv@country@gd}{Grenada}
+\csdef{ecv@country@ge}{Gruzie}
+\csdef{ecv@country@gf}{Francouzská Guyana}
+\csdef{ecv@country@gh}{Ghana}
+\csdef{ecv@country@gi}{Gibraltar}
+\csdef{ecv@country@gl}{Grónsko}
+\csdef{ecv@country@gm}{Gambie}
+\csdef{ecv@country@gn}{Guinea}
+\csdef{ecv@country@gp}{Guadeloupe}
+\csdef{ecv@country@gq}{Rovníková Guinea}
+\csdef{ecv@country@gr}{Řecko}
+\csdef{ecv@country@gt}{Guatemala}
+\csdef{ecv@country@gu}{Guam}
+\csdef{ecv@country@gw}{Guinea-Bissau}
+\csdef{ecv@country@gy}{Guyana}
+\csdef{ecv@country@hk}{Hongkong}
+\csdef{ecv@country@hn}{Honduras}
+\csdef{ecv@country@hr}{Chorvatsko}
+\csdef{ecv@country@ht}{Haiti}
+\csdef{ecv@country@hu}{Maďarsko}
+\csdef{ecv@country@id}{Indonésie}
+\csdef{ecv@country@ie}{Irsko}
+\csdef{ecv@country@il}{Izrael}
+\csdef{ecv@country@in}{Indie}
+\csdef{ecv@country@io}{Britské indickooceánské území}
+\csdef{ecv@country@iq}{Irák}
+\csdef{ecv@country@ir}{Írán}
+\csdef{ecv@country@is}{Island}
+\csdef{ecv@country@it}{Itálie}
+\csdef{ecv@country@jm}{Jamajka}
+\csdef{ecv@country@jo}{Jordánsko}
+\csdef{ecv@country@jp}{Japonsko}
+\csdef{ecv@country@ke}{Keňa}
+\csdef{ecv@country@kg}{Kyrgyzstán}
+\csdef{ecv@country@kh}{Kambodža}
+\csdef{ecv@country@ki}{Kiribati}
+\csdef{ecv@country@km}{Komory}
+\csdef{ecv@country@kn}{Svatý Kryštof a Nevis}
+\csdef{ecv@country@kp}{Severní Korea}
+\csdef{ecv@country@kr}{Jižní Korea}
+\csdef{ecv@country@kw}{Kuvajt}
+\csdef{ecv@country@ky}{Kajmanské ostrovy}
+\csdef{ecv@country@kz}{Kazachstán}
+\csdef{ecv@country@la}{Laos}
+\csdef{ecv@country@lb}{Libanon}
+\csdef{ecv@country@lc}{Svatá Lucie}
+\csdef{ecv@country@li}{Lichtenštejnsko}
+\csdef{ecv@country@lk}{Šrí Lanka}
+\csdef{ecv@country@lr}{Libérie}
+\csdef{ecv@country@ls}{Lesotho}
+\csdef{ecv@country@lt}{Litva}
+\csdef{ecv@country@lu}{Lucembursko}
+\csdef{ecv@country@lv}{Lotyšsko}
+\csdef{ecv@country@ly}{Libye}
+\csdef{ecv@country@ma}{Maroko}
+\csdef{ecv@country@mc}{Monako}
+\csdef{ecv@country@md}{Moldavsko}
+\csdef{ecv@country@me}{Černá Hora}
+\csdef{ecv@country@mf}{Svatý Martin}
+\csdef{ecv@country@mg}{Madagaskar}
+\csdef{ecv@country@mh}{Marshallovy ostrovy}
+\csdef{ecv@country@mk}{Severní Makedonie}
+\csdef{ecv@country@ml}{Mali}
+\csdef{ecv@country@mm}{Myanmar/Barma}
+\csdef{ecv@country@mn}{Mongolsko}
+\csdef{ecv@country@mo}{Macao}
+\csdef{ecv@country@mp}{Ostrovy Severní Mariany}
+\csdef{ecv@country@mq}{Martinik}
+\csdef{ecv@country@mr}{Mauritánie}
+\csdef{ecv@country@ms}{Montserrat}
+\csdef{ecv@country@mt}{Malta}
+\csdef{ecv@country@mu}{Mauricius}
+\csdef{ecv@country@mv}{Maledivy}
+\csdef{ecv@country@mw}{Malawi}
+\csdef{ecv@country@mx}{Mexiko}
+\csdef{ecv@country@my}{Malajsie}
+\csdef{ecv@country@mz}{Mosambik}
+\csdef{ecv@country@na}{Namibie}
+\csdef{ecv@country@nc}{Nová Kaledonie}
+\csdef{ecv@country@ne}{Niger}
+\csdef{ecv@country@ng}{Nigérie}
+\csdef{ecv@country@ni}{Nikaragua}
+\csdef{ecv@country@nl}{Nizozemsko}
+\csdef{ecv@country@no}{Norsko}
+\csdef{ecv@country@np}{Nepál}
+\csdef{ecv@country@nr}{Nauru}
+\csdef{ecv@country@ns}{Neuvedeno}
+\csdef{ecv@country@nu}{Niue}
+\csdef{ecv@country@nz}{Nový Zéland}
+\csdef{ecv@country@om}{Omán}
+\csdef{ecv@country@pa}{Panama}
+\csdef{ecv@country@pe}{Peru}
+\csdef{ecv@country@pf}{Francouzská Polynésie}
+\csdef{ecv@country@pg}{Papua-Nová Guinea}
+\csdef{ecv@country@ph}{Filipíny}
+\csdef{ecv@country@pk}{Pákistán}
+\csdef{ecv@country@pl}{Polsko}
+\csdef{ecv@country@pm}{Saint-Pierre a Miquelon}
+\csdef{ecv@country@pr}{Portoriko}
+\csdef{ecv@country@ps}{Palestinská autonomní území}
+\csdef{ecv@country@pt}{Portugalsko}
+\csdef{ecv@country@pw}{Palau}
+\csdef{ecv@country@py}{Paraguay}
+\csdef{ecv@country@qa}{Katar}
+\csdef{ecv@country@re}{Réunion}
+\csdef{ecv@country@ro}{Rumunsko}
+\csdef{ecv@country@rs}{Srbsko}
+\csdef{ecv@country@ru}{Rusko}
+\csdef{ecv@country@rw}{Rwanda}
+\csdef{ecv@country@sa}{Saúdská Arábie}
+\csdef{ecv@country@sb}{Šalamounovy ostrovy}
+\csdef{ecv@country@sc}{Seychely}
+\csdef{ecv@country@sd}{Súdán}
+\csdef{ecv@country@se}{Švédsko}
+\csdef{ecv@country@sg}{Singapur}
+\csdef{ecv@country@sh}{Svatá Helena a Tristan da Cunha}
+\csdef{ecv@country@si}{Slovinsko}
+\csdef{ecv@country@sk}{Slovensko}
+\csdef{ecv@country@sl}{Sierra Leone}
+\csdef{ecv@country@sm}{San Marino}
+\csdef{ecv@country@sn}{Senegal}
+\csdef{ecv@country@so}{Somálsko}
+\csdef{ecv@country@sr}{Surinam}
+\csdef{ecv@country@ss}{Jižní Súdán}
+\csdef{ecv@country@st}{Svatý Tomáš a Princův ostrov}
+\csdef{ecv@country@sv}{Salvador}
+\csdef{ecv@country@sx}{Sint Maarten}
+\csdef{ecv@country@sy}{Sýrie}
+\csdef{ecv@country@sz}{Svazijsko}
+\csdef{ecv@country@tc}{Ostrovy Turks a Caicos}
+\csdef{ecv@country@td}{Čad}
+\csdef{ecv@country@tf}{Francouzská jižní a antarktická území}
+\csdef{ecv@country@tg}{Togo}
+\csdef{ecv@country@th}{Thajsko}
+\csdef{ecv@country@tj}{Tádžikistán}
+\csdef{ecv@country@tk}{Tokelau}
+\csdef{ecv@country@tl}{Východní Timor}
+\csdef{ecv@country@tm}{Turkmenistán}
+\csdef{ecv@country@tn}{Tunisko}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{Turecko}
+\csdef{ecv@country@tt}{Trinidad a Tobago}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{Tchaj-wan}
+\csdef{ecv@country@tz}{Tanzanie}
+\csdef{ecv@country@ua}{Ukrajina}
+\csdef{ecv@country@ug}{Uganda}
+\csdef{ecv@country@uk}{Spojené království}
+\csdef{ecv@country@us}{Spojené státy}
+\csdef{ecv@country@uy}{Uruguay}
+\csdef{ecv@country@uz}{Uzbekistán}
+\csdef{ecv@country@va}{Městský stát Vatikán}
+\csdef{ecv@country@vc}{Svatý Vincenc a Grenadiny}
+\csdef{ecv@country@ve}{Venezuela}
+\csdef{ecv@country@vg}{Britské Panenské ostrovy}
+\csdef{ecv@country@vi}{Americké Panenské ostrovy}
+\csdef{ecv@country@vn}{Vietnam}
+\csdef{ecv@country@vu}{Vanuatu}
+\csdef{ecv@country@wf}{Wallis a Futuna}
+\csdef{ecv@country@ws}{Samoa}
+\csdef{ecv@country@xk}{Kosovo}
+\csdef{ecv@country@ye}{Jemen}
+\csdef{ecv@country@yt}{Mayotte}
+\csdef{ecv@country@za}{Jižní Afrika}
+\csdef{ecv@country@zm}{Zambie}
+\csdef{ecv@country@zw}{Zimbabwe}
+\csdef{ecv@label@address}{Adresa}
+\csdef{ecv@label@authors}{Autoři}
+\csdef{ecv@label@business-sector}{Odvětví nebo obor}
+\csdef{ecv@label@cefrlevels}{Úrovně: A1 a A2: uživatel základů jazyka (začátečník), B1 a B2: samostatný uživatel (mírně pokročilý), C1 a C2: zkušený uživatel (pokročilý)}
+\csdef{ecv@label@credit-type}{Typ kreditů}
+\csdef{ecv@label@credits}{Počet kreditů}
+\csdef{ecv@label@current}{Aktuální}
+\csdef{ecv@label@department}{Útvar}
+\csdef{ecv@label@dob}{Datum narození}
+\csdef{ecv@label@drivinglicence}{Řidičský průkaz}
+\csdef{ecv@label@email}{E-mailová adresa}
+\csdef{ecv@label@eqf-level}{Úroveň podle evropského rámce kvalifikací (EQF)}
+\csdef{ecv@label@eqf}{Úroveň podle evropského rámce kvalifikací}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Obor studia}
+\csdef{ecv@label@final-grade}{Konečná známka}
+\csdef{ecv@label@gender-do_not_indicate}{Neuvádět}
+\csdef{ecv@label@gender-female}{Žena}
+\csdef{ecv@label@gender-male}{Muž}
+\csdef{ecv@label@gender-other}{Jiné}
+\csdef{ecv@label@gender}{Pohlaví}
+\csdef{ecv@label@home}{Domů}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Název publikace}
+\csdef{ecv@label@learning-blended}{Smíšené}
+\csdef{ecv@label@learning-hybrid}{Hybridní}
+\csdef{ecv@label@learning-online}{Online}
+\csdef{ecv@label@learning-presential}{Prezenční}
+\csdef{ecv@label@learning-projectbased}{V rámci realizace projektu}
+\csdef{ecv@label@learning-researchlabbased}{V rámci (laboratorního) výzkumu}
+\csdef{ecv@label@learning-workbased}{Učení se prací}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Odkazy}
+\csdef{ecv@label@link}{Odkaz}
+\csdef{ecv@label@listening}{Poslech}
+\csdef{ecv@label@mobile}{Mobilní telefon}
+\csdef{ecv@label@mode-of-learning}{Způsob učení}
+\csdef{ecv@label@mothertongue}{Mateřský jazyk/jazyky}
+\csdef{ecv@label@nationality}{Státní příslušnost}
+\csdef{ecv@label@otherlanguages}{Další jazyk(y)}
+\csdef{ecv@label@other}{Jiné}
+\csdef{ecv@label@page}{Strana}
+\csdef{ecv@label@phone}{Telefonní číslo}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Zveřejnil(a)}
+\csdef{ecv@label@reading}{Čtení}
+\csdef{ecv@label@referee-email}{E-mail}
+\csdef{ecv@label@referee-phone}{Telefon}
+\csdef{ecv@label@reference}{Odkaz}
+\csdef{ecv@label@speaking}{Mluvený projev}
+\csdef{ecv@label@spokeninteraction}{Mluvená komunikace}
+\csdef{ecv@label@spokenproduction}{Samostatný ústní projev}
+\csdef{ecv@label@thesis}{Disertační/diplomová/doktorská práce}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Porozumění}
+\csdef{ecv@label@volume}{Svazek, číslo vydání, stránky}
+\csdef{ecv@label@website}{Internetové stránky}
+\csdef{ecv@label@work}{Pracovní}
+\csdef{ecv@label@writing}{Psaní}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{Armenian Sign Language}
+\csdef{ecv@language@alb}{albánština}
+\csdef{ecv@language@ara}{arabština}
+\csdef{ecv@language@arm}{arménština}
+\csdef{ecv@language@aze}{ázerbájdžánština}
+\csdef{ecv@language@baq}{baskičtina}
+\csdef{ecv@language@bel}{běloruština}
+\csdef{ecv@language@ben}{bengálština}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{bosenština}
+\csdef{ecv@language@bqn}{Bulgarian Sign Language}
+\csdef{ecv@language@bul}{bulharština}
+\csdef{ecv@language@cat}{katalánština}
+\csdef{ecv@language@chi}{čínština}
+\csdef{ecv@language@cnr}{černohorština}
+\csdef{ecv@language@csc}{Catalan Sign Language}
+\csdef{ecv@language@cse}{český znakový jazyk}
+\csdef{ecv@language@csl}{Chinese Sign Language}
+\csdef{ecv@language@csq}{Croatian Sign Language}
+\csdef{ecv@language@cze}{čeština}
+\csdef{ecv@language@dan}{dánština}
+\csdef{ecv@language@dse}{Dutch Sign Language}
+\csdef{ecv@language@dsl}{Danish Sign Language}
+\csdef{ecv@language@dut}{nizozemština}
+\csdef{ecv@language@eng}{angličtina}
+\csdef{ecv@language@eso}{Estonian Sign Language}
+\csdef{ecv@language@est}{estonština}
+\csdef{ecv@language@fin}{finština}
+\csdef{ecv@language@fre}{francouzština}
+\csdef{ecv@language@fse}{Finnish Sign Language}
+\csdef{ecv@language@fsl}{French Sign Language}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{gruzínština}
+\csdef{ecv@language@ger}{němčina}
+\csdef{ecv@language@gle}{irština}
+\csdef{ecv@language@glg}{galicijština}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{řečtina}
+\csdef{ecv@language@gsg}{German Sign Language}
+\csdef{ecv@language@gss}{Greek Sign Language}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{hebrejština}
+\csdef{ecv@language@hin}{hindština}
+\csdef{ecv@language@hrv}{chorvatština}
+\csdef{ecv@language@hsh}{Hungarian Sign Language}
+\csdef{ecv@language@hun}{maďarština}
+\csdef{ecv@language@ice}{islandština}
+\csdef{ecv@language@icl}{Icelandic Sign Language}
+\csdef{ecv@language@ise}{Italian Sign Language}
+\csdef{ecv@language@isg}{Irish Sign Language}
+\csdef{ecv@language@ita}{italština}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{japonština}
+\csdef{ecv@language@jsl}{Japanese Sign Language}
+\csdef{ecv@language@kaz}{kazaština}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{korejština}
+\csdef{ecv@language@kur}{kurdština}
+\csdef{ecv@language@kvk}{Korean Sign Language}
+\csdef{ecv@language@lat}{latina}
+\csdef{ecv@language@lav}{lotyština}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{litevština}
+\csdef{ecv@language@lls}{Lithuanian Sign Language}
+\csdef{ecv@language@lsl}{Latvian Sign Language}
+\csdef{ecv@language@ltz}{Lucemburk}
+\csdef{ecv@language@mac}{makedonština}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{malajština}
+\csdef{ecv@language@mdl}{Maltese Sign Language}
+\csdef{ecv@language@mlt}{maltština}
+\csdef{ecv@language@nor}{norština}
+\csdef{ecv@language@nsl}{Norwegian Sign Language}
+\csdef{ecv@language@oci}{okcitánština}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{perština}
+\csdef{ecv@language@pol}{polština}
+\csdef{ecv@language@por}{portugalština}
+\csdef{ecv@language@psc}{Persian Sign Language}
+\csdef{ecv@language@pso}{Polish Sign Language}
+\csdef{ecv@language@psr}{Portuguese Sign Language}
+\csdef{ecv@language@rms}{Romanian Sign Language}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{Russian Sign Language}
+\csdef{ecv@language@rum}{rumunština}
+\csdef{ecv@language@rus}{ruština}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{slovenština}
+\csdef{ecv@language@slv}{slovinština}
+\csdef{ecv@language@spa}{španělština}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{srbština}
+\csdef{ecv@language@ssp}{Spanish Sign Language}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{Slovakian Sign Language}
+\csdef{ecv@language@swe}{švédština}
+\csdef{ecv@language@swl}{Swedish Sign Language}
+\csdef{ecv@language@tam}{tamilština}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{Turkish Sign Language}
+\csdef{ecv@language@tur}{turečtina}
+\csdef{ecv@language@ukl}{Ukrainian Sign Language}
+\csdef{ecv@language@ukr}{ukrajinština}
+\csdef{ecv@language@urd}{urdština}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{vietnamština}
+\csdef{ecv@language@wel}{velština}
+\csdef{ecv@language@wln}{valonština}
+\csdef{ecv@language@xml}{Malaysian Sign Language}
+\csdef{ecv@language@yid}{jidiš}
+\csdef{ecv@nace@A}{Zemědělství, lesnictví a rybářství}
+\csdef{ecv@nace@B}{Těžba a dobývání}
+\csdef{ecv@nace@C}{Zpracovatelský průmysl}
+\csdef{ecv@nace@D}{Dodávání elektřiny, plynu, páry a klimatizovaného vzduchu}
+\csdef{ecv@nace@E}{Zásobování vodou; činnosti související s odpadními vodami, odpady a sanacemi}
+\csdef{ecv@nace@F}{Stavebnictví}
+\csdef{ecv@nace@G}{Velkoobchod a maloobchod; opravy a údržba motorových vozidel}
+\csdef{ecv@nace@H}{Přeprava a skladování}
+\csdef{ecv@nace@I}{Ubytování, stravování a pohostinství}
+\csdef{ecv@nace@J}{Informační a komunikační činnosti}
+\csdef{ecv@nace@K}{Peněžnictví a pojišťovnictví}
+\csdef{ecv@nace@L}{Činnosti v oblasti nemovitostí}
+\csdef{ecv@nace@M}{Odborné, vědecké a technické činnosti}
+\csdef{ecv@nace@N}{Administrativní a podpůrné činnosti}
+\csdef{ecv@nace@O}{Veřejná správa a obrana; povinné sociální zabezpečení}
+\csdef{ecv@nace@P}{Vzdělávání}
+\csdef{ecv@nace@Q}{Zdravotní a sociální péče}
+\csdef{ecv@nace@R}{Kulturní, zábavní a rekreační činnosti}
+\csdef{ecv@nace@S}{Ostatní činnosti v oblasti služeb}
+\csdef{ecv@nace@T}{Činnosti domácností jako zaměstnavatelů domácího personálu; činnosti domácností produkujících blíže neurčené výrobky a služby pro vlastní potřebu}
+\csdef{ecv@nace@U}{Činnosti extrateritoriálních organizací a orgánů}
+\csdef{ecv@nationality@ad}{Andorra}
+\csdef{ecv@nationality@ae}{Spojené arabské emiráty}
+\csdef{ecv@nationality@af}{Afghánistán}
+\csdef{ecv@nationality@ag}{Antigua a Barbuda}
+\csdef{ecv@nationality@al}{Albánie}
+\csdef{ecv@nationality@am}{Arménie}
+\csdef{ecv@nationality@ao}{Angola}
+\csdef{ecv@nationality@ar}{Argentina}
+\csdef{ecv@nationality@at}{Rakousko}
+\csdef{ecv@nationality@au}{Austrálie}
+\csdef{ecv@nationality@aw}{arubská}
+\csdef{ecv@nationality@az}{Ázerbájdžán}
+\csdef{ecv@nationality@ba}{Bosna a Hercegovina}
+\csdef{ecv@nationality@bb}{Barbados}
+\csdef{ecv@nationality@bd}{Bangladéš}
+\csdef{ecv@nationality@be}{Belgie}
+\csdef{ecv@nationality@bf}{Burkina Faso}
+\csdef{ecv@nationality@bg}{Bulharsko}
+\csdef{ecv@nationality@bh}{Bahrajn}
+\csdef{ecv@nationality@bi}{Burundi}
+\csdef{ecv@nationality@bj}{Benin}
+\csdef{ecv@nationality@bl}{Svatý Bartoloměj}
+\csdef{ecv@nationality@bn}{Brunej}
+\csdef{ecv@nationality@bo}{Bolívie}
+\csdef{ecv@nationality@bq}{Bonaire}
+\csdef{ecv@nationality@br}{Brazílie}
+\csdef{ecv@nationality@bs}{Bahamy}
+\csdef{ecv@nationality@bt}{Bhútán}
+\csdef{ecv@nationality@bw}{Botswana}
+\csdef{ecv@nationality@by}{Bělorusko}
+\csdef{ecv@nationality@bz}{Belize}
+\csdef{ecv@nationality@ca}{Kanada}
+\csdef{ecv@nationality@cd}{Kongo (Demokratická republika Kongo)}
+\csdef{ecv@nationality@cf}{Středoafrická republika}
+\csdef{ecv@nationality@cg}{Kongo (Republika Kongo)}
+\csdef{ecv@nationality@ch}{Švýcarsko}
+\csdef{ecv@nationality@ci}{Pobreží slonoviny}
+\csdef{ecv@nationality@cl}{Chile}
+\csdef{ecv@nationality@cm}{Kamerun}
+\csdef{ecv@nationality@cn}{Čína}
+\csdef{ecv@nationality@co}{Kolumbie}
+\csdef{ecv@nationality@cr}{Kostarika}
+\csdef{ecv@nationality@cu}{Kuba}
+\csdef{ecv@nationality@cv}{Kapverdy}
+\csdef{ecv@nationality@cw}{Curaçao}
+\csdef{ecv@nationality@cy}{Kypr}
+\csdef{ecv@nationality@cz}{Česká republika}
+\csdef{ecv@nationality@de}{Německo}
+\csdef{ecv@nationality@dj}{Džibutsko}
+\csdef{ecv@nationality@dk}{Dánsko}
+\csdef{ecv@nationality@dm}{Dominika}
+\csdef{ecv@nationality@do}{Dominikánská republika}
+\csdef{ecv@nationality@dz}{Alžírsko}
+\csdef{ecv@nationality@ec}{Ekvádor}
+\csdef{ecv@nationality@ee}{Estonsko}
+\csdef{ecv@nationality@eg}{Egypt}
+\csdef{ecv@nationality@el}{Řecko}
+\csdef{ecv@nationality@er}{Eritrea}
+\csdef{ecv@nationality@es}{Španělsko}
+\csdef{ecv@nationality@et}{Etiopie}
+\csdef{ecv@nationality@fi}{Finsko}
+\csdef{ecv@nationality@fj}{Fidži}
+\csdef{ecv@nationality@fm}{Mikronésie}
+\csdef{ecv@nationality@fr}{Francie}
+\csdef{ecv@nationality@ga}{Gabon}
+\csdef{ecv@nationality@gd}{Grenada}
+\csdef{ecv@nationality@ge}{Gruzie}
+\csdef{ecv@nationality@gh}{Ghana}
+\csdef{ecv@nationality@gi}{britská (Gibraltar)}
+\csdef{ecv@nationality@gl}{Grónsko}
+\csdef{ecv@nationality@gm}{Gambie}
+\csdef{ecv@nationality@gn}{Guinea}
+\csdef{ecv@nationality@gq}{Rovníková Guinea}
+\csdef{ecv@nationality@gt}{Guatemala}
+\csdef{ecv@nationality@gw}{Guinea-Bissau}
+\csdef{ecv@nationality@gy}{Guyana}
+\csdef{ecv@nationality@hn}{Honduras}
+\csdef{ecv@nationality@hr}{Chorvatsko}
+\csdef{ecv@nationality@ht}{Haiti}
+\csdef{ecv@nationality@hu}{Maďarsko}
+\csdef{ecv@nationality@id}{Indonésie}
+\csdef{ecv@nationality@ie}{Irsko}
+\csdef{ecv@nationality@il}{Izrael}
+\csdef{ecv@nationality@in}{Indie}
+\csdef{ecv@nationality@iq}{Irák}
+\csdef{ecv@nationality@ir}{Írán}
+\csdef{ecv@nationality@is}{Island}
+\csdef{ecv@nationality@it}{Itálie}
+\csdef{ecv@nationality@jm}{Jamajka}
+\csdef{ecv@nationality@jo}{Jordánsko}
+\csdef{ecv@nationality@jp}{Japonsko}
+\csdef{ecv@nationality@ke}{Keňa}
+\csdef{ecv@nationality@kg}{Kyrgyzstán}
+\csdef{ecv@nationality@kh}{Kambodža}
+\csdef{ecv@nationality@ki}{Kiribati}
+\csdef{ecv@nationality@km}{Komory}
+\csdef{ecv@nationality@kn}{Svatý Kryštof a Nevis}
+\csdef{ecv@nationality@kp}{Severní Korea (Korejská lidově demokratická republika)}
+\csdef{ecv@nationality@kr}{Jižní Korea (Korejská republika)}
+\csdef{ecv@nationality@kw}{Kuvajt}
+\csdef{ecv@nationality@kz}{Kazachstán}
+\csdef{ecv@nationality@la}{Laos}
+\csdef{ecv@nationality@lb}{Libanon}
+\csdef{ecv@nationality@lc}{Svatá Lucie}
+\csdef{ecv@nationality@li}{Lichtenštejnsko}
+\csdef{ecv@nationality@lk}{Šrí Lanka}
+\csdef{ecv@nationality@lr}{Libérie}
+\csdef{ecv@nationality@ls}{Lesotho}
+\csdef{ecv@nationality@lt}{Litva}
+\csdef{ecv@nationality@lu}{Lucemburk}
+\csdef{ecv@nationality@lv}{Lotyšsko}
+\csdef{ecv@nationality@ly}{Libye}
+\csdef{ecv@nationality@ma}{Maroko}
+\csdef{ecv@nationality@mc}{Monako}
+\csdef{ecv@nationality@md}{Moldávie}
+\csdef{ecv@nationality@me}{Černá Hora}
+\csdef{ecv@nationality@mg}{Madagaskar}
+\csdef{ecv@nationality@mh}{Marshallovy ostrovy}
+\csdef{ecv@nationality@mk}{Makedonec/Občan Republiky Severní Makedonie}
+\csdef{ecv@nationality@ml}{Mali}
+\csdef{ecv@nationality@mm}{Myanmar}
+\csdef{ecv@nationality@mn}{Mongolsko}
+\csdef{ecv@nationality@mr}{Mauritánie}
+\csdef{ecv@nationality@mt}{Malta}
+\csdef{ecv@nationality@mu}{Mauricius}
+\csdef{ecv@nationality@mv}{Maledivy}
+\csdef{ecv@nationality@mw}{Malawi}
+\csdef{ecv@nationality@mx}{Mexiko}
+\csdef{ecv@nationality@my}{Malajzie}
+\csdef{ecv@nationality@mz}{Mozambik}
+\csdef{ecv@nationality@na}{Namibie}
+\csdef{ecv@nationality@nc}{Kaledonie}
+\csdef{ecv@nationality@ne}{Niger (Niger)}
+\csdef{ecv@nationality@ng}{Nigérie (Nigérie)}
+\csdef{ecv@nationality@ni}{Nikaragua}
+\csdef{ecv@nationality@nl}{Nizozemí}
+\csdef{ecv@nationality@no}{Norsko}
+\csdef{ecv@nationality@np}{Nepál}
+\csdef{ecv@nationality@nr}{Nauru}
+\csdef{ecv@nationality@nz}{Nový Zéland}
+\csdef{ecv@nationality@om}{Omán}
+\csdef{ecv@nationality@pa}{Panama}
+\csdef{ecv@nationality@pe}{Peru}
+\csdef{ecv@nationality@pf}{Francouzská Polynésie}
+\csdef{ecv@nationality@pg}{Papua Nová Guinea}
+\csdef{ecv@nationality@ph}{Filipíny}
+\csdef{ecv@nationality@pk}{Pákistán}
+\csdef{ecv@nationality@pl}{Polsko}
+\csdef{ecv@nationality@pm}{Saint Pierre}
+\csdef{ecv@nationality@ps}{Palestina (Palestinská autonomní území)}
+\csdef{ecv@nationality@pt}{Portugalsko}
+\csdef{ecv@nationality@pw}{Palau}
+\csdef{ecv@nationality@py}{Paraguay}
+\csdef{ecv@nationality@qa}{Katar}
+\csdef{ecv@nationality@ro}{Rumunsko}
+\csdef{ecv@nationality@rs}{Srbsko}
+\csdef{ecv@nationality@ru}{Rusko}
+\csdef{ecv@nationality@rw}{Rwanda}
+\csdef{ecv@nationality@sa}{Saúdská Arábie}
+\csdef{ecv@nationality@sb}{Šalamounovy ostrovy}
+\csdef{ecv@nationality@sc}{Seychely}
+\csdef{ecv@nationality@sd}{Súdán}
+\csdef{ecv@nationality@se}{Švédsko}
+\csdef{ecv@nationality@sg}{Singapur}
+\csdef{ecv@nationality@si}{Slovinsko}
+\csdef{ecv@nationality@sk}{Slovensko}
+\csdef{ecv@nationality@sl}{Sierra Leone}
+\csdef{ecv@nationality@sm}{San Marino}
+\csdef{ecv@nationality@sn}{Senegal}
+\csdef{ecv@nationality@so}{Somálsko}
+\csdef{ecv@nationality@sr}{Surinam}
+\csdef{ecv@nationality@ss}{Jižní súdán}
+\csdef{ecv@nationality@st}{Svatý Tomáš a Princův ostrov}
+\csdef{ecv@nationality@sv}{Salvador}
+\csdef{ecv@nationality@sx}{Sint Maarten}
+\csdef{ecv@nationality@sy}{Sýrie}
+\csdef{ecv@nationality@sz}{Svazijsko}
+\csdef{ecv@nationality@td}{Čadská republika}
+\csdef{ecv@nationality@tf}{francouzská (francouzská území)}
+\csdef{ecv@nationality@tg}{Togo}
+\csdef{ecv@nationality@th}{Thajsko}
+\csdef{ecv@nationality@tj}{Tádžikistán}
+\csdef{ecv@nationality@tl}{Východní Timor}
+\csdef{ecv@nationality@tm}{Turkmenistán}
+\csdef{ecv@nationality@tn}{Tunisko}
+\csdef{ecv@nationality@to}{Tonga}
+\csdef{ecv@nationality@tr}{Turecko}
+\csdef{ecv@nationality@tt}{Trinidad a Tobago}
+\csdef{ecv@nationality@tv}{Tuvalu}
+\csdef{ecv@nationality@tw}{Tchaj-wan}
+\csdef{ecv@nationality@tz}{Tanzanie}
+\csdef{ecv@nationality@ua}{Ukrajina}
+\csdef{ecv@nationality@ug}{Uganda}
+\csdef{ecv@nationality@uk}{Spojené království}
+\csdef{ecv@nationality@us}{Spojené státy americké}
+\csdef{ecv@nationality@uy}{Uruguay}
+\csdef{ecv@nationality@uz}{Uzbekistán}
+\csdef{ecv@nationality@va}{Vatikán}
+\csdef{ecv@nationality@vc}{Svatý Vincenc a Grenadiny}
+\csdef{ecv@nationality@ve}{Venezuela}
+\csdef{ecv@nationality@vn}{Vietnam}
+\csdef{ecv@nationality@vu}{Vanuatu}
+\csdef{ecv@nationality@wf}{Wallis a Futuna}
+\csdef{ecv@nationality@ws}{Samoa}
+\csdef{ecv@nationality@xk}{Kosovská}
+\csdef{ecv@nationality@ye}{Jemen}
+\csdef{ecv@nationality@za}{Jihoafrická republika}
+\csdef{ecv@nationality@zm}{Zambie}
+\csdef{ecv@nationality@zw}{Zimbabwe}
+\csdef{ecv@title@about-me}{O mé osobě}
+\csdef{ecv@title@certifications}{Osvědčení}
+\csdef{ecv@title@conference-seminar}{Konference a semináře}
+\csdef{ecv@title@creative-works}{Tvůrčí činnost}
+\csdef{ecv@title@driving-licence}{Řidičský průkaz}
+\csdef{ecv@title@education-training}{Vzdělání a odborná příprava}
+\csdef{ecv@title@hobbies-interests}{Zájmy a koníčky}
+\csdef{ecv@title@honour-award}{Vyznamenání a ocenění}
+\csdef{ecv@title@language}{Znalost jazyků}
+\csdef{ecv@title@membership}{Členství v organizacích}
+\csdef{ecv@title@profile-skills}{Dovednosti}
+\csdef{ecv@title@projects}{Projekty}
+\csdef{ecv@title@publication}{Publikace}
+\csdef{ecv@title@recommendation}{Doporučení}
+\csdef{ecv@title@social-or-political-activity}{Účast na společenském a politickém dění}
+\csdef{ecv@title@volunteering}{Dobrovolnická činnost}
+\csdef{ecv@title@work-experience}{Pracovní zkušenosti}

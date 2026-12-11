@@ -262,7 +262,7 @@
 \csdef{ecv@label@current}{Current}
 \csdef{ecv@label@department}{Department}
 \csdef{ecv@label@dob}{Date of birth}
-\csdef{ecv@label@drivinglicence}{Driving licence}
+\csdef{ecv@label@drivinglicence}{Driving Licence}
 \csdef{ecv@label@email}{Email address}
 \csdef{ecv@label@eqf-level}{Level in EQF}
 \csdef{ecv@label@eqf}{EQF level}

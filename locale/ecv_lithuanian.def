@@ -1,0 +1,676 @@
+% ecv_lithuanian.def
+% Lithuanian language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+\ProvidesFile{ecv_lithuanian.def}[Europass labels in lithuanian]
+%
+\csdef{ecv@country@ac}{Šv. Elenos,}
+\csdef{ecv@country@ad}{Andora}
+\csdef{ecv@country@ae}{Jungtiniai Arabų Emyratai}
+\csdef{ecv@country@af}{Afganistanas}
+\csdef{ecv@country@ag}{Antigva ir Barbuda}
+\csdef{ecv@country@ai}{Angilija}
+\csdef{ecv@country@al}{Albanija}
+\csdef{ecv@country@am}{Armėnija}
+\csdef{ecv@country@ao}{Angola}
+\csdef{ecv@country@ar}{Argentina}
+\csdef{ecv@country@as}{Amerikos Samoa}
+\csdef{ecv@country@at}{Austrija}
+\csdef{ecv@country@au}{Australija}
+\csdef{ecv@country@aw}{Aruba}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{Azerbaidžanas}
+\csdef{ecv@country@ba}{Bosnija ir Hercegovina}
+\csdef{ecv@country@bb}{Barbadosas}
+\csdef{ecv@country@bd}{Bangladešas}
+\csdef{ecv@country@be}{Belgija}
+\csdef{ecv@country@bf}{Burkina Fasas}
+\csdef{ecv@country@bg}{Bulgarija}
+\csdef{ecv@country@bh}{Bahreinas}
+\csdef{ecv@country@bi}{Burundis}
+\csdef{ecv@country@bj}{Beninas}
+\csdef{ecv@country@bl}{Sen Bartelemi}
+\csdef{ecv@country@bm}{Bermuda}
+\csdef{ecv@country@bn}{Brunėjus}
+\csdef{ecv@country@bo}{Bolivija}
+\csdef{ecv@country@bq}{Boneras, Sint Eustatijus ir Saba}
+\csdef{ecv@country@br}{Brazilija}
+\csdef{ecv@country@bs}{Bahamos}
+\csdef{ecv@country@bt}{Butanas}
+\csdef{ecv@country@bw}{Botsvana}
+\csdef{ecv@country@by}{Baltarusija}
+\csdef{ecv@country@bz}{Belizas}
+\csdef{ecv@country@ca}{Kanada}
+\csdef{ecv@country@cd}{Kongo Demokratinė Respublika}
+\csdef{ecv@country@cf}{Centrinės Afrikos Respublika}
+\csdef{ecv@country@cg}{Kongas}
+\csdef{ecv@country@ch}{Šveicarija}
+\csdef{ecv@country@ci}{Dramblio Kaulo Krantas}
+\csdef{ecv@country@ck}{Kuko Salos}
+\csdef{ecv@country@cl}{Čilė}
+\csdef{ecv@country@cm}{Kamerūnas}
+\csdef{ecv@country@cn}{Kinija}
+\csdef{ecv@country@co}{Kolumbija}
+\csdef{ecv@country@cr}{Kosta Rika}
+\csdef{ecv@country@cu}{Kuba}
+\csdef{ecv@country@cv}{Žaliasis Kyšulys}
+\csdef{ecv@country@cw}{Kiurasao}
+\csdef{ecv@country@cy}{Kipras}
+\csdef{ecv@country@cz}{Čekija}
+\csdef{ecv@country@de}{Vokietija}
+\csdef{ecv@country@dj}{Džibutis}
+\csdef{ecv@country@dk}{Danija}
+\csdef{ecv@country@dm}{Dominika}
+\csdef{ecv@country@do}{Dominikos Respublika}
+\csdef{ecv@country@dz}{Alžyras}
+\csdef{ecv@country@ec}{Ekvadoras}
+\csdef{ecv@country@ee}{Estija}
+\csdef{ecv@country@eg}{Egiptas}
+\csdef{ecv@country@el}{Graikija}
+\csdef{ecv@country@er}{Eritrėja}
+\csdef{ecv@country@es}{Ispanija}
+\csdef{ecv@country@et}{Etiopija}
+\csdef{ecv@country@eu}{Europos Sąjunga}
+\csdef{ecv@country@fi}{Suomija}
+\csdef{ecv@country@fj}{Fidžis}
+\csdef{ecv@country@fk}{Folklandas}
+\csdef{ecv@country@fm}{Mikronezija}
+\csdef{ecv@country@fo}{Farerai}
+\csdef{ecv@country@fr}{Prancūzija}
+\csdef{ecv@country@ga}{Gabonas}
+\csdef{ecv@country@gd}{Grenada}
+\csdef{ecv@country@ge}{Gruzija}
+\csdef{ecv@country@gf}{Prancūzijos Gviana}
+\csdef{ecv@country@gh}{Gana}
+\csdef{ecv@country@gi}{Gibraltaras}
+\csdef{ecv@country@gl}{Grenlandija}
+\csdef{ecv@country@gm}{Gambija}
+\csdef{ecv@country@gn}{Gvinėja}
+\csdef{ecv@country@gp}{Gvadelupa}
+\csdef{ecv@country@gq}{Pusiaujo Gvinėja}
+\csdef{ecv@country@gr}{Graikija}
+\csdef{ecv@country@gt}{Gvatemala}
+\csdef{ecv@country@gu}{Guamas}
+\csdef{ecv@country@gw}{Bisau Gvinėja}
+\csdef{ecv@country@gy}{Gajana}
+\csdef{ecv@country@hk}{Honkongas}
+\csdef{ecv@country@hn}{Hondūras}
+\csdef{ecv@country@hr}{Kroatija}
+\csdef{ecv@country@ht}{Haitis}
+\csdef{ecv@country@hu}{Vengrija}
+\csdef{ecv@country@id}{Indonezija}
+\csdef{ecv@country@ie}{Airija}
+\csdef{ecv@country@il}{Izraelis}
+\csdef{ecv@country@in}{Indija}
+\csdef{ecv@country@io}{Indijos Vandenyno Britų Sritis}
+\csdef{ecv@country@iq}{Irakas}
+\csdef{ecv@country@ir}{Iranas}
+\csdef{ecv@country@is}{Islandija}
+\csdef{ecv@country@it}{Italija}
+\csdef{ecv@country@jm}{Jamaika}
+\csdef{ecv@country@jo}{Jordanija}
+\csdef{ecv@country@jp}{Japonija}
+\csdef{ecv@country@ke}{Kenija}
+\csdef{ecv@country@kg}{Kirgizija}
+\csdef{ecv@country@kh}{Kambodža}
+\csdef{ecv@country@ki}{Kiribatis}
+\csdef{ecv@country@km}{Komorai}
+\csdef{ecv@country@kn}{Sent Kitsas ir Nevis}
+\csdef{ecv@country@kp}{Šiaurės Korėja}
+\csdef{ecv@country@kr}{Pietų Korėja}
+\csdef{ecv@country@kw}{Kuveitas}
+\csdef{ecv@country@ky}{Kaimanai}
+\csdef{ecv@country@kz}{Kazachstanas}
+\csdef{ecv@country@la}{Laosas}
+\csdef{ecv@country@lb}{Libanas}
+\csdef{ecv@country@lc}{Sent Lusija}
+\csdef{ecv@country@li}{Lichtenšteinas}
+\csdef{ecv@country@lk}{Šri Lanka}
+\csdef{ecv@country@lr}{Liberija}
+\csdef{ecv@country@ls}{Lesotas}
+\csdef{ecv@country@lt}{Lietuva}
+\csdef{ecv@country@lu}{Liuksemburgas}
+\csdef{ecv@country@lv}{Latvija}
+\csdef{ecv@country@ly}{Libija}
+\csdef{ecv@country@ma}{Marokas}
+\csdef{ecv@country@mc}{Monakas}
+\csdef{ecv@country@md}{Moldavija}
+\csdef{ecv@country@me}{Juodkalnija}
+\csdef{ecv@country@mf}{Sen Martenas}
+\csdef{ecv@country@mg}{Madagaskaras}
+\csdef{ecv@country@mh}{Maršalo Salos}
+\csdef{ecv@country@mk}{Šiaurės Makedonija}
+\csdef{ecv@country@ml}{Malis}
+\csdef{ecv@country@mm}{Mianmaras / Birma}
+\csdef{ecv@country@mn}{Mongolija}
+\csdef{ecv@country@mo}{Makao}
+\csdef{ecv@country@mp}{Marianos Šiaurinės Salos}
+\csdef{ecv@country@mq}{Martinika}
+\csdef{ecv@country@mr}{Mauritanija}
+\csdef{ecv@country@ms}{Montseratas}
+\csdef{ecv@country@mt}{Malta}
+\csdef{ecv@country@mu}{Mauricijus}
+\csdef{ecv@country@mv}{Maldyvai}
+\csdef{ecv@country@mw}{Malavis}
+\csdef{ecv@country@mx}{Meksika}
+\csdef{ecv@country@my}{Malaizija}
+\csdef{ecv@country@mz}{Mozambikas}
+\csdef{ecv@country@na}{Namibija}
+\csdef{ecv@country@nc}{Naujoji Kaledonija}
+\csdef{ecv@country@ne}{Nigeris}
+\csdef{ecv@country@ng}{Nigerija}
+\csdef{ecv@country@ni}{Nikaragva}
+\csdef{ecv@country@nl}{Nyderlandai}
+\csdef{ecv@country@no}{Norvegija}
+\csdef{ecv@country@np}{Nepalas}
+\csdef{ecv@country@nr}{Nauru}
+\csdef{ecv@country@ns}{Nenurodyta}
+\csdef{ecv@country@nu}{Niujė}
+\csdef{ecv@country@nz}{Naujoji Zelandija}
+\csdef{ecv@country@om}{Omanas}
+\csdef{ecv@country@pa}{Panama}
+\csdef{ecv@country@pe}{Peru}
+\csdef{ecv@country@pf}{Prancūzijos Polinezija}
+\csdef{ecv@country@pg}{Papua Naujoji Gvinėja}
+\csdef{ecv@country@ph}{Filipinai}
+\csdef{ecv@country@pk}{Pakistanas}
+\csdef{ecv@country@pl}{Lenkija}
+\csdef{ecv@country@pm}{Sen Pjeras ir Mikelonas}
+\csdef{ecv@country@pr}{Puerto Rikas}
+\csdef{ecv@country@ps}{Palestínske autonómne územia}
+\csdef{ecv@country@pt}{Portugalija}
+\csdef{ecv@country@pw}{Palau}
+\csdef{ecv@country@py}{Paragvajus}
+\csdef{ecv@country@qa}{Kataras}
+\csdef{ecv@country@re}{Reunjonas}
+\csdef{ecv@country@ro}{Rumunija}
+\csdef{ecv@country@rs}{Serbija}
+\csdef{ecv@country@ru}{Rusija}
+\csdef{ecv@country@rw}{Ruanda}
+\csdef{ecv@country@sa}{Saudo Arabija}
+\csdef{ecv@country@sb}{Saliamono Salos}
+\csdef{ecv@country@sc}{Seišeliai}
+\csdef{ecv@country@sd}{Sudanas}
+\csdef{ecv@country@se}{Švedija}
+\csdef{ecv@country@sg}{Singapūras}
+\csdef{ecv@country@sh}{Dangun Žengimo ir Tristano da Kunjos Salos}
+\csdef{ecv@country@si}{Slovėnija}
+\csdef{ecv@country@sk}{Slovakija}
+\csdef{ecv@country@sl}{Siera Leonė}
+\csdef{ecv@country@sm}{San Marino}
+\csdef{ecv@country@sn}{Senegalas}
+\csdef{ecv@country@so}{Somalis}
+\csdef{ecv@country@sr}{Surinamas}
+\csdef{ecv@country@ss}{Pietų Sudanas}
+\csdef{ecv@country@st}{San Tomė ir Prinsipė}
+\csdef{ecv@country@sv}{Salvadoras}
+\csdef{ecv@country@sx}{Sint Martenas}
+\csdef{ecv@country@sy}{Sirija}
+\csdef{ecv@country@sz}{Esvatinis}
+\csdef{ecv@country@tc}{Terksas ir Kaikosas}
+\csdef{ecv@country@td}{Čadas}
+\csdef{ecv@country@tf}{Prancūzijos Pietų ir Antarkties teritorijos}
+\csdef{ecv@country@tg}{Togas}
+\csdef{ecv@country@th}{Tailandas}
+\csdef{ecv@country@tj}{Tadžikistanas}
+\csdef{ecv@country@tk}{Tokelau}
+\csdef{ecv@country@tl}{Rytų Timoras}
+\csdef{ecv@country@tm}{Turkmėnistanas}
+\csdef{ecv@country@tn}{Tunisas}
+\csdef{ecv@country@to}{Tonga}
+\csdef{ecv@country@tr}{Turkija}
+\csdef{ecv@country@tt}{Trinidadas ir Tobagas}
+\csdef{ecv@country@tv}{Tuvalu}
+\csdef{ecv@country@tw}{Taivanas}
+\csdef{ecv@country@tz}{Tanzanija}
+\csdef{ecv@country@ua}{Ukraina}
+\csdef{ecv@country@ug}{Uganda}
+\csdef{ecv@country@uk}{Jungtinė Karalystė}
+\csdef{ecv@country@us}{Jungtinės Valstijos}
+\csdef{ecv@country@uy}{Urugvajus}
+\csdef{ecv@country@uz}{Uzbekistanas}
+\csdef{ecv@country@va}{Vatikano Miesto Valstybė}
+\csdef{ecv@country@vc}{Sent Vinsentas ir Grenadinai}
+\csdef{ecv@country@ve}{Venesuela}
+\csdef{ecv@country@vg}{Mergelių Salos (Didžioji Britanija)}
+\csdef{ecv@country@vi}{Mergelių Salos}
+\csdef{ecv@country@vn}{Vietnamas}
+\csdef{ecv@country@vu}{Vanuatu}
+\csdef{ecv@country@wf}{Volisas ir Futūna}
+\csdef{ecv@country@ws}{Samoa}
+\csdef{ecv@country@xk}{Kosovas}
+\csdef{ecv@country@ye}{Jemenas}
+\csdef{ecv@country@yt}{Majotas}
+\csdef{ecv@country@za}{Pietų Afrika}
+\csdef{ecv@country@zm}{Zambija}
+\csdef{ecv@country@zw}{Zimbabvė}
+\csdef{ecv@label@address}{Adresas}
+\csdef{ecv@label@authors}{Autoriai}
+\csdef{ecv@label@business-sector}{Įmonė, verslas arba sektorius}
+\csdef{ecv@label@cefrlevels}{Lygiai: A1 ir A2: pradedantysis vartotojas B1 ir B2: pažengęs vartotojas C1 ir C2: įgudęs vartotojas}
+\csdef{ecv@label@credit-type}{Kreditų rūšis}
+\csdef{ecv@label@credits}{Kreditų skaičius}
+\csdef{ecv@label@current}{Dabartinis}
+\csdef{ecv@label@department}{Padalinys}
+\csdef{ecv@label@dob}{Gimimo data}
+\csdef{ecv@label@drivinglicence}{Vairuotojo pažymėjimas}
+\csdef{ecv@label@email}{El. pašto adresas}
+\csdef{ecv@label@eqf-level}{EKS lygis}
+\csdef{ecv@label@eqf}{EKS lygis}
+\csdef{ecv@label@facebook}{"Facebook"}
+\csdef{ecv@label@field-of-study}{Studijų sritis}
+\csdef{ecv@label@final-grade}{Galutinis įvertinimas}
+\csdef{ecv@label@gender-do_not_indicate}{Nežymėti}
+\csdef{ecv@label@gender-female}{Moteris}
+\csdef{ecv@label@gender-male}{Vyras}
+\csdef{ecv@label@gender-other}{Kitas}
+\csdef{ecv@label@gender}{Lytis}
+\csdef{ecv@label@home}{Namų}
+\csdef{ecv@label@instagram}{"Instagram"}
+\csdef{ecv@label@journal}{Leidinio pavadinimas}
+\csdef{ecv@label@learning-blended}{Mišrusis}
+\csdef{ecv@label@learning-hybrid}{Hibridinis}
+\csdef{ecv@label@learning-online}{Internetu}
+\csdef{ecv@label@learning-presential}{Dalyvaujant projekte}
+\csdef{ecv@label@learning-projectbased}{Project Based}
+\csdef{ecv@label@learning-researchlabbased}{Dirbant tyrimų laboratorijoje}
+\csdef{ecv@label@learning-workbased}{Dirbant}
+\csdef{ecv@label@linkedin}{"LinkedIn"}
+\csdef{ecv@label@links}{Nuorodos}
+\csdef{ecv@label@link}{Nuoroda}
+\csdef{ecv@label@listening}{klausymas}
+\csdef{ecv@label@mobile}{Mobilusis telefonas}
+\csdef{ecv@label@mode-of-learning}{Mokymosi būdas}
+\csdef{ecv@label@mothertongue}{Gimtoji kalba (-os)}
+\csdef{ecv@label@nationality}{Pilietybė}
+\csdef{ecv@label@otherlanguages}{Kita (-os) kalba (-os)}
+\csdef{ecv@label@other}{Kitas}
+\csdef{ecv@label@page}{Puslapis}
+\csdef{ecv@label@phone}{Telefono numeris}
+\csdef{ecv@label@pinterest}{"Pinterest"}
+\csdef{ecv@label@publisher}{Paskelbė}
+\csdef{ecv@label@reading}{Skaitymas}
+\csdef{ecv@label@referee-email}{E. pašto adresas}
+\csdef{ecv@label@referee-phone}{Telefonas}
+\csdef{ecv@label@reference}{Nuoroda}
+\csdef{ecv@label@speaking}{Kalbėjimas}
+\csdef{ecv@label@spokeninteraction}{Bendravimas žodžiu}
+\csdef{ecv@label@spokenproduction}{Informacijos pateikimas žodžiu}
+\csdef{ecv@label@thesis}{Baigiamasis darbas}
+\csdef{ecv@label@tumblr}{"Tumblr"}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Supratimas}
+\csdef{ecv@label@volume}{Tomas, numeris ir puslapiai}
+\csdef{ecv@label@website}{Interneto svetainė}
+\csdef{ecv@label@work}{Darbo}
+\csdef{ecv@label@writing}{Rašymas}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{Armenian Sign Language}
+\csdef{ecv@language@alb}{albanų kalba}
+\csdef{ecv@language@ara}{arabų kalba}
+\csdef{ecv@language@arm}{armėnų kalba}
+\csdef{ecv@language@aze}{azerbaidžaniečių kalba}
+\csdef{ecv@language@baq}{baskų kalba}
+\csdef{ecv@language@bel}{baltarusių kalba}
+\csdef{ecv@language@ben}{bengalų kalba}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{bosnių kalba}
+\csdef{ecv@language@bqn}{Bulgarian Sign Language}
+\csdef{ecv@language@bul}{bulgarų kalba}
+\csdef{ecv@language@cat}{katalonų kalba}
+\csdef{ecv@language@chi}{kinų kalba}
+\csdef{ecv@language@cnr}{juodkalniečių kalba}
+\csdef{ecv@language@csc}{Catalan Sign Language}
+\csdef{ecv@language@cse}{Czech Sign Language}
+\csdef{ecv@language@csl}{Chinese Sign Language}
+\csdef{ecv@language@csq}{Croatian Sign Language}
+\csdef{ecv@language@cze}{čekų kalba}
+\csdef{ecv@language@dan}{danų kalba}
+\csdef{ecv@language@dse}{Dutch Sign Language}
+\csdef{ecv@language@dsl}{Danish Sign Language}
+\csdef{ecv@language@dut}{nyderlandų kalba}
+\csdef{ecv@language@eng}{anglų kalba}
+\csdef{ecv@language@eso}{Estonian Sign Language}
+\csdef{ecv@language@est}{estų kalba}
+\csdef{ecv@language@fin}{suomių kalba}
+\csdef{ecv@language@fre}{prancūzų kalba}
+\csdef{ecv@language@fse}{Finnish Sign Language}
+\csdef{ecv@language@fsl}{French Sign Language}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{gruzinų kalba}
+\csdef{ecv@language@ger}{vokiečių kalba}
+\csdef{ecv@language@gle}{airių kalba}
+\csdef{ecv@language@glg}{galisų kalba}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{graikų kalba}
+\csdef{ecv@language@gsg}{German Sign Language}
+\csdef{ecv@language@gss}{Greek Sign Language}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{hebrajų kalba}
+\csdef{ecv@language@hin}{hindi kalba}
+\csdef{ecv@language@hrv}{kroatų kalba}
+\csdef{ecv@language@hsh}{Hungarian Sign Language}
+\csdef{ecv@language@hun}{vengrų kalba}
+\csdef{ecv@language@ice}{islandų kalba}
+\csdef{ecv@language@icl}{Icelandic Sign Language}
+\csdef{ecv@language@ise}{Italian Sign Language}
+\csdef{ecv@language@isg}{Irish Sign Language}
+\csdef{ecv@language@ita}{italų kalba}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{japonų kalba}
+\csdef{ecv@language@jsl}{Japanese Sign Language}
+\csdef{ecv@language@kaz}{kazachų kalba}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{korėjiečių kalba}
+\csdef{ecv@language@kur}{kurdų kalba}
+\csdef{ecv@language@kvk}{Korean Sign Language}
+\csdef{ecv@language@lat}{lotynų kalba}
+\csdef{ecv@language@lav}{latvių kalba}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{lietuvių kalba}
+\csdef{ecv@language@lls}{Lithuanian Sign Language}
+\csdef{ecv@language@lsl}{Latvian Sign Language}
+\csdef{ecv@language@ltz}{liuksemburgietis, -ė}
+\csdef{ecv@language@mac}{makedoniečių kalba}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{malajų bendroji kalba}
+\csdef{ecv@language@mdl}{Maltese Sign Language}
+\csdef{ecv@language@mlt}{maltiečių kalba}
+\csdef{ecv@language@nor}{norvegų kalba}
+\csdef{ecv@language@nsl}{Norwegian Sign Language}
+\csdef{ecv@language@oci}{oksitanų kalba}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{persų kalba}
+\csdef{ecv@language@pol}{lenkų kalba}
+\csdef{ecv@language@por}{portugalų kalba}
+\csdef{ecv@language@psc}{Persian Sign Language}
+\csdef{ecv@language@pso}{Polish Sign Language}
+\csdef{ecv@language@psr}{Portuguese Sign Language}
+\csdef{ecv@language@rms}{Romanian Sign Language}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{Russian Sign Language}
+\csdef{ecv@language@rum}{rumunų kalba}
+\csdef{ecv@language@rus}{rusų kalba}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{slovakų kalba}
+\csdef{ecv@language@slv}{slovėnų kalba}
+\csdef{ecv@language@spa}{ispanų kalba}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{serbų kalba}
+\csdef{ecv@language@ssp}{Spanish Sign Language}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{Slovakian Sign Language}
+\csdef{ecv@language@swe}{švedų kalba}
+\csdef{ecv@language@swl}{Swedish Sign Language}
+\csdef{ecv@language@tam}{tamilų kalba}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{Turkish Sign Language}
+\csdef{ecv@language@tur}{turkų kalba}
+\csdef{ecv@language@ukl}{Ukrainian Sign Language}
+\csdef{ecv@language@ukr}{ukrainiečių kalba}
+\csdef{ecv@language@urd}{urdu kalba}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{vietnamiečių kalba}
+\csdef{ecv@language@wel}{valų kalba}
+\csdef{ecv@language@wln}{valonų kalba}
+\csdef{ecv@language@xml}{Malaysian Sign Language}
+\csdef{ecv@language@yid}{jidiš kalba}
+\csdef{ecv@nace@A}{Žemės ūkis, miškininkystė ir žuvininkystė}
+\csdef{ecv@nace@B}{Kasyba ir karjerų eksploatavimas}
+\csdef{ecv@nace@C}{Apdirbamoji gamyba}
+\csdef{ecv@nace@D}{Elektros, dujų, garo tiekimas ir oro kondicionavimas}
+\csdef{ecv@nace@E}{Vandens tiekimas nuotekų valymas, atliekų}
+\csdef{ecv@nace@F}{Statyba}
+\csdef{ecv@nace@G}{Didmeninė Ir Mažmeninė Prekyba; Variklinių}
+\csdef{ecv@nace@H}{Transportas ir saugojimas}
+\csdef{ecv@nace@I}{Apgyvendinimo Ir Maitinimo Paslaugų Veikla}
+\csdef{ecv@nace@J}{Informacija Ir Ryšiai}
+\csdef{ecv@nace@K}{Finansinė Ir Draudimo Veikla}
+\csdef{ecv@nace@L}{Nekilnojamojo Turto Operacijos}
+\csdef{ecv@nace@M}{Profesinė, Mokslinė Ir Techninė Veikla}
+\csdef{ecv@nace@N}{Administracinė Ir Aptarnavimo Veikla}
+\csdef{ecv@nace@O}{Viešasis Valdymas Ir Gynyba; Privalomasis}
+\csdef{ecv@nace@P}{Švietimas}
+\csdef{ecv@nace@Q}{Žmonių Sveikatos Priežiūra Ir Socialinis Darbas}
+\csdef{ecv@nace@R}{Meninė, Pramoginė Ir Poilsio Organizavimo}
+\csdef{ecv@nace@S}{Kita aptarnavimo veikla}
+\csdef{ecv@nace@T}{Namų ūkių, samdančių darbininkus, veikla;namų ūkių veikla, susijusi su savoms reikmėms tenkinti skirtų nediferencijuojamų gaminių gamyba ir paslaugų teikimu}
+\csdef{ecv@nace@U}{Ekstrateritorinių Organizacijų Ir Įstaigų Veikla}
+\csdef{ecv@nationality@ad}{andorietis, -ė}
+\csdef{ecv@nationality@ae}{Jungtinių Arabų Emyratų gyventojas, -a}
+\csdef{ecv@nationality@af}{afganas, -ė}
+\csdef{ecv@nationality@ag}{Antigva ir Barbadua gyventojas, -a}
+\csdef{ecv@nationality@al}{albanas, -ė}
+\csdef{ecv@nationality@am}{armėnas, -ė}
+\csdef{ecv@nationality@ao}{angolietis, -ė}
+\csdef{ecv@nationality@ar}{argentinietis, -ė}
+\csdef{ecv@nationality@at}{austras, -ė}
+\csdef{ecv@nationality@au}{australas, -ė}
+\csdef{ecv@nationality@aw}{Arubos}
+\csdef{ecv@nationality@az}{azerbaidžanietis, -ė}
+\csdef{ecv@nationality@ba}{bosnis, -ė}
+\csdef{ecv@nationality@bb}{barbadosietis, -ė}
+\csdef{ecv@nationality@bd}{bangladešietis, -ė}
+\csdef{ecv@nationality@be}{belgas, -ė}
+\csdef{ecv@nationality@bf}{Burkina Faso gyventojas, -a}
+\csdef{ecv@nationality@bg}{bulgaras, -ė}
+\csdef{ecv@nationality@bh}{bahreinietis, -ė}
+\csdef{ecv@nationality@bi}{burundietis, -ė}
+\csdef{ecv@nationality@bj}{beninietis, -ė}
+\csdef{ecv@nationality@bl}{Sen Bartelemi}
+\csdef{ecv@nationality@bn}{brunėjietis, -ė}
+\csdef{ecv@nationality@bo}{bolivietis, -ė}
+\csdef{ecv@nationality@bq}{Bonero}
+\csdef{ecv@nationality@br}{brazilas, -ė}
+\csdef{ecv@nationality@bs}{bahamietis, -ė}
+\csdef{ecv@nationality@bt}{butanietis, -ė}
+\csdef{ecv@nationality@bw}{botsvanietis, -ė}
+\csdef{ecv@nationality@by}{baltarusis, -ė}
+\csdef{ecv@nationality@bz}{belizietis, -ė}
+\csdef{ecv@nationality@ca}{kanadietis, -ė}
+\csdef{ecv@nationality@cd}{kongietis, -ė (Kongo Demokratinė Respublika)}
+\csdef{ecv@nationality@cf}{Centrinės Afrikos Respublikos gyventojas, -a}
+\csdef{ecv@nationality@cg}{kongietis, -ė (Kongo Respublika)}
+\csdef{ecv@nationality@ch}{šveicaras, -ė}
+\csdef{ecv@nationality@ci}{Dramblio Kaulo Kranto gyventojas, -a}
+\csdef{ecv@nationality@cl}{čilietis, -ė}
+\csdef{ecv@nationality@cm}{kamerūnietis, -ė}
+\csdef{ecv@nationality@cn}{kinas, -ė}
+\csdef{ecv@nationality@co}{kolumbietis, -ė}
+\csdef{ecv@nationality@cr}{kostarikietis, -ė}
+\csdef{ecv@nationality@cu}{kubietis, -ė}
+\csdef{ecv@nationality@cv}{Žaliojo Kyšulio salų gyventojas, -a}
+\csdef{ecv@nationality@cw}{Kiurasao}
+\csdef{ecv@nationality@cy}{kiprietis, ė}
+\csdef{ecv@nationality@cz}{čekas, -ė}
+\csdef{ecv@nationality@de}{vokietis, -ė}
+\csdef{ecv@nationality@dj}{džibutietis, -ė}
+\csdef{ecv@nationality@dk}{danas, -ė}
+\csdef{ecv@nationality@dm}{dominikietis, -ė}
+\csdef{ecv@nationality@do}{dominikietis, -ė (Dominikos Respublika)}
+\csdef{ecv@nationality@dz}{alžyrietis, -ė}
+\csdef{ecv@nationality@ec}{ekvadorietis, -ė}
+\csdef{ecv@nationality@ee}{estas, -ė}
+\csdef{ecv@nationality@eg}{egiptietis, -ė}
+\csdef{ecv@nationality@el}{graikas, -ė}
+\csdef{ecv@nationality@er}{eritrėjietis, -ė}
+\csdef{ecv@nationality@es}{ispanas, -ė}
+\csdef{ecv@nationality@et}{etiopas, -ė}
+\csdef{ecv@nationality@fi}{suomis, -ė}
+\csdef{ecv@nationality@fj}{fidžis, -ė}
+\csdef{ecv@nationality@fm}{mikronezietis, -ė}
+\csdef{ecv@nationality@fr}{prancūzas, -ė}
+\csdef{ecv@nationality@ga}{gabonietis, -ė}
+\csdef{ecv@nationality@gd}{grenadietis, -ė}
+\csdef{ecv@nationality@ge}{gruzinas, -ė}
+\csdef{ecv@nationality@gh}{ganietis, -ė}
+\csdef{ecv@nationality@gi}{Britų (Gibraltaro)}
+\csdef{ecv@nationality@gl}{grenlandas, -ė}
+\csdef{ecv@nationality@gm}{gambis, -ė/ gambietis, -ė}
+\csdef{ecv@nationality@gn}{Gvinėjos gyventojas, -a}
+\csdef{ecv@nationality@gq}{Pusiaujo Gvinėjos gyventojas, -a}
+\csdef{ecv@nationality@gt}{gvatemalietis, -ė}
+\csdef{ecv@nationality@gw}{Bisau Gvinėjos gyventojas, -a}
+\csdef{ecv@nationality@gy}{gajanietis, -ė}
+\csdef{ecv@nationality@hn}{hondūrietis, -ė}
+\csdef{ecv@nationality@hr}{kroatas, -ė}
+\csdef{ecv@nationality@ht}{haitietis, -ė}
+\csdef{ecv@nationality@hu}{vengras, -ė}
+\csdef{ecv@nationality@id}{indonezietis, -ė}
+\csdef{ecv@nationality@ie}{airis, -ė}
+\csdef{ecv@nationality@il}{izraelietis, -ė}
+\csdef{ecv@nationality@in}{indas, -ė}
+\csdef{ecv@nationality@iq}{iranietis, -ė}
+\csdef{ecv@nationality@ir}{irakietis, -ė}
+\csdef{ecv@nationality@is}{islandas, -ė}
+\csdef{ecv@nationality@it}{italas, -ė}
+\csdef{ecv@nationality@jm}{jamaikietis, -ė}
+\csdef{ecv@nationality@jo}{jordanietis, -ė}
+\csdef{ecv@nationality@jp}{japonas, -ė}
+\csdef{ecv@nationality@ke}{kenis, -ė/ kenietis, -ė}
+\csdef{ecv@nationality@kg}{kirgizas, -ė}
+\csdef{ecv@nationality@kh}{kambodžietis, -ė}
+\csdef{ecv@nationality@ki}{kiribatietis, -ė}
+\csdef{ecv@nationality@km}{komorietis, -ė}
+\csdef{ecv@nationality@kn}{Sent Kitso ir Nevio gyventojas, -a}
+\csdef{ecv@nationality@kp}{Šiaurės Korėjos (Korėjos Liaudies Demokratinės Respublikos)}
+\csdef{ecv@nationality@kr}{Pietų Korėja (Korėjos Respublika)}
+\csdef{ecv@nationality@kw}{kuveitietis, -ė}
+\csdef{ecv@nationality@kz}{kazachas, -ė}
+\csdef{ecv@nationality@la}{laosietis, -ė}
+\csdef{ecv@nationality@lb}{libanietis, -ė}
+\csdef{ecv@nationality@lc}{sentlusietis, -ė}
+\csdef{ecv@nationality@li}{lichtenšteinietis, -ė}
+\csdef{ecv@nationality@lk}{šrilankietis, -ė}
+\csdef{ecv@nationality@lr}{liberietis, -ė}
+\csdef{ecv@nationality@ls}{lesotietis, -ė}
+\csdef{ecv@nationality@lt}{lietuvis, -ė}
+\csdef{ecv@nationality@lu}{liuksemburgietis, -ė}
+\csdef{ecv@nationality@lv}{latvis, -ė}
+\csdef{ecv@nationality@ly}{libis, -ė}
+\csdef{ecv@nationality@ma}{marokietis, -ė}
+\csdef{ecv@nationality@mc}{monakietis, -ė}
+\csdef{ecv@nationality@md}{moldavas, -ė}
+\csdef{ecv@nationality@me}{juodkalnietis, -ė}
+\csdef{ecv@nationality@mg}{malagasis, -ė}
+\csdef{ecv@nationality@mh}{Maršalo salų gyventojas, -a}
+\csdef{ecv@nationality@mk}{Makedonas, -ė/Šiaurės Makedonijos Respublikos pilietis}
+\csdef{ecv@nationality@ml}{malis, -ė / malietis, -ė}
+\csdef{ecv@nationality@mm}{birmietis, -ė}
+\csdef{ecv@nationality@mn}{mongolas, -ė}
+\csdef{ecv@nationality@mr}{mauritanietis, -ė}
+\csdef{ecv@nationality@mt}{maltietis, -ė}
+\csdef{ecv@nationality@mu}{mauricijietis, -ė}
+\csdef{ecv@nationality@mv}{maldyvas, -ė}
+\csdef{ecv@nationality@mw}{malavis, -ė/ malavietis, -ė}
+\csdef{ecv@nationality@mx}{meksikietis, -ė}
+\csdef{ecv@nationality@my}{malajietis, -ė/ malajas, -ė}
+\csdef{ecv@nationality@mz}{mozambikietis, -ė}
+\csdef{ecv@nationality@na}{namibis, -ė/ namibietis, -ė}
+\csdef{ecv@nationality@nc}{Kaledonijos}
+\csdef{ecv@nationality@ne}{nigerietis, -ė (Nigeris)}
+\csdef{ecv@nationality@ng}{nigerietis, -ė (Nigerija)}
+\csdef{ecv@nationality@ni}{nikaragvietis, -ė}
+\csdef{ecv@nationality@nl}{olandas, -ė}
+\csdef{ecv@nationality@no}{norvegas, -ė}
+\csdef{ecv@nationality@np}{nepalas, -ė}
+\csdef{ecv@nationality@nr}{naurujietis, -ė}
+\csdef{ecv@nationality@nz}{naujazelandietis, -ė}
+\csdef{ecv@nationality@om}{omanietis, -ė}
+\csdef{ecv@nationality@pa}{panamietis, -ė}
+\csdef{ecv@nationality@pe}{perujietis, -ė}
+\csdef{ecv@nationality@pf}{Prancūzijos Polinezija}
+\csdef{ecv@nationality@pg}{Papua Naujosios Gvinėjos gyventojas, -a}
+\csdef{ecv@nationality@ph}{filipinietis, -ė}
+\csdef{ecv@nationality@pk}{pakistanietis, -ė}
+\csdef{ecv@nationality@pl}{lenkas, -ė}
+\csdef{ecv@nationality@pm}{Sen Pjero}
+\csdef{ecv@nationality@ps}{palestinietis, -ė}
+\csdef{ecv@nationality@pt}{portugalas, -ė}
+\csdef{ecv@nationality@pw}{palaujietis, -ė}
+\csdef{ecv@nationality@py}{paragvajietis, -ė}
+\csdef{ecv@nationality@qa}{katarietis, -ė}
+\csdef{ecv@nationality@ro}{rumunas, -ė}
+\csdef{ecv@nationality@rs}{serbas, -ė}
+\csdef{ecv@nationality@ru}{rusas, -ė}
+\csdef{ecv@nationality@rw}{ruandietis, -ė}
+\csdef{ecv@nationality@sa}{Saudo Arabijos gyventojas, -a}
+\csdef{ecv@nationality@sb}{Saliamono salų gyventojas, -a}
+\csdef{ecv@nationality@sc}{seišelietis, -ė}
+\csdef{ecv@nationality@sd}{sudanietis, -ė}
+\csdef{ecv@nationality@se}{švedas, -ė}
+\csdef{ecv@nationality@sg}{singapūrietis, -ė}
+\csdef{ecv@nationality@si}{slovėnas, -ė}
+\csdef{ecv@nationality@sk}{slovakas, -ė}
+\csdef{ecv@nationality@sl}{Siera Leonės gyventojas, -a}
+\csdef{ecv@nationality@sm}{sanmarinietis, -ė}
+\csdef{ecv@nationality@sn}{senegalietis, -ė}
+\csdef{ecv@nationality@so}{somalis, -ė}
+\csdef{ecv@nationality@sr}{surinamietis, -ė}
+\csdef{ecv@nationality@ss}{pietų sudanietis}
+\csdef{ecv@nationality@st}{San Tomės ir Prinsipės gyventojas, -a}
+\csdef{ecv@nationality@sv}{salvadorietis, -ė}
+\csdef{ecv@nationality@sx}{Sint Marteno}
+\csdef{ecv@nationality@sy}{siras, -ė}
+\csdef{ecv@nationality@sz}{svazis, -ė}
+\csdef{ecv@nationality@td}{čadietis, -ė}
+\csdef{ecv@nationality@tf}{Prancūzijos Pietų Sritys}
+\csdef{ecv@nationality@tg}{togietis, -ė}
+\csdef{ecv@nationality@th}{tailandietis, -ė}
+\csdef{ecv@nationality@tj}{tadžikas, -ė}
+\csdef{ecv@nationality@tl}{Rytų Timoro gyventojas, -a}
+\csdef{ecv@nationality@tm}{turkmėnas, -ė}
+\csdef{ecv@nationality@tn}{tunisietis, -ė}
+\csdef{ecv@nationality@to}{tongietis, -ė}
+\csdef{ecv@nationality@tr}{turkas, -ė}
+\csdef{ecv@nationality@tt}{Trinidado ir Tobago gyventojas, -a}
+\csdef{ecv@nationality@tv}{tuvalujietis, -ė}
+\csdef{ecv@nationality@tw}{Taivano}
+\csdef{ecv@nationality@tz}{tanzanis, -ė / tanzanietis, -ė}
+\csdef{ecv@nationality@ua}{ukrainietis, -ė}
+\csdef{ecv@nationality@ug}{ugandietis, -ė}
+\csdef{ecv@nationality@uk}{britas, -ė}
+\csdef{ecv@nationality@us}{amerikietis, -ė}
+\csdef{ecv@nationality@uy}{urugvajietis, -ė}
+\csdef{ecv@nationality@uz}{uzbekas, -ė}
+\csdef{ecv@nationality@va}{Vatikano gyventojas, -a}
+\csdef{ecv@nationality@vc}{Sent Vinsento ir Grenadinų gyventojas, -a}
+\csdef{ecv@nationality@ve}{venesuelietis, -ė}
+\csdef{ecv@nationality@vn}{vietnamietis, -ė}
+\csdef{ecv@nationality@vu}{vanuatujietis, -ė/ vanuatietis, -ė}
+\csdef{ecv@nationality@wf}{Volisas ir Futūna}
+\csdef{ecv@nationality@ws}{samojietis, -ė}
+\csdef{ecv@nationality@xk}{Kosovaras, -ė}
+\csdef{ecv@nationality@ye}{jemenietis, -ė}
+\csdef{ecv@nationality@za}{Pietų Afrikos Respublikos gyventojas, -a}
+\csdef{ecv@nationality@zm}{zambis, -ė/ zambietis, -ė}
+\csdef{ecv@nationality@zw}{zimbabvietis, -ė}
+\csdef{ecv@title@about-me}{Apie mane}
+\csdef{ecv@title@certifications}{Kvalifikacijos patvirtinimai}
+\csdef{ecv@title@conference-seminar}{Konferencijos ir seminarai}
+\csdef{ecv@title@creative-works}{Kūriniai}
+\csdef{ecv@title@driving-licence}{Vairuotojo pažymėjimas}
+\csdef{ecv@title@education-training}{Išsilavinimas ir mokymasis}
+\csdef{ecv@title@hobbies-interests}{Pomėgiai ir interesai}
+\csdef{ecv@title@honour-award}{Garbės titulai ir apdovanojimai}
+\csdef{ecv@title@language}{Kalbų žinios}
+\csdef{ecv@title@membership}{Tinklai ir narystės}
+\csdef{ecv@title@profile-skills}{Įgūdžiai}
+\csdef{ecv@title@projects}{Projektai}
+\csdef{ecv@title@publication}{Publikacijos}
+\csdef{ecv@title@recommendation}{Rekomendacijos}
+\csdef{ecv@title@social-or-political-activity}{Socialinė ir politinė veikla}
+\csdef{ecv@title@volunteering}{Savanoriška veikla}
+\csdef{ecv@title@work-experience}{Darbo patirtis}

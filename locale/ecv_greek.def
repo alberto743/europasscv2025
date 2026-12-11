@@ -1,0 +1,676 @@
+% ecv_greek.def
+% Greek language definition: labels of the PDF, titles of the sections, and the names of
+% countries, nationalities, languages and business sectors, as the Europass web editor words them.
+% Made by maintainer/fetch-locale.mjs; the texts are (c) European Union, reused under the Commission's reuse policy (CC BY 4.0).
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+\ProvidesFile{ecv_greek.def}[Europass labels in greek]
+%
+\csdef{ecv@country@ac}{Ασένσιον}
+\csdef{ecv@country@ad}{Ανδόρα}
+\csdef{ecv@country@ae}{Ενωμένα Αραβικά Εμιράτα}
+\csdef{ecv@country@af}{Αφγανιστάν}
+\csdef{ecv@country@ag}{Αντίγκουα και Μπαρμπούντα}
+\csdef{ecv@country@ai}{Ανγκουίλα}
+\csdef{ecv@country@al}{Αλβανία}
+\csdef{ecv@country@am}{Αρμενία}
+\csdef{ecv@country@ao}{Ανγκόλα}
+\csdef{ecv@country@ar}{Αργεντινή}
+\csdef{ecv@country@as}{Αμερικανική Σαμόα}
+\csdef{ecv@country@at}{Αυστρία}
+\csdef{ecv@country@au}{Αυστραλία}
+\csdef{ecv@country@aw}{Αρούμπα}
+\csdef{ecv@country@ax}{Åland Islands}
+\csdef{ecv@country@az}{Αζερμπαϊτζάν}
+\csdef{ecv@country@ba}{Βοσνία και Ερζεγοβίνη}
+\csdef{ecv@country@bb}{Μπαρμπάντος}
+\csdef{ecv@country@bd}{Μπανγκλαντές}
+\csdef{ecv@country@be}{Βέλγιο}
+\csdef{ecv@country@bf}{Μπουρκίνα}
+\csdef{ecv@country@bg}{Βουλγαρία}
+\csdef{ecv@country@bh}{Μπαχρέιν}
+\csdef{ecv@country@bi}{Μπουρούντι}
+\csdef{ecv@country@bj}{Μπενίν}
+\csdef{ecv@country@bl}{Άγιος Βαρθολομαίος}
+\csdef{ecv@country@bm}{Βερμούδες}
+\csdef{ecv@country@bn}{Μπρουνέι}
+\csdef{ecv@country@bo}{Βολιβία}
+\csdef{ecv@country@bq}{Μπονέρ, Άγιος Ευστάθιος και Σάμπα}
+\csdef{ecv@country@br}{Βραζιλία}
+\csdef{ecv@country@bs}{Μπαχάμες}
+\csdef{ecv@country@bt}{Μπουτάν}
+\csdef{ecv@country@bw}{Μποτσουάνα}
+\csdef{ecv@country@by}{Λευκορωσία}
+\csdef{ecv@country@bz}{Μπελίζε}
+\csdef{ecv@country@ca}{Καναδάς}
+\csdef{ecv@country@cd}{Λαϊκή Δημοκρατία του Κονγκό}
+\csdef{ecv@country@cf}{Κεντροαφρικανική Δημοκρατία}
+\csdef{ecv@country@cg}{Κονγκό}
+\csdef{ecv@country@ch}{Ελβετία}
+\csdef{ecv@country@ci}{Ακτή Ελεφαντοστού}
+\csdef{ecv@country@ck}{Νήσοι Κουκ}
+\csdef{ecv@country@cl}{Χιλή}
+\csdef{ecv@country@cm}{Καμερούν}
+\csdef{ecv@country@cn}{Κίνα}
+\csdef{ecv@country@co}{Κολομβία}
+\csdef{ecv@country@cr}{Κόστα Ρίκα}
+\csdef{ecv@country@cu}{Κούβα}
+\csdef{ecv@country@cv}{Πράσινο Ακρωτήριο}
+\csdef{ecv@country@cw}{Κουρασάο}
+\csdef{ecv@country@cy}{Κύπρος}
+\csdef{ecv@country@cz}{Τσεχία}
+\csdef{ecv@country@de}{Γερμανία}
+\csdef{ecv@country@dj}{Τζιμπουτί}
+\csdef{ecv@country@dk}{Δανία}
+\csdef{ecv@country@dm}{Ντομίνικα}
+\csdef{ecv@country@do}{Δομινικανή Δημοκρατία}
+\csdef{ecv@country@dz}{Αλγερία}
+\csdef{ecv@country@ec}{Ισημερινός}
+\csdef{ecv@country@ee}{Εσθονία}
+\csdef{ecv@country@eg}{Αίγυπτος}
+\csdef{ecv@country@el}{Ελλάδα}
+\csdef{ecv@country@er}{Ερυθραία}
+\csdef{ecv@country@es}{Ισπανία}
+\csdef{ecv@country@et}{Αιθιοπία}
+\csdef{ecv@country@eu}{Ευρωπαϊκή Ένωση}
+\csdef{ecv@country@fi}{Φινλανδία}
+\csdef{ecv@country@fj}{Φίτζι}
+\csdef{ecv@country@fk}{Νήσοι Φώκλαντ}
+\csdef{ecv@country@fm}{Μικρονησία}
+\csdef{ecv@country@fo}{Νήσοι Φερόες}
+\csdef{ecv@country@fr}{Γαλλία}
+\csdef{ecv@country@ga}{Γκαμπόν}
+\csdef{ecv@country@gd}{Γρενάδα}
+\csdef{ecv@country@ge}{Γεωργία}
+\csdef{ecv@country@gf}{Γουιάνα}
+\csdef{ecv@country@gh}{Γκάνα}
+\csdef{ecv@country@gi}{Γιβραλτάρ}
+\csdef{ecv@country@gl}{Γροιλανδία}
+\csdef{ecv@country@gm}{Γκάμπια}
+\csdef{ecv@country@gn}{Γουινέα}
+\csdef{ecv@country@gp}{Γουαδελούπη}
+\csdef{ecv@country@gq}{Ισημερινή Γουινέα}
+\csdef{ecv@country@gr}{Ελλάδα}
+\csdef{ecv@country@gt}{Γουατεμάλα}
+\csdef{ecv@country@gu}{Γκουάμ}
+\csdef{ecv@country@gw}{Γουινέα Μπισάου}
+\csdef{ecv@country@gy}{Γουιάνα}
+\csdef{ecv@country@hk}{Χονγκ Κονγκ}
+\csdef{ecv@country@hn}{Ονδούρα}
+\csdef{ecv@country@hr}{Κροατία}
+\csdef{ecv@country@ht}{Αϊτή}
+\csdef{ecv@country@hu}{Ουγγαρία}
+\csdef{ecv@country@id}{Ινδονησία}
+\csdef{ecv@country@ie}{Ιρλανδία}
+\csdef{ecv@country@il}{Ισραήλ}
+\csdef{ecv@country@in}{Ινδία}
+\csdef{ecv@country@io}{Βρετανικό Έδαφος του Ινδικού Ωκεανού}
+\csdef{ecv@country@iq}{Ιράκ}
+\csdef{ecv@country@ir}{Ιράν}
+\csdef{ecv@country@is}{Ισλανδία}
+\csdef{ecv@country@it}{Ιταλία}
+\csdef{ecv@country@jm}{Τζαμάικα}
+\csdef{ecv@country@jo}{Ιορδανία}
+\csdef{ecv@country@jp}{Ιαπωνία}
+\csdef{ecv@country@ke}{Κένυα}
+\csdef{ecv@country@kg}{Κιργιζία}
+\csdef{ecv@country@kh}{Καμπότζη}
+\csdef{ecv@country@ki}{Κιριμπάτι}
+\csdef{ecv@country@km}{Κομόρες}
+\csdef{ecv@country@kn}{Άγιος Χριστόφορος και Νέβις}
+\csdef{ecv@country@kp}{Βόρεια Κορέα}
+\csdef{ecv@country@kr}{Νότια Κορέα}
+\csdef{ecv@country@kw}{Κουβέιτ}
+\csdef{ecv@country@ky}{Νήσοι Κάιμαν}
+\csdef{ecv@country@kz}{Καζαχστάν}
+\csdef{ecv@country@la}{Λάος}
+\csdef{ecv@country@lb}{Λίβανος}
+\csdef{ecv@country@lc}{Αγία Λουκία}
+\csdef{ecv@country@li}{Λιχτενστάιν}
+\csdef{ecv@country@lk}{Σρι Λάνκα}
+\csdef{ecv@country@lr}{Λιβερία}
+\csdef{ecv@country@ls}{Λεσόθο}
+\csdef{ecv@country@lt}{Λιθουανία}
+\csdef{ecv@country@lu}{Λουξεμβούργο}
+\csdef{ecv@country@lv}{Λετονία}
+\csdef{ecv@country@ly}{Λιβύη}
+\csdef{ecv@country@ma}{Μαρόκο}
+\csdef{ecv@country@mc}{Μονακό}
+\csdef{ecv@country@md}{Μολδαβία}
+\csdef{ecv@country@me}{Μαυροβούνιο}
+\csdef{ecv@country@mf}{Άγιος Μαρτίνος (Saint Martin)}
+\csdef{ecv@country@mg}{Μαδαγασκάρη}
+\csdef{ecv@country@mh}{Νήσοι Μάρσαλ}
+\csdef{ecv@country@mk}{Βόρεια Μακεδονία}
+\csdef{ecv@country@ml}{Μάλι}
+\csdef{ecv@country@mm}{Μιανμάρ/Βιρμανία}
+\csdef{ecv@country@mn}{Μογγολία}
+\csdef{ecv@country@mo}{Μακάο}
+\csdef{ecv@country@mp}{Νήσοι Βόρειες Μαριάνες}
+\csdef{ecv@country@mq}{Μαρτινίκα}
+\csdef{ecv@country@mr}{Μαυριτανία}
+\csdef{ecv@country@ms}{Μοντσεράτ}
+\csdef{ecv@country@mt}{Μάλτα}
+\csdef{ecv@country@mu}{Μαυρίκιος}
+\csdef{ecv@country@mv}{Μαλδίβες}
+\csdef{ecv@country@mw}{Μαλάουι}
+\csdef{ecv@country@mx}{Μεξικό}
+\csdef{ecv@country@my}{Μαλαισία}
+\csdef{ecv@country@mz}{Μοζαμβίκη}
+\csdef{ecv@country@na}{Ναμίμπια}
+\csdef{ecv@country@nc}{Νέα Καληδονία}
+\csdef{ecv@country@ne}{Νίγηρας}
+\csdef{ecv@country@ng}{Νιγηρία}
+\csdef{ecv@country@ni}{Νικαράγουα}
+\csdef{ecv@country@nl}{Κάτω Χώρες}
+\csdef{ecv@country@no}{Νορβηγία}
+\csdef{ecv@country@np}{Νεπάλ}
+\csdef{ecv@country@nr}{Ναουρού}
+\csdef{ecv@country@ns}{Δεν προσδιορίζεται}
+\csdef{ecv@country@nu}{Νιούε}
+\csdef{ecv@country@nz}{Νέα Ζηλανδία}
+\csdef{ecv@country@om}{Ομάν}
+\csdef{ecv@country@pa}{Παναμάς}
+\csdef{ecv@country@pe}{Περού}
+\csdef{ecv@country@pf}{Γαλλική Πολυνησία}
+\csdef{ecv@country@pg}{Παπουασία-Νέα Γουινέα}
+\csdef{ecv@country@ph}{Φιλιππίνες}
+\csdef{ecv@country@pk}{Πακιστάν}
+\csdef{ecv@country@pl}{Πολωνία}
+\csdef{ecv@country@pm}{Σεν Πιέρ και Μικελόν}
+\csdef{ecv@country@pr}{Πουέρτο Ρίκο}
+\csdef{ecv@country@ps}{Αυτόνομα παλαιστινιακά εδάφη}
+\csdef{ecv@country@pt}{Πορτογαλία}
+\csdef{ecv@country@pw}{Παλάου}
+\csdef{ecv@country@py}{Παραγουάη}
+\csdef{ecv@country@qa}{Κατάρ}
+\csdef{ecv@country@re}{Ρεϊνιόν}
+\csdef{ecv@country@ro}{Ρουμανία}
+\csdef{ecv@country@rs}{Σερβία}
+\csdef{ecv@country@ru}{Ρωσία}
+\csdef{ecv@country@rw}{Ρουάντα}
+\csdef{ecv@country@sa}{Σαουδική Αραβία}
+\csdef{ecv@country@sb}{Νήσοι Σολομώντος}
+\csdef{ecv@country@sc}{Σεϋχέλλες}
+\csdef{ecv@country@sd}{Σουδάν}
+\csdef{ecv@country@se}{Σουηδία}
+\csdef{ecv@country@sg}{Σιγκαπούρη}
+\csdef{ecv@country@sh}{Αγία Ελένη και Τριστάν ντα Κούνα}
+\csdef{ecv@country@si}{Σλοβενία}
+\csdef{ecv@country@sk}{Σλοβακία}
+\csdef{ecv@country@sl}{Σιέρρα Λεόνε}
+\csdef{ecv@country@sm}{Άγιος Μαρίνος}
+\csdef{ecv@country@sn}{Σενεγάλη}
+\csdef{ecv@country@so}{Σομαλία}
+\csdef{ecv@country@sr}{Σουρινάμ}
+\csdef{ecv@country@ss}{Νότιο Σουδάν}
+\csdef{ecv@country@st}{Σάο Τομέ και Πρίνσιπε}
+\csdef{ecv@country@sv}{Ελ Σαλβαδόρ}
+\csdef{ecv@country@sx}{Άγιος Μαρτίνος}
+\csdef{ecv@country@sy}{Συρία}
+\csdef{ecv@country@sz}{Εσουατίνι}
+\csdef{ecv@country@tc}{Νήσοι Τερκ και Κάικος}
+\csdef{ecv@country@td}{Τσαντ}
+\csdef{ecv@country@tf}{Γαλλικά Νότια και Ανταρκτικά Εδάφη}
+\csdef{ecv@country@tg}{Τόγκο}
+\csdef{ecv@country@th}{Ταϊλάνδη}
+\csdef{ecv@country@tj}{Τατζικιστάν}
+\csdef{ecv@country@tk}{Τοκελάου}
+\csdef{ecv@country@tl}{Ανατολικό Τιμόρ}
+\csdef{ecv@country@tm}{Τουρκμενιστάν}
+\csdef{ecv@country@tn}{Τυνησία}
+\csdef{ecv@country@to}{Τόνγκα}
+\csdef{ecv@country@tr}{Τουρκία}
+\csdef{ecv@country@tt}{Τρινιδάδ και Τομπάγκο}
+\csdef{ecv@country@tv}{Τουβαλού}
+\csdef{ecv@country@tw}{Ταϊβάν}
+\csdef{ecv@country@tz}{Τανζανία}
+\csdef{ecv@country@ua}{Ουκρανία}
+\csdef{ecv@country@ug}{Ουγκάντα}
+\csdef{ecv@country@uk}{Ηνωμένο Βασίλειο}
+\csdef{ecv@country@us}{Ηνωμένες Πολιτείες}
+\csdef{ecv@country@uy}{Ουρουγουάη}
+\csdef{ecv@country@uz}{Ουζμπεκιστάν}
+\csdef{ecv@country@va}{Κράτος της Πόλεως του Βατικανού}
+\csdef{ecv@country@vc}{Άγιος Βικέντιος και Γρεναδίνες}
+\csdef{ecv@country@ve}{Βενεζουέλα}
+\csdef{ecv@country@vg}{Βρετανικές Παρθένοι Νήσοι}
+\csdef{ecv@country@vi}{Αμερικανικές Παρθένοι Νήσοι}
+\csdef{ecv@country@vn}{Βιετνάμ}
+\csdef{ecv@country@vu}{Βανουάτου}
+\csdef{ecv@country@wf}{Ουάλις και Φουτούνα}
+\csdef{ecv@country@ws}{Σαμόα}
+\csdef{ecv@country@xk}{Κόσοβο}
+\csdef{ecv@country@ye}{Υεμένη}
+\csdef{ecv@country@yt}{Μαγιότ}
+\csdef{ecv@country@za}{Νότια Αφρική}
+\csdef{ecv@country@zm}{Ζάμπια}
+\csdef{ecv@country@zw}{Ζιμπάμπουε}
+\csdef{ecv@label@address}{Διεύθυνση}
+\csdef{ecv@label@authors}{Συγγραφείς}
+\csdef{ecv@label@business-sector}{Βιομηχανικός κλάδος ή τομέας}
+\csdef{ecv@label@cefrlevels}{Επίπεδα: A1 και A2: Βασικός χρήστης· B1 και B2: Ανεξάρτητος χρήστης· C1 και C2: Έμπειρος χρήστης}
+\csdef{ecv@label@credit-type}{Είδος διδακτικών μονάδων}
+\csdef{ecv@label@credits}{Αριθμός διδακτικών μονάδων}
+\csdef{ecv@label@current}{Τρέχοντα/ισχύοντα δημιουργικά έργα}
+\csdef{ecv@label@department}{Τμήμα}
+\csdef{ecv@label@dob}{Ημερομηνία γέννησης}
+\csdef{ecv@label@drivinglicence}{Άδεια οδήγησης}
+\csdef{ecv@label@email}{Ηλεκτρονική διεύθυνση}
+\csdef{ecv@label@eqf-level}{Επίπεδο ΕΠΕΠ}
+\csdef{ecv@label@eqf}{Επίπεδο ΕΠΕΠ}
+\csdef{ecv@label@facebook}{Facebook}
+\csdef{ecv@label@field-of-study}{Τομέας σπουδών}
+\csdef{ecv@label@final-grade}{Τελικός βαθμός}
+\csdef{ecv@label@gender-do_not_indicate}{Δεν αναφέρεται}
+\csdef{ecv@label@gender-female}{Γυναίκα}
+\csdef{ecv@label@gender-male}{Άντρας}
+\csdef{ecv@label@gender-other}{Άλλο}
+\csdef{ecv@label@gender}{Φύλο}
+\csdef{ecv@label@home}{Κατοικία}
+\csdef{ecv@label@instagram}{Instagram}
+\csdef{ecv@label@journal}{Ονομασία περιοδικού}
+\csdef{ecv@label@learning-blended}{Συνδυαστικά}
+\csdef{ecv@label@learning-hybrid}{Υβριδικό σύστημα}
+\csdef{ecv@label@learning-online}{Στο διαδίκτυο}
+\csdef{ecv@label@learning-presential}{Με φυσική παρουσία}
+\csdef{ecv@label@learning-projectbased}{Με βάση συγκεκριμένο έργο}
+\csdef{ecv@label@learning-researchlabbased}{Με βάση έρευνα στο εργαστήριο}
+\csdef{ecv@label@learning-workbased}{Με βάση την εργασία}
+\csdef{ecv@label@linkedin}{LinkedIn}
+\csdef{ecv@label@links}{Σύνδεσμοι}
+\csdef{ecv@label@link}{Σύνδεσμος}
+\csdef{ecv@label@listening}{Ακρόαση}
+\csdef{ecv@label@mobile}{Κινητό τηλέφωνο}
+\csdef{ecv@label@mode-of-learning}{Τρόπος μάθησης}
+\csdef{ecv@label@mothertongue}{Μητρική γλώσσα/-ες}
+\csdef{ecv@label@nationality}{Υπηκοότητα}
+\csdef{ecv@label@otherlanguages}{Άλλη/-ες γλώσσα/-ες}
+\csdef{ecv@label@other}{Άλλο}
+\csdef{ecv@label@page}{Σελίδα}
+\csdef{ecv@label@phone}{Αριθμός τηλεφώνου}
+\csdef{ecv@label@pinterest}{Pinterest}
+\csdef{ecv@label@publisher}{Δημοσιεύτηκε από}
+\csdef{ecv@label@reading}{Ανάγνωση}
+\csdef{ecv@label@referee-email}{Διεύθυνση ηλεκτρονικού ταχυδρομείου}
+\csdef{ecv@label@referee-phone}{Τηλέφωνο}
+\csdef{ecv@label@reference}{Στοιχεία αναφοράς}
+\csdef{ecv@label@speaking}{Ομιλία}
+\csdef{ecv@label@spokeninteraction}{Eπικοινωνία λόγου}
+\csdef{ecv@label@spokenproduction}{Παραγωγή λόγου}
+\csdef{ecv@label@thesis}{Πτυχιακή εργασία}
+\csdef{ecv@label@tumblr}{Tumblr}
+\csdef{ecv@label@twitter}{X}
+\csdef{ecv@label@understanding}{Κατανόηση}
+\csdef{ecv@label@volume}{Τόμος, τεύχος και σελίδες}
+\csdef{ecv@label@website}{Ιστότοπος}
+\csdef{ecv@label@work}{Εργασία}
+\csdef{ecv@label@writing}{Γραφή}
+\csdef{ecv@label@youtube}{YouTube}
+\csdef{ecv@language@aen}{Armenian Sign Language}
+\csdef{ecv@language@alb}{αλβανικά}
+\csdef{ecv@language@ara}{αραβικά}
+\csdef{ecv@language@arm}{αρμενικά}
+\csdef{ecv@language@aze}{αζεριανά}
+\csdef{ecv@language@baq}{βασκικά}
+\csdef{ecv@language@bel}{λευκορωσικά}
+\csdef{ecv@language@ben}{βενγκαλικά}
+\csdef{ecv@language@ber}{Berber languages}
+\csdef{ecv@language@bih}{Bihari languages}
+\csdef{ecv@language@bos}{βοσνιακά}
+\csdef{ecv@language@bqn}{Bulgarian Sign Language}
+\csdef{ecv@language@bul}{βουλγαρικά}
+\csdef{ecv@language@cat}{καταλανικά}
+\csdef{ecv@language@chi}{κινεζικά}
+\csdef{ecv@language@cnr}{μαυροβουνιακά}
+\csdef{ecv@language@csc}{Catalan Sign Language}
+\csdef{ecv@language@cse}{Czech Sign Language}
+\csdef{ecv@language@csl}{Chinese Sign Language}
+\csdef{ecv@language@csq}{Croatian Sign Language}
+\csdef{ecv@language@cze}{τσεχικά}
+\csdef{ecv@language@dan}{δανικά}
+\csdef{ecv@language@dse}{Dutch Sign Language}
+\csdef{ecv@language@dsl}{Danish Sign Language}
+\csdef{ecv@language@dut}{ολλανδικά}
+\csdef{ecv@language@eng}{αγγλικά}
+\csdef{ecv@language@eso}{Estonian Sign Language}
+\csdef{ecv@language@est}{εσθονικά}
+\csdef{ecv@language@fin}{φινλανδικά}
+\csdef{ecv@language@fre}{γαλλικά}
+\csdef{ecv@language@fse}{Finnish Sign Language}
+\csdef{ecv@language@fsl}{French Sign Language}
+\csdef{ecv@language@fss}{Finland - Swedish Sign Language}
+\csdef{ecv@language@geo}{γεωργιανά}
+\csdef{ecv@language@ger}{γερμανικά}
+\csdef{ecv@language@gle}{ιρλανδικά}
+\csdef{ecv@language@glg}{γαλικιανά}
+\csdef{ecv@language@grc}{Greek, Ancient}
+\csdef{ecv@language@gre}{ελληνικά}
+\csdef{ecv@language@gsg}{German Sign Language}
+\csdef{ecv@language@gss}{ελληνική νοηματική γλώσσα}
+\csdef{ecv@language@guj}{Gujarati}
+\csdef{ecv@language@heb}{εβραϊκά}
+\csdef{ecv@language@hin}{χίντι}
+\csdef{ecv@language@hrv}{κροατικά}
+\csdef{ecv@language@hsh}{Hungarian Sign Language}
+\csdef{ecv@language@hun}{ουγγρικά}
+\csdef{ecv@language@ice}{ισλανδικά}
+\csdef{ecv@language@icl}{Icelandic Sign Language}
+\csdef{ecv@language@ise}{ιταλική νοηματική γλώσσα}
+\csdef{ecv@language@isg}{Irish Sign Language}
+\csdef{ecv@language@ita}{ιταλικά}
+\csdef{ecv@language@jav}{Javanese}
+\csdef{ecv@language@jpn}{ιαπωνικά}
+\csdef{ecv@language@jsl}{Japanese Sign Language}
+\csdef{ecv@language@kaz}{καζακικά}
+\csdef{ecv@language@kir}{Kyrgyz}
+\csdef{ecv@language@kor}{κορεατικά}
+\csdef{ecv@language@kur}{κουρδικά}
+\csdef{ecv@language@kvk}{Korean Sign Language}
+\csdef{ecv@language@lat}{λατινικά}
+\csdef{ecv@language@lav}{λετονικά}
+\csdef{ecv@language@lim}{Limburgan, Limburger, Limburgish}
+\csdef{ecv@language@lit}{λιθουανικά}
+\csdef{ecv@language@lls}{Lithuanian Sign Language}
+\csdef{ecv@language@lsl}{Latvian Sign Language}
+\csdef{ecv@language@ltz}{Λουξεμβουργιανή}
+\csdef{ecv@language@mac}{μακεδονικά}
+\csdef{ecv@language@mar}{Marathi}
+\csdef{ecv@language@may}{μαλαισιανά}
+\csdef{ecv@language@mdl}{μαλτεζική νοηματική γλώσσα}
+\csdef{ecv@language@mlt}{μαλτέζικα}
+\csdef{ecv@language@nor}{νορβηγικά}
+\csdef{ecv@language@nsl}{Norwegian Sign Language}
+\csdef{ecv@language@oci}{οξιτανικά}
+\csdef{ecv@language@pan}{Panjabi; Punjabi}
+\csdef{ecv@language@per}{περσικά}
+\csdef{ecv@language@pol}{πολωνικά}
+\csdef{ecv@language@por}{πορτογαλικά}
+\csdef{ecv@language@psc}{Persian Sign Language}
+\csdef{ecv@language@pso}{Polish Sign Language}
+\csdef{ecv@language@psr}{Portuguese Sign Language}
+\csdef{ecv@language@rms}{Romanian Sign Language}
+\csdef{ecv@language@rom}{Romany}
+\csdef{ecv@language@rsl}{Russian Sign Language}
+\csdef{ecv@language@rum}{ρουμανικά}
+\csdef{ecv@language@rus}{ρωσικά}
+\csdef{ecv@language@san}{Sanskrit}
+\csdef{ecv@language@sgg}{Swiss - German Sign Language}
+\csdef{ecv@language@slf}{Swiss - Italian Sign Language}
+\csdef{ecv@language@slo}{σλοβακικά}
+\csdef{ecv@language@slv}{σλοβενικά}
+\csdef{ecv@language@spa}{ισπανικά}
+\csdef{ecv@language@srd}{Sardinian}
+\csdef{ecv@language@srp}{σερβικά}
+\csdef{ecv@language@ssp}{Spanish Sign Language}
+\csdef{ecv@language@ssr}{Swiss - French Sign Language}
+\csdef{ecv@language@svk}{Slovakian Sign Language}
+\csdef{ecv@language@swe}{σουηδικά}
+\csdef{ecv@language@swl}{Swedish Sign Language}
+\csdef{ecv@language@tam}{ταμίλ}
+\csdef{ecv@language@tel}{Telugu}
+\csdef{ecv@language@tsm}{Turkish Sign Language}
+\csdef{ecv@language@tur}{τουρκικά}
+\csdef{ecv@language@ukl}{Ukrainian Sign Language}
+\csdef{ecv@language@ukr}{ουκρανικά}
+\csdef{ecv@language@urd}{ούρντου}
+\csdef{ecv@language@uzb}{Uzbek}
+\csdef{ecv@language@vie}{βιετναμικά}
+\csdef{ecv@language@wel}{ουαλικά}
+\csdef{ecv@language@wln}{βαλονικά}
+\csdef{ecv@language@xml}{Malaysian Sign Language}
+\csdef{ecv@language@yid}{γίντις}
+\csdef{ecv@nace@A}{Γεωργία, δασοκομία και αλιεία}
+\csdef{ecv@nace@B}{Ορυχεία και λατομεία}
+\csdef{ecv@nace@C}{Μεταποίηση}
+\csdef{ecv@nace@D}{Παροχή ηλεκτρικού ρεύματος, φυσικού αερίου, ατμού και κλιματισμού}
+\csdef{ecv@nace@E}{Παροχή νερού· επεξεργασία λυμάτων, διαχείριση αποβλήτων και δραστηριότητες εξυγίανσης}
+\csdef{ecv@nace@F}{Κατασκευές}
+\csdef{ecv@nace@G}{Χονδρικο και λιανικό εμπόριο· επισκευή μηχανοκίνητων οχημάτων και μοτοσυκλετών}
+\csdef{ecv@nace@H}{Μεταφορά και αποθήκευση}
+\csdef{ecv@nace@I}{Δραστηριότητες υπηρεσιών παροχής καταλύματος και υπηρεσιών εστίασης}
+\csdef{ecv@nace@J}{Ενημέρωση και επικοινωνία}
+\csdef{ecv@nace@K}{Χρηματοπιστωτικές και ασφαλιστικές δραστηριότητες}
+\csdef{ecv@nace@L}{Διαχείριση ακίνητης περιουσίας}
+\csdef{ecv@nace@M}{Επαγγελματικές,επιστημονικές και τεχνικες δραστηριότητες}
+\csdef{ecv@nace@N}{Διοικητικες και υποστηρικτικές δραστηριότητες}
+\csdef{ecv@nace@O}{Δημόσια διοίκηση και άμυνα· υποχρεωτική κοινωνική ασφάλιση}
+\csdef{ecv@nace@P}{Εκπαίδευση}
+\csdef{ecv@nace@Q}{Δραστηριότητες σχετικές με την ανθρώπινη υγεία και την κοινωνική μέριμνα}
+\csdef{ecv@nace@R}{Τέχνες, διασκέδαση και ψυχαγωγία}
+\csdef{ecv@nace@S}{Άλλες δραστηριότητες παροχής υπηρεσιών}
+\csdef{ecv@nace@T}{Δραστηριότητες νοικοκυριών ως εργοδοτών·μη διαφοροποιημένες δραστηριότητες νοικοκυριών, που αφορούν την παραγωγή αγαθών —και υπηρεσιών— για ίδια χρήση}
+\csdef{ecv@nace@U}{Δραστηριότητες ετερόδικων οργανισμών και φορέων}
+\csdef{ecv@nationality@ad}{Ανδόρας}
+\csdef{ecv@nationality@ae}{Ηνωμένων Αραβικών Εμιράτων}
+\csdef{ecv@nationality@af}{Αφγανική}
+\csdef{ecv@nationality@ag}{Αντιγκουανική}
+\csdef{ecv@nationality@al}{Αλβανική}
+\csdef{ecv@nationality@am}{Αρμένικη}
+\csdef{ecv@nationality@ao}{Αγκόλας}
+\csdef{ecv@nationality@ar}{Αργεντίνικη}
+\csdef{ecv@nationality@at}{Αυστριακή}
+\csdef{ecv@nationality@au}{Αυστραλιανή}
+\csdef{ecv@nationality@aw}{της Αρούμπας}
+\csdef{ecv@nationality@az}{από το Αζερμπαϊτζάν}
+\csdef{ecv@nationality@ba}{Βοσνιακή (Βοσνία-Ερζεγοβίνη)}
+\csdef{ecv@nationality@bb}{από τα Μπαρμπάντος}
+\csdef{ecv@nationality@bd}{από το Μπανγκλαντές}
+\csdef{ecv@nationality@be}{Βέλγικη}
+\csdef{ecv@nationality@bf}{από την Μπουρκίνα}
+\csdef{ecv@nationality@bg}{Βουλγαρική}
+\csdef{ecv@nationality@bh}{από το Μπαχρέιν}
+\csdef{ecv@nationality@bi}{Μπουρουντιανή}
+\csdef{ecv@nationality@bj}{από το Μπενίν}
+\csdef{ecv@nationality@bl}{Από τον Άγιο Βαρθολομαίο}
+\csdef{ecv@nationality@bn}{από το Μπρουνέι}
+\csdef{ecv@nationality@bo}{Βολιβιανή}
+\csdef{ecv@nationality@bq}{του Μπονέρ}
+\csdef{ecv@nationality@br}{Βραζιλιάνικη}
+\csdef{ecv@nationality@bs}{από τις Μπαχάμες}
+\csdef{ecv@nationality@bt}{Μπουτανέζικη}
+\csdef{ecv@nationality@bw}{Μπουτσoυανική}
+\csdef{ecv@nationality@by}{Λευκορώσικη}
+\csdef{ecv@nationality@bz}{από το Μπελίζε}
+\csdef{ecv@nationality@ca}{Καναδική}
+\csdef{ecv@nationality@cd}{Κονγκολέζικη (Λαϊκή Δημοκρατία του Κονγκό)}
+\csdef{ecv@nationality@cf}{Κεντροαφρικανική}
+\csdef{ecv@nationality@cg}{Κονγκολέζικη (Δημοκρατία του Κονγκό)}
+\csdef{ecv@nationality@ch}{Ελβετική}
+\csdef{ecv@nationality@ci}{από την Ακτή Ελεφαντοστού}
+\csdef{ecv@nationality@cl}{Χιλιανή}
+\csdef{ecv@nationality@cm}{Καμερουνέζικη}
+\csdef{ecv@nationality@cn}{Κινέζικη}
+\csdef{ecv@nationality@co}{Κολομβιανή}
+\csdef{ecv@nationality@cr}{Κοσταρικανική}
+\csdef{ecv@nationality@cu}{Κουβανική}
+\csdef{ecv@nationality@cv}{από το Πράσινο Ακρωτήριο}
+\csdef{ecv@nationality@cw}{του Κουρασάο}
+\csdef{ecv@nationality@cy}{Κυπριακή}
+\csdef{ecv@nationality@cz}{Τσέχικη}
+\csdef{ecv@nationality@de}{Γερμανική}
+\csdef{ecv@nationality@dj}{από το Τζιμπουτί}
+\csdef{ecv@nationality@dk}{Δανική}
+\csdef{ecv@nationality@dm}{από την Ντομίνικα}
+\csdef{ecv@nationality@do}{Δομινικανή (Δομινικανή Δημοκρατία)}
+\csdef{ecv@nationality@dz}{Αλγερική}
+\csdef{ecv@nationality@ec}{από τον Ισημερινό}
+\csdef{ecv@nationality@ee}{Εσθονική}
+\csdef{ecv@nationality@eg}{Αιγυπτιακή}
+\csdef{ecv@nationality@el}{Ελληνική}
+\csdef{ecv@nationality@er}{Ερυθραία}
+\csdef{ecv@nationality@es}{Ισπανική}
+\csdef{ecv@nationality@et}{Αιθιοπική}
+\csdef{ecv@nationality@fi}{Φιλανδική}
+\csdef{ecv@nationality@fj}{από τα Φίτζι}
+\csdef{ecv@nationality@fm}{Μικρονησιακή}
+\csdef{ecv@nationality@fr}{Γαλλική}
+\csdef{ecv@nationality@ga}{από την Γκαμπόν}
+\csdef{ecv@nationality@gd}{από τη Γρενάδα}
+\csdef{ecv@nationality@ge}{Γεωργιανή}
+\csdef{ecv@nationality@gh}{από την Γκάνα}
+\csdef{ecv@nationality@gi}{Βρετανική (Γιβραλτάρ)}
+\csdef{ecv@nationality@gl}{Γροιλανδική}
+\csdef{ecv@nationality@gm}{από την Γκάμπια}
+\csdef{ecv@nationality@gn}{από τη Γουινέα}
+\csdef{ecv@nationality@gq}{από την Ισημερινή Γουινέα}
+\csdef{ecv@nationality@gt}{από τη Γουατεμάλα}
+\csdef{ecv@nationality@gw}{από τη Γουινέα-Μπισσάου}
+\csdef{ecv@nationality@gy}{από τη Γουιάνα}
+\csdef{ecv@nationality@hn}{από την Ονδούρα}
+\csdef{ecv@nationality@hr}{Κροατική}
+\csdef{ecv@nationality@ht}{από την Αϊτή}
+\csdef{ecv@nationality@hu}{Ουγγρική}
+\csdef{ecv@nationality@id}{Ινδονησιακή}
+\csdef{ecv@nationality@ie}{Ιρλανδική}
+\csdef{ecv@nationality@il}{Ισρλαηλινή}
+\csdef{ecv@nationality@in}{Ινδική}
+\csdef{ecv@nationality@iq}{Ιρανική}
+\csdef{ecv@nationality@ir}{Ιρακινή}
+\csdef{ecv@nationality@is}{Ισλανδική}
+\csdef{ecv@nationality@it}{Ιταλική}
+\csdef{ecv@nationality@jm}{Τσαμαϊκανή}
+\csdef{ecv@nationality@jo}{Ιορδανική}
+\csdef{ecv@nationality@jp}{Ιαπωνική}
+\csdef{ecv@nationality@ke}{Κεννυάτικη}
+\csdef{ecv@nationality@kg}{Κιργιστανική}
+\csdef{ecv@nationality@kh}{Καμποτζιανή}
+\csdef{ecv@nationality@ki}{από το Κιριμπάτι}
+\csdef{ecv@nationality@km}{Κομορική}
+\csdef{ecv@nationality@kn}{Αγίου Χριστοφόρου και Νέβις}
+\csdef{ecv@nationality@kp}{Βορειοκορεάτικη (Λαοκρατική Δημοκρατία της Κορέας)}
+\csdef{ecv@nationality@kr}{Νοτιοκορεάτικη (Δημοκρατία της Κορέας)}
+\csdef{ecv@nationality@kw}{από το Κουβέιτ}
+\csdef{ecv@nationality@kz}{Καζακστανική}
+\csdef{ecv@nationality@la}{Λαοτινή}
+\csdef{ecv@nationality@lb}{Λιβανέζικη}
+\csdef{ecv@nationality@lc}{Αγία Λουκίας}
+\csdef{ecv@nationality@li}{από το Λιχτενστάιν}
+\csdef{ecv@nationality@lk}{από τη Σρι Λάνκα}
+\csdef{ecv@nationality@lr}{Λιβεριανή}
+\csdef{ecv@nationality@ls}{Λεσότου}
+\csdef{ecv@nationality@lt}{Λιθουανική}
+\csdef{ecv@nationality@lu}{Λουξεμβουργιανή}
+\csdef{ecv@nationality@lv}{Λετονική}
+\csdef{ecv@nationality@ly}{Λιβυκή}
+\csdef{ecv@nationality@ma}{Μαροκινή}
+\csdef{ecv@nationality@mc}{Μονεγασκική}
+\csdef{ecv@nationality@md}{Μολδαβική}
+\csdef{ecv@nationality@me}{Μαυροβουνιακή}
+\csdef{ecv@nationality@mg}{Μαδαγασκάρης}
+\csdef{ecv@nationality@mh}{από τα Νησιά Μάρσαλ}
+\csdef{ecv@nationality@mk}{Μακεδονική/Πολίτης της Δημοκρατίας της Βόρειας Μακεδονίας}
+\csdef{ecv@nationality@ml}{από το Μάλι}
+\csdef{ecv@nationality@mm}{Βιρμανική (από Μιανμάρ)}
+\csdef{ecv@nationality@mn}{Μογγολική}
+\csdef{ecv@nationality@mr}{Μαυριτανική}
+\csdef{ecv@nationality@mt}{Μαλτέζικη}
+\csdef{ecv@nationality@mu}{Μαυρικιανή}
+\csdef{ecv@nationality@mv}{Μαλβίδων}
+\csdef{ecv@nationality@mw}{από το Μαλάουι}
+\csdef{ecv@nationality@mx}{Μεξικανική}
+\csdef{ecv@nationality@my}{Μαλαισιανή}
+\csdef{ecv@nationality@mz}{Μοζαμβικιανή}
+\csdef{ecv@nationality@na}{από τη Ναμίμπια}
+\csdef{ecv@nationality@nc}{της Καληδονίας}
+\csdef{ecv@nationality@ne}{Νιγηρική (Νίγηρας)}
+\csdef{ecv@nationality@ng}{Νιγηριανή (Νιγηρία)}
+\csdef{ecv@nationality@ni}{Νικαραγουανική}
+\csdef{ecv@nationality@nl}{Ολλανδική}
+\csdef{ecv@nationality@no}{Νορβηγική}
+\csdef{ecv@nationality@np}{Νεπαλέζικη}
+\csdef{ecv@nationality@nr}{από το Ναουρού}
+\csdef{ecv@nationality@nz}{Νεοζηλανδική}
+\csdef{ecv@nationality@om}{από το Ομάν}
+\csdef{ecv@nationality@pa}{Παναμαΐκή}
+\csdef{ecv@nationality@pe}{Περουβιανή}
+\csdef{ecv@nationality@pf}{Γαλλική Πολυνησία}
+\csdef{ecv@nationality@pg}{από Παπούα Νέα Γουινέα}
+\csdef{ecv@nationality@ph}{Φιλιππινέζικη}
+\csdef{ecv@nationality@pk}{Πακιστανική}
+\csdef{ecv@nationality@pl}{Πολωνική}
+\csdef{ecv@nationality@pm}{Από το Saint Pierre}
+\csdef{ecv@nationality@ps}{Παλαιστινιακή (Αυτόνομα παλαιστινιακά εδάφη)}
+\csdef{ecv@nationality@pt}{Πορτογαλική}
+\csdef{ecv@nationality@pw}{από το Παλάου}
+\csdef{ecv@nationality@py}{Παραγουανική}
+\csdef{ecv@nationality@qa}{από το Κατάρ}
+\csdef{ecv@nationality@ro}{Ρουμανική}
+\csdef{ecv@nationality@rs}{Σέρβικη}
+\csdef{ecv@nationality@ru}{Ρωσική}
+\csdef{ecv@nationality@rw}{από τη Ρουάντα}
+\csdef{ecv@nationality@sa}{Σαουδαραβική}
+\csdef{ecv@nationality@sb}{από τα Νησιά Σολομώντα}
+\csdef{ecv@nationality@sc}{από τις Σεϋχέλλες}
+\csdef{ecv@nationality@sd}{Σουδανική}
+\csdef{ecv@nationality@se}{Σουηδική}
+\csdef{ecv@nationality@sg}{Σιγκαπουριανική}
+\csdef{ecv@nationality@si}{Σλοβενική}
+\csdef{ecv@nationality@sk}{Σλοβακική}
+\csdef{ecv@nationality@sl}{από τη Σιέρρα Λεόνε}
+\csdef{ecv@nationality@sm}{Αγίου Μαρίνου}
+\csdef{ecv@nationality@sn}{Σενεγαλέζικη}
+\csdef{ecv@nationality@so}{Σομαλική}
+\csdef{ecv@nationality@sr}{Σουριναμική}
+\csdef{ecv@nationality@ss}{Νότιο Σουδανική}
+\csdef{ecv@nationality@st}{από το Σάο Τομέ και Πρίνσιπε}
+\csdef{ecv@nationality@sv}{από το Ελ Σαλβαδόρ}
+\csdef{ecv@nationality@sx}{Από τον Άγιο Μαρτίνο (Sint Maarten)}
+\csdef{ecv@nationality@sy}{Συριακή}
+\csdef{ecv@nationality@sz}{Σουαζιλάνδης}
+\csdef{ecv@nationality@td}{από το Τσαντ}
+\csdef{ecv@nationality@tf}{Γαλλική (Γαλλικά εδάφη)}
+\csdef{ecv@nationality@tg}{από το Τόγκο}
+\csdef{ecv@nationality@th}{Ταΐλανδέζικη}
+\csdef{ecv@nationality@tj}{Τατζικική}
+\csdef{ecv@nationality@tl}{Ανατολικού Τιμόρ}
+\csdef{ecv@nationality@tm}{Τουρκμενική}
+\csdef{ecv@nationality@tn}{Τυνησιακή}
+\csdef{ecv@nationality@to}{Τόνγκας}
+\csdef{ecv@nationality@tr}{Τουρκική}
+\csdef{ecv@nationality@tt}{από το Τρινιντάντ και Τομπάγκο}
+\csdef{ecv@nationality@tv}{Τουβαλουανή}
+\csdef{ecv@nationality@tw}{Ταϊβανέζικη}
+\csdef{ecv@nationality@tz}{Τανζανική}
+\csdef{ecv@nationality@ua}{Ουκρανική}
+\csdef{ecv@nationality@ug}{Ουγκαντέζικη}
+\csdef{ecv@nationality@uk}{Βρετανική}
+\csdef{ecv@nationality@us}{Αμερικανική}
+\csdef{ecv@nationality@uy}{Ουρουγουανική}
+\csdef{ecv@nationality@uz}{Ουζμπεκική}
+\csdef{ecv@nationality@va}{Βατικανού}
+\csdef{ecv@nationality@vc}{Αγίου Βικεντίου και Γρεναδίνης}
+\csdef{ecv@nationality@ve}{Βενεζουελανική}
+\csdef{ecv@nationality@vn}{Βιετναμική}
+\csdef{ecv@nationality@vu}{Βανουάτου}
+\csdef{ecv@nationality@wf}{Ουάλις και Φουτούνα}
+\csdef{ecv@nationality@ws}{Σαμόας}
+\csdef{ecv@nationality@xk}{Κοσοβάρικη}
+\csdef{ecv@nationality@ye}{Υεμενική}
+\csdef{ecv@nationality@za}{Νοτιοαφρικανική}
+\csdef{ecv@nationality@zm}{Ζάμπιας}
+\csdef{ecv@nationality@zw}{από τη Ζιμπάμπουε}
+\csdef{ecv@title@about-me}{Σχετικά με εμένα}
+\csdef{ecv@title@certifications}{Πιστοποιήσεις}
+\csdef{ecv@title@conference-seminar}{Συνέδρια και σεμινάρια}
+\csdef{ecv@title@creative-works}{Δημιουργικά έργα}
+\csdef{ecv@title@driving-licence}{Άδεια οδήγησης}
+\csdef{ecv@title@education-training}{Εκπαίδευση και κατάρτιση}
+\csdef{ecv@title@hobbies-interests}{Χόμπι και ενδιαφέροντα}
+\csdef{ecv@title@honour-award}{Τιμητικές διακρίσεις και βραβεία}
+\csdef{ecv@title@language}{Γλωσσικές δεξιότητες}
+\csdef{ecv@title@membership}{Δίκτυα και συνδρομές μέλους}
+\csdef{ecv@title@profile-skills}{Δεξιότητες}
+\csdef{ecv@title@projects}{Έργα/πρότζεκτ}
+\csdef{ecv@title@publication}{Δημοσιεύσεις}
+\csdef{ecv@title@recommendation}{Συστάσεις}
+\csdef{ecv@title@social-or-political-activity}{Κοινωνικές και πολιτικές δραστηριότητες}
+\csdef{ecv@title@volunteering}{Εθελοντισμός}
+\csdef{ecv@title@work-experience}{Επαγγελματική εμπειρία}
