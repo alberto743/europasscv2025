@@ -16,6 +16,7 @@
 % every detail label has its colon in this design, also those of the education
 \renewcommand{\ecv@dlabel}[1]{\ifcsname ecv@label@#1@alt\endcsname\csname ecv@label@#1@alt\endcsname\else\ecvlabel{#1}\fi\ifx\ecv@colon\@empty:\fi}
 
+\definecolor{ecv@d@pagenum}{HTML}{82ACD9}
 % --- the page: a coloured border with white windows, the page number and, on request, the logo
 \AddToShipoutPictureBG{%
     \AtPageLowerLeft{%
@@ -33,7 +34,7 @@
     \fancyfoot[C]{%
         \begin{tikzpicture}[remember picture,overlay]%
             \ifecv@nototpages\else%
-                \node[anchor=base east,inner sep=0pt,text=ecv@d@frame] at ([xshift=-25.1pt,yshift=24.8pt]current page.south east){\ecv@fs{10}{12}\thepage\,/\,\pageref*{LastPage}};%
+                \node[anchor=base east,inner sep=0pt,text=ecv@d@pagenum] at ([xshift=-25.1pt,yshift=24.8pt]current page.south east){\ecv@fs{10}{12}\thepage\,/\,\pageref*{LastPage}};%
             \fi%
             \ifecv@nologo\else\ifnum\value{page}=1\ecv@d@placelogo\else\ifecv@logoall\ecv@d@placelogo\fi\fi\fi%
         \end{tikzpicture}%
@@ -161,4 +162,13 @@
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \ /\ \ #1}}}
 \renewcommand{\ecvdrivinglicence}[1]{\par\global\ecv@d@afterentrytrue\noindent{\bfseries\ecvlabel{drivinglicence}:}~{\color{ecv@d@date}#1}\par\vspace{1pt}}
+
+% --- the colour schemes: the colours of the frame, of the rules, of the icons and of the titles
+\newcommand{\ecv@d@palette}[4]{\definecolor{ecv@d@frame}{HTML}{#1}\definecolor{ecv@d@rule}{HTML}{#2}\definecolor{ecv@d@icon}{HTML}{#3}\definecolor{ecv@d@title}{HTML}{#4}}
+\ifdefstring{\ecv@colorscheme}{darkblue}{\ecv@d@palette{004B80}{4D9ACB}{004B80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{blue}{\ecv@d@palette{F4F9FC}{4D9ACB}{004B80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{darkgreen}{\ecv@d@palette{3B9E80}{3B9E80}{3B9E80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{green}{\ecv@d@palette{F0FAF7}{3B9E80}{3B9E80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{darkviolet}{\ecv@d@palette{5F3772}{6C3088}{6C3088}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{violet}{\ecv@d@palette{F8F3FA}{6C3088}{6C3088}{404040}}{}
 \endinput

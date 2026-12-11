@@ -16,6 +16,10 @@
 \definecolor{ecv@d@sideedge}{HTML}{E4E4E4}
 \definecolor{ecv@d@datec}{HTML}{214493}
 \definecolor{ecv@d@linkc}{HTML}{004494}
+\definecolor{ecv@d@sidetext}{HTML}{565656}
+\definecolor{ecv@d@sideicon}{HTML}{214493}
+\colorlet{ecv@d@sidelink}{ecv@color@link}
+\newcommand{\ecv@d@sidew}{198.6pt}
 \definecolor{ecv@d@pagenum}{HTML}{8A8A8A}
 \definecolor{ecv@d@sep}{HTML}{C8C8C8}
 \newlength{\ecv@d@shift}\setlength{\ecv@d@shift}{161.7pt}
@@ -38,8 +42,8 @@
     \AtPageLowerLeft{%
         \begin{tikzpicture}[overlay]
             \ifnum\value{page}=1
-                \fill[ecv@d@side](0,0)rectangle(198.6pt,\paperheight);
-                \shade[left color=ecv@d@side,right color=ecv@d@sideedge](190pt,0)rectangle(198.6pt,\paperheight);
+                \fill[ecv@d@side](0,0)rectangle(\ecv@d@sidew,\paperheight);
+                \shade[left color=ecv@d@side,right color=ecv@d@sideedge](190pt,0)rectangle(\ecv@d@sidew,\paperheight);
             \else
                 \fill[ecv@d@side](161.7pt,0)rectangle(192.7pt,\paperheight);
             \fi
@@ -62,16 +66,16 @@
 \newcommand{\ecv@d@placelogo}{\node[anchor=north east,inner sep=0pt] at ([xshift=-17pt+\ecv@d@px,yshift=-19.5pt]current page.north east){\ecv@logo};}
 
 % --- the side column: name, birth data and the contact items with their icons
-\newcommand{\ecv@d@row}[2]{\par\vspace{7.5pt}\noindent\llap{\makebox[22.6pt][l]{\raisebox{-1.6pt}{\ecv@d@icon{#1}}}}#2}
+\newcommand{\ecv@d@row}[2]{\par\vspace{7.5pt}\noindent\llap{\makebox[22.6pt][l]{\raisebox{-1.6pt}{\colorlet{ecv@d@icon}{ecv@d@sideicon}\ecv@d@icon{#1}}}}#2}
 \renewcommand{\ecv@it@simple}[3]{\ecv@d@row{#1}{#3}}
 \renewcommand{\ecv@it@phone}[3]{\ecv@d@row{phone}{#3\ifstrequal{#1}{mobile}{}{\ifblank{#2}{}{\ {\bfseries(#2)}}}}}
 \renewcommand{\ecv@it@address}[5]{\ecv@d@row{pin}{#2\ifblank{#3#4}{\ifblank{#5}{}{\\#5}}{\\#3 #4\ifblank{#5}{}{, #5}}\ifblank{#1}{}{\ {\bfseries(#1)}}}}
 \newcommand{\ecv@d@birth}[3]{\par\noindent{\bfseries #2:}\ #3\par}
 \newcommand{\ecv@d@sidecat}[1]{\forcsvlist{\ecv@d@cat}{#1}}
 \renewcommand{\ecv@header@content}{%
-    \savebox{\ecv@headerbox}{\parbox[t]{151.5pt}{\hyphenpenalty=10000 \RaggedRight\ecv@fs{10}{15}\color{ecv@d@text}\setlength{\parskip}{0pt}\vspace{-7.5pt}%
+    \savebox{\ecv@headerbox}{\parbox[t]{151.5pt}{\hyphenpenalty=10000 \RaggedRight\ecv@fs{10}{15}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}\vspace{-7.5pt}%
         \ecv@d@sidecat{address,email,phone,website,social}}}%
-    \savebox{\ecv@birthbox}{\parbox[t]{175pt}{\ecv@fs{10}{19.5}\color{ecv@d@text}\setlength{\parskip}{0pt}%
+    \savebox{\ecv@birthbox}{\parbox[t]{175pt}{\ecv@fs{10}{19.5}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}%
         \def\ecv@it@simple##1##2##3{\ecv@d@birth{##1}{##2}{##3}}\ecv@d@sidecat{dob,gender,nationality}}}%
     \count@=0\relax
     \ifdefempty{\ecv@cat@dob}{}{\advance\count@ by 1\relax}\ifdefempty{\ecv@cat@gender}{}{\advance\count@ by 1\relax}\ifdefempty{\ecv@cat@nationality}{}{\advance\count@ by 1\relax}%
@@ -81,9 +85,9 @@
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
         \node[anchor=base,inner sep=0pt,text width=190pt,align=center] at ([xshift=94.4pt,yshift=-51.8pt]current page.north west)%
-            {\color{ecv@d@text}\ecv@fs{16}{20}\bfseries\ecv@info@name};%
+            {\color{ecv@d@sidetext}\ecv@fs{16}{20}\bfseries\ecv@info@name};%
         \node[anchor=north west,inner sep=0pt] at ([xshift=9.4pt,yshift=-80pt+8pt]current page.north west){\usebox{\ecv@birthbox}};%
-        \node[anchor=base west,inner sep=0pt] at ([xshift=9.4pt,yshift=-145.8pt+\ecv@d@up]current page.north west){\color{ecv@d@text}\ecv@fs{14}{17}\bfseries\ecv@upper{\ecvlabel{contact}}};%
+        \node[anchor=base west,inner sep=0pt] at ([xshift=9.4pt,yshift=-145.8pt+\ecv@d@up]current page.north west){\color{ecv@d@sidetext}\ecv@fs{14}{17}\bfseries\ecv@upper{\ecvlabel{contact}}};%
         \node[anchor=north west,inner sep=0pt] at ([xshift=32pt,yshift=-169.7pt+9.7pt+\ecv@d@up]current page.north west){\usebox{\ecv@headerbox}};%
     \end{tikzpicture}%
     \par\nopagebreak\global\ecv@firstsectiontrue%
@@ -190,4 +194,16 @@
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \textcolor{ecv@d@sep}{\textbar}\ #1}}}
 \renewcommand{\ecvdrivinglicence}[1]{\ecv@d@gap{0pt}{-13.5pt}\ecv@d@indent\ecv@d@begin{3.4pt}{\bfseries\ecvlabel{drivinglicence}:}~#1\ecv@d@dedent\ecv@d@end{0pt}\vspace{7.2pt}}
+
+% --- the colour schemes: dark ones fill the side column with the colour and write in white; the light ones tint it
+\newcommand{\ecv@d@palette}[4]{%
+    \definecolor{ecv@d@side}{HTML}{#1}\definecolor{ecv@d@sideedge}{HTML}{#1}\definecolor{ecv@d@icon}{HTML}{#2}\definecolor{ecv@d@sideicon}{HTML}{#2}%
+    \definecolor{ecv@d@datec}{HTML}{565656}\definecolor{ecv@d@sidetext}{HTML}{#3}\colorlet{ecv@d@sidelink}{ecv@d@sidetext}\renewcommand{\ecv@d@sidew}{190.5pt}%
+    \definecolor{ecv@d@sideicon}{HTML}{#4}}
+\ifdefstring{\ecv@colorscheme}{darkblue}{\ecv@d@palette{004B80}{004B80}{FFFFFF}{FFFFFF}}{}
+\ifdefstring{\ecv@colorscheme}{blue}{\ecv@d@palette{F5F9FC}{004B80}{565656}{004B80}}{}
+\ifdefstring{\ecv@colorscheme}{darkgreen}{\ecv@d@palette{3B9E80}{3B9E80}{FFFFFF}{FFFFFF}}{}
+\ifdefstring{\ecv@colorscheme}{green}{\ecv@d@palette{F1FBF8}{3B9E80}{565656}{3B9E80}}{}
+\ifdefstring{\ecv@colorscheme}{darkviolet}{\ecv@d@palette{5F3772}{5F3772}{FFFFFF}{FFFFFF}}{}
+\ifdefstring{\ecv@colorscheme}{violet}{\ecv@d@palette{F8F4FB}{5F3772}{565656}{5F3772}}{}
 \endinput

@@ -10,6 +10,7 @@
 %
 \definecolor{ecv@d@icon}{HTML}{0C56A5}
 \definecolor{ecv@d@frame}{HTML}{82ACD9}
+\definecolor{ecv@d@name}{HTML}{504B48}
 \definecolor{ecv@d@rule}{HTML}{DCDAD8}
 \definecolor{ecv@d@para}{HTML}{504B48}
 \definecolor{ecv@d@sep}{HTML}{C8C8C8}
@@ -60,7 +61,7 @@
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
         \node[anchor=base west,inner sep=0pt] at ([xshift=31.2pt,yshift=-64pt]current page.north west)%
-            {\color{ecv@d@para}\ecv@fs{16}{20}\bfseries\ecv@info@name};%
+            {\color{ecv@d@name}\ecv@fs{16}{20}\bfseries\ecv@info@name};%
         \node[anchor=north west,inner sep=0pt] at ([xshift=31.2pt,yshift=-89.7pt+9.5pt]current page.north west){\usebox{\ecv@headerbox}};%
     \end{tikzpicture}%
     \par\nopagebreak\global\ecv@firstsectiontrue%
@@ -160,4 +161,13 @@
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \textcolor{ecv@d@para}{\textbar}\ #1}}}
 \renewcommand{\ecvdrivinglicence}[1]{\ecv@entrygap{-6.2pt}{4pt}\global\ecv@d@afterentrytrue\noindent\makebox[97pt][l]{\bfseries\ecvlabel{drivinglicence}:}{\color{ecv@d@date}#1}\par}
+
+% --- the colour schemes: the colours of the rules, of the icons, of the titles and of the name
+\newcommand{\ecv@d@palette}[3]{\definecolor{ecv@d@rule}{HTML}{#1}\definecolor{ecv@d@icon}{HTML}{#2}\definecolor{ecv@d@title}{HTML}{#3}\definecolor{ecv@d@name}{HTML}{404040}}
+\ifdefstring{\ecv@colorscheme}{darkblue}{\ecv@d@palette{004B80}{004B80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{blue}{\ecv@d@palette{DCECF6}{004B80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{darkgreen}{\ecv@d@palette{3B9E80}{3B9E80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{green}{\ecv@d@palette{CFF0E6}{3B9E80}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{darkviolet}{\ecv@d@palette{5F3772}{5F3772}{404040}}{}
+\ifdefstring{\ecv@colorscheme}{violet}{\ecv@d@palette{E9DAF0}{5F3772}{404040}}{}
 \endinput
