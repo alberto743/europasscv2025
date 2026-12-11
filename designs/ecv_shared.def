@@ -22,12 +22,14 @@
     \forcsvlist{\ecv@d@cat}{#1}%
 }
 \newif\ifecv@d@firstitem
+\newif\ifecv@d@hadlines\ecv@d@hadlinesfalse
+\newif\ifecv@d@oneline% the items that follow each have a line to themselves (design 3 header)
 \newif\ifecv@d@afterentry
 \newcommand{\ecv@d@cat}[1]{\csname ecv@cat@#1\endcsname}
 \newcommand{\ecv@d@clear}[1]{\csgdef{ecv@dt@#1}{}}
 \newcommand{\ecv@d@collect}[1]{\expandafter\ifdefempty\csname ecv@dt@#1\endcsname{}{\ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\gappto\ecv@details{\ecv@sep}\fi\expandafter\gappto\expandafter\ecv@details\csname ecv@dt@#1\endcsname}}
 \newcommand{\ecv@d@item}[3]{%
-    \ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\hspace{9pt}\fi%
+    \ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\ifecv@d@oneline\global\ecv@d@hadlinestrue\par\ecv@fs{10}{18}\noindent\else\hspace{9pt}\fi\fi%
     \ecv@nobreak{\ifblank{#1}{}{\ecv@d@icon{#1}\hspace{3pt}}\textbf{#2:}\ #3}%
 }
 \renewcommand{\ecv@it@simple}[3]{\ecv@d@item{#1}{#2}{#3}}
@@ -47,7 +49,7 @@
     \ecv@entry@details%
     \gdef\ecv@details{}\global\ecv@d@firstitemtrue%
     \forcsvlist{\ecv@d@collect}{#2}%
-    \ifdefempty{\ecv@details}{}{\vspace{\ecv@d@dgap}\noindent{\ecv@small\color{ecv@d@text}\ecv@details}\par}%
+    \ifdefempty{\ecv@details}{}{\vspace{\ecv@d@dgap}\noindent{\hyphenpenalty=10000 \exhyphenpenalty=10000 \raggedright\ecv@small\color{ecv@d@text}\ecv@details\par}}%
     \endgroup%
 }
 \newcommand{\ecv@d@description}{\ifdefempty{\ecv@entry@desc}{}{\noindent{\ecv@body\color{ecv@d@text}\ecv@entry@desc}\par}}
@@ -65,5 +67,5 @@
     \ifstrequal{#1}{youtube}{\faYoutube}{%
     \ifstrequal{#1}{pinterest}{\faPinterest}{%
     \ifstrequal{#1}{tumblr}{\faTumblr}{\faLink}}}}}}}}}}}}}
-\newcommand{\ecv@d@level}[2]{\ifblank{#2}{}{{\bfseries\ecv@upper{\ecvlabel{#1}}}\ #2\hspace{6pt}\allowbreak}}
+\newcommand{\ecv@d@level}[2]{\ifblank{#2}{}{\mbox{{\bfseries\ecv@upper{\ecvlabel{#1}}}\ #2}\hspace{6pt}\allowbreak}}
 \endinput

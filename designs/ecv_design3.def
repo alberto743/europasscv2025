@@ -47,10 +47,10 @@
 \renewcommand{\ecv@header@content}{%
     \setlength{\ecv@header@contentwidth}{\dimexpr\paperwidth-26.1pt-25.2pt\relax}%
     \savebox{\ecv@headerbox}{%
-        \parbox[t]{480pt}{\RaggedRight\ecv@fs{10}{19.2}\color{ecv@d@text}%
-            \ecv@d@items{nationality,dob,gender,phone,email,social,website,address}}%
+        \parbox[t]{500pt}{\RaggedRight\ecv@fs{10}{20}\color{ecv@d@text}%
+            \ecv@d@items{nationality,dob,gender,phone,email}\ecv@d@onelinetrue\forcsvlist{\ecv@d@cat}{social,website,address}}%
     }%
-    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\ifecv@nologo-1.1pt\fi\relax}%
+    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\ifecv@nologo-1.1pt\fi\ifecv@d@hadlines-15.8pt\fi\relax}%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
@@ -65,7 +65,7 @@
 % --- sections: a blue title and a rule below
 \RenewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@d@afterentry\vspace{-9pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{30.4pt}\hrule height 0pt\nobreak\vspace{-5.4pt}\fi\global\ecv@firstentrytrue%
-    \noindent{\color{ecv@d@title}\ecv@section\bfseries\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\par\nopagebreak\vspace{-2.6pt}%
+    \noindent{\color{ecv@d@title}\ecv@section\bfseries\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{-2.6pt}%
     \noindent{\color{ecv@d@rule}\rule{\linewidth}{0.75pt}}\par\nopagebreak\vspace{4.7pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
@@ -73,6 +73,13 @@
 % --- entries
 \renewcommand{\ecv@entrygap}[2]{\par\global\ecv@d@afterentrytrue\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi\noindent}
 \newcommand{\ecv@d@date}[1]{\ifblank{#1}{}{{\color{ecv@d@date}[\ifdefempty{\ecv@entry@plain}{\,}{}#1\ifdefempty{\ecv@entry@plain}{\,}{}]}}}
+% In a work entry the editor puts the website first, a bar after it, and a dash between the other two; they are plain text
+% and may break inside.
+% the referee's phone and the website of an entry have the labels of the other phones and websites here
+\AtBeginDocument{\csletcs{ecv@label@referee-phone}{ecv@label@phone}\csletcs{ecv@label@website}{ecv@label@personal-website}}
+\newcounter{ecv@d@wc}
+\let\ecv@d@barsep\ecv@sep
+\newcommand{\ecv@d@worksep}{\stepcounter{ecv@d@wc}\ifnum\value{ecv@d@wc}=1 \expandafter\ifdefempty\csname ecv@dt@website\endcsname{\ \textrm{-}\ }{\ecv@d@barsep}\else\ \textrm{-}\ \fi}
 % work experience: employer line, details, title, dates, description. Education: title, institution and dates, details.
 \RenewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
@@ -85,7 +92,7 @@
     }{%
         \ecv@entrygap{1.8pt}{11pt}%
         \noindent{\ecv@section\color{ecv@d@title}\raisebox{-0.5pt}{\faBuilding[regular]}\ {\bfseries\itshape\color{ecv@d@grey}\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ --\ \ecv@entry@location}}\par\nopagebreak\vspace{9.3pt}%
-        \ecv@d@details{\ \textrm{-}\ }{department,business-sector,website}%
+        {\renewcommand{\ecv@keep}[1]{##1}\setcounter{ecv@d@wc}{0}\ecv@d@details{\ecv@d@worksep}{website,department,business-sector}}%
         \par\vspace{5pt}\noindent{\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\vspace{8pt}%
         \noindent\ecv@d@date{\ecv@entry@date}\par\vspace{-6pt}%
         \ecv@d@description%
@@ -130,10 +137,10 @@
 }{%
     \ifdefempty{\ecv@mtlist}{}{\par\noindent{\bfseries\ecv@fs{11}{13}\ecvlabel{mothertongue}:}\ {\ecv@fs{11}{13}\ecv@mtlistcase}\par\vspace{3pt}}%
     \ifdefempty{\ecv@langrows}{}{%
-        \par\noindent{\bfseries\ecvlabel{otherlanguages}:}\par\nopagebreak\vspace{-2pt}%
+        \ecv@needspace{92pt}\par\noindent{\bfseries\ecvlabel{otherlanguages}:}\par\nopagebreak\vspace{-2pt}%
         \ecv@langrows%
     }%
-    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{4.1pt}\noindent{\ecv@small\itshape\color{ecv@d@date}\ecvlabel{cefrlevels}}\par\fi\fi\global\ecv@d@afterentrytrue%
+    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\ifodd\ecv@langrow\vspace{4.1pt}\else\vspace{-0.3pt}\fi\noindent{\ecv@small\itshape\color{ecv@d@date}\ecvlabel{cefrlevels}}\par\fi\fi\global\ecv@d@afterentrytrue%
 }
 \newcommand{\ecv@mtlistcase}{\ecv@mtlist}
 \renewcommand{\ecvmothertongue}[1]{\ifdefempty{\ecv@mtlist}{\renewcommand{\ecv@mtlist}{#1}}{\gappto{\ecv@mtlist}{,\ #1}}}
@@ -161,7 +168,8 @@
     \ecv@skillslist\par\vspace{1pt}%
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \ /\ \ #1}}}
-\renewcommand{\ecvdrivinglicence}[1]{\par\global\ecv@d@afterentrytrue\noindent{\bfseries\ecvlabel{drivinglicence}:}~{\color{ecv@d@date}#1}\par\vspace{1pt}}
+\renewenvironment{ecvdrivinglicences}[1][]{\gdef\ecv@licenceslist{}}{\vspace{-5.1pt}}
+\renewcommand{\ecvdrivinglicence}[1]{\par\global\ecv@d@afterentrytrue\noindent{\bfseries\ecvlabel{drivinglicence}:}~{\color{ecv@d@date}#1}\par\vspace{5.1pt}}
 
 % --- the colour schemes: the colours of the frame, of the rules, of the icons and of the titles
 \newcommand{\ecv@d@palette}[4]{\definecolor{ecv@d@frame}{HTML}{#1}\definecolor{ecv@d@rule}{HTML}{#2}\definecolor{ecv@d@icon}{HTML}{#3}\definecolor{ecv@d@title}{HTML}{#4}}

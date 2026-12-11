@@ -99,7 +99,7 @@
 % --- sections
 \RenewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@d@afterskills\vspace{10.3pt}\global\ecv@d@afterskillsfalse\fi\ifecv@d@afterentry\vspace{-6.4pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{8.2pt}\fi\global\ecv@firstentrytrue%
-    \noindent{\color{ecv@d@text}\ecv@section\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\par\nopagebreak\vspace{5.4pt}%
+    \noindent{\color{ecv@d@text}\ecv@section\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{5.4pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
 
