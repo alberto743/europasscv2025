@@ -229,7 +229,7 @@
 \ifcase\ecv@design\or
     \setlength{\ecv@margin@top}{14pt}\setlength{\ecv@margin@bottom}{40pt}\setlength{\ecv@margin@left}{10mm}\setlength{\ecv@margin@right}{5mm}
 \or
-    \setlength{\ecv@margin@top}{39pt}\setlength{\ecv@margin@bottom}{40pt}\setlength{\ecv@margin@left}{198.6pt}\setlength{\ecv@margin@right}{11pt}
+    \setlength{\ecv@margin@top}{22pt}\setlength{\ecv@margin@bottom}{72pt}\setlength{\ecv@margin@left}{199.4pt}\setlength{\ecv@margin@right}{22pt}
 \or
     \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{76pt}\setlength{\ecv@margin@left}{26.1pt}\setlength{\ecv@margin@right}{25.2pt}
 \or
@@ -442,7 +442,8 @@
 % \ecvphone[kind]{type}{number}: kind is mobile, home, work or other
 \NewDocumentCommand{\ecvphone}{O{other} m m}{%
     \ecv@info@add{phone}{\ecvlabel{phone}}{#3\ifblank{#2}{}{\ (#2)}}{\ecv@it@phone{#1}{#2}{#3}}}
-\newcommand{\ecvemail}[1]{\ecv@info@add{email}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}{\ecv@it@simple{mail}{\ecv@lab{email}}{\ecvhref{mailto:#1}{#1}}}}
+\newcommand{\ecv@emailtext}[1]{#1}
+\newcommand{\ecvemail}[1]{\ecv@info@add{email}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}{\ecv@it@simple{mail}{\ecv@lab{email}}{\ecvhref{mailto:#1}{\ecv@emailtext{#1}}}}}
 \newcommand{\ecvwebsite}[1]{\ecv@info@add{website}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}{\ecv@it@simple{globe}{\ecv@lab{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}}
 \NewDocumentCommand{\ecvsocial}{O{} m m}{\ecv@info@add{social}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}{\ecv@it@simple{#1}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}}}
 \newcommand{\ecvim}[2]{\ecv@info@add{social}{#1}{#2}{\ecv@it@simple{}{#1}{#2}}}
@@ -511,9 +512,10 @@
 \newcommand{\ecv@detaillabel}[1]{\textbf{#1}}
 % \ecvdetail{key}{value}: a bold label, a colon and the value; the starred form has no colon (education and referees).
 % The label of a detail in the designs 3 and 4 may differ from design 1: ecv@label@<key>@alt
+\newcommand{\ecv@detailcolon}{:}
 \newcommand{\ecv@dlabel}[1]{\ifnum\ecv@design>2 \ifcsname ecv@label@#1@alt\endcsname\csname ecv@label@#1@alt\endcsname\else\ecvlabel{#1}\fi\else\ecvlabel{#1}\fi}
 \NewDocumentCommand{\ecvdetail}{s m m}{%
-    \IfBooleanTF{#1}{\def\ecv@colon{}}{\def\ecv@colon{:}}%
+    \IfBooleanTF{#1}{\def\ecv@colon{}}{\def\ecv@colon{\ecv@detailcolon}}%
     \csedef{ecv@dt@#2}{\unexpanded{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
     \ifdefempty{\ecv@details}{%
         \xdef\ecv@details{\unexpanded{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%

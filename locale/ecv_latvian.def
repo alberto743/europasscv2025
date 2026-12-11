@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Nozare}
 \csdef{ecv@label@cefrlevels}{Līmeņi: A1 un A2: pamatlīmenis; B1 un B2: patstāvīgs lietotājs; C1 un C2: kompetents lietotājs}
 \csdef{ecv@label@city}{Pilsēta}
+\csdef{ecv@label@contact}{Kontaktinformācija}
 \csdef{ecv@label@country}{Valsts}
 \csdef{ecv@label@credit-type}{Kredītpunktu veids}
 \csdef{ecv@label@credits}{Kredītpunktu skaits}

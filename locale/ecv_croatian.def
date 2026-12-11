@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Poduzeće ili sektor}
 \csdef{ecv@label@cefrlevels}{Razine: A1 i A2: temeljni korisnik; B1 i B2: samostalni korisnik; C1 i C2: iskusni korisnik}
 \csdef{ecv@label@city}{Mjesto}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Zemlja}
 \csdef{ecv@label@credit-type}{Vrsta bodova}
 \csdef{ecv@label@credits}{Broj bodova}

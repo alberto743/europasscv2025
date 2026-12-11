@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Verksamhetsområde eller bransch}
 \csdef{ecv@label@cefrlevels}{Nivåer: A1 och A2 – baskunskaper, B1 och B2 – medelgoda kunskaper, C1 och C2 – avancerade kunskaper}
 \csdef{ecv@label@city}{Ort}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Typ av poäng}
 \csdef{ecv@label@credits}{Antal poäng}

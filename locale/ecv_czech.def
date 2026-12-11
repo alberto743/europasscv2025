@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Odvětví nebo obor}
 \csdef{ecv@label@cefrlevels}{Úrovně: A1 a A2: uživatel základů jazyka (začátečník), B1 a B2: samostatný uživatel (mírně pokročilý), C1 a C2: zkušený uživatel (pokročilý)}
 \csdef{ecv@label@city}{Město}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Země}
 \csdef{ecv@label@credit-type}{Typ kreditů}
 \csdef{ecv@label@credits}{Počet kreditů}

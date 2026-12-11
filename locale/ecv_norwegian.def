@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Virksomhet eller sektor}
 \csdef{ecv@label@cefrlevels}{Nivå: A1 og A2: Basisbruker; B1 og B2: Selvstendig bruker; C1 og C2: Avansert bruker}
 \csdef{ecv@label@city}{Sted}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Type kreditter}
 \csdef{ecv@label@credits}{Antall kreditter}

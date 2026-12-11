@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Starfsemi eða bransi}
 \csdef{ecv@label@cefrlevels}{Færnistig: A1 og A2: Grunnnotandi; B1 og B2: Sjálfstæður notandi; C1 og C2: Fær notandi}
 \csdef{ecv@label@city}{Sveitarfélag}
+\csdef{ecv@label@contact}{Upplýsingar um tengilið}
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Tegund námseininga}
 \csdef{ecv@label@credits}{Fjöldi námseininga}

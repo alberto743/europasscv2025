@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Bedrijfsactiviteit of sector}
 \csdef{ecv@label@cefrlevels}{Niveaus: A1 en A2: Basisgebruiker B1 en B2: Onafhankelijke gebruiker C1 en C2: Vaardig gebruiker}
 \csdef{ecv@label@city}{Gemeente}
+\csdef{ecv@label@contact}{Contact}
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Soort studiepunten}
 \csdef{ecv@label@credits}{Aantal studiepunten}

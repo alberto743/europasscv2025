@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Entreprise ou secteur}
 \csdef{ecv@label@cefrlevels}{Niveaux: A1 et A2: utilisateur de base; B1 et B2: utilisateur indépendant; C1 et C2: utilisateur expérimenté}
 \csdef{ecv@label@city}{Localité}
+\csdef{ecv@label@contact}{Contact}
 \csdef{ecv@label@country}{Pays}
 \csdef{ecv@label@credit-type}{Type de crédits}
 \csdef{ecv@label@credits}{Nombre de crédits}

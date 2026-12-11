@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Gnó nó earnáil}
 \csdef{ecv@label@cefrlevels}{Leibhéil: A1 agus A2: Bunúsáideoir; B1 agus B2: Úsáideoir neamhspleách; C1 agus C2: Úsáideoir cumasach}
 \csdef{ecv@label@city}{Cathair}
+\csdef{ecv@label@contact}{Teagmháil}
 \csdef{ecv@label@country}{Tír}
 \csdef{ecv@label@credit-type}{Cineál creidiúintí}
 \csdef{ecv@label@credits}{Líon na gcreidiúintí}

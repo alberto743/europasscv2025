@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Negozju jew settur}
 \csdef{ecv@label@cefrlevels}{Livelli: A1 u A2: Utent bażiku; B1 u B2: Utent indipendenti; C1 u C2: Utent profiċjenti}
 \csdef{ecv@label@city}{Belt}
+\csdef{ecv@label@contact}{Kuntatt}
 \csdef{ecv@label@country}{Pajjiż}
 \csdef{ecv@label@credit-type}{Tip ta’ krediti}
 \csdef{ecv@label@credits}{Numru ta’ krediti}

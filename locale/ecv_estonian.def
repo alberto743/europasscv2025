@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Ettevõtte tüüp või tegevusvaldkond}
 \csdef{ecv@label@cefrlevels}{Tasemed: A1 ja A2: algtasemel keelekasutaja; B1 ja B2: iseseisev keelekasutaja; C1 ja C2: vilunud keelekasutaja}
 \csdef{ecv@label@city}{Linn}
+\csdef{ecv@label@contact}{Kontaktandmed}
 \csdef{ecv@label@country}{Riik}
 \csdef{ecv@label@credit-type}{Ainepunktide liik}
 \csdef{ecv@label@credits}{Ainepunktide arv}

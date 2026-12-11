@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Toimiala}
 \csdef{ecv@label@cefrlevels}{Tasot: A1 ja A2: Perustason kielitaito B1 ja B2: Itsenäisen kielenkäyttäjän kielitaito C1 ja C2: Taitavan kielenkäyttäjän kielitaito}
 \csdef{ecv@label@city}{Paikkakunta}
+\csdef{ecv@label@contact}{Yhteystiedot}
 \csdef{ecv@label@country}{Maa}
 \csdef{ecv@label@credit-type}{Opintopisteiden tyyppi}
 \csdef{ecv@label@credits}{Opintopisteiden määrä}

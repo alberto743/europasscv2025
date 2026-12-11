@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Tätigkeitsbereich oder Branche}
 \csdef{ecv@label@cefrlevels}{Stufen: A1 und A2: Elementar; B1 und B2: Selbstständig; C1 und C2: Kompetent}
 \csdef{ecv@label@city}{Ort}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Art der Credits}
 \csdef{ecv@label@credits}{Anzahl der Credits}

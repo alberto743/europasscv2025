@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Sektor działalności}
 \csdef{ecv@label@cefrlevels}{Poziomy: A1 i A2: poziom podstawowy; B1 i B2: poziom samodzielności; C1 i C2: poziom biegłości}
 \csdef{ecv@label@city}{Miejscowość}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Kraj}
 \csdef{ecv@label@credit-type}{Rodzaj punktów zaliczeniowych}
 \csdef{ecv@label@credits}{Liczba punktów zaliczeniowych}

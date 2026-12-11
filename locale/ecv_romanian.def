@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Întreprindere sau sector de activitate}
 \csdef{ecv@label@cefrlevels}{Niveluri: A1 și A2 Utilizator de bază B1 și B2 Utilizator independent C1 și C2 Utilizator experimentat}
 \csdef{ecv@label@city}{Localitatea}
+\csdef{ecv@label@contact}{Contact}
 \csdef{ecv@label@country}{Țara}
 \csdef{ecv@label@credit-type}{Tip de credite}
 \csdef{ecv@label@credits}{Număr de credite}

@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Področje/panoga}
 \csdef{ecv@label@cefrlevels}{Stopnje: A1 in A2: osnovni uporabnik B1 in B2: samostojni uporabnik C1 in C2: usposobljeni uporabnik}
 \csdef{ecv@label@city}{Kraj}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Država}
 \csdef{ecv@label@credit-type}{Vrsta kreditnih točk}
 \csdef{ecv@label@credits}{Število kreditnih točk}

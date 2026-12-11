@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Erhverv eller sektor}
 \csdef{ecv@label@cefrlevels}{Niveauer: A1 og A2: Almindelig bruger B1 og B2: Selvstændig bruger C1 og C2: Kvalificeret bruger}
 \csdef{ecv@label@city}{By}
+\csdef{ecv@label@contact}{Kontakt}
 \csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Merittype}
 \csdef{ecv@label@credits}{Antal point}

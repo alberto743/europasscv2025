@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Сфера на дейност или сектор}
 \csdef{ecv@label@cefrlevels}{Нива: A1 и A2: Основно ниво на владеене; B1 и B2: Самостоятелно ниво на владеене; C1 и C2: Свободно ниво на владеене}
 \csdef{ecv@label@city}{Град}
+\csdef{ecv@label@contact}{За контакти}
 \csdef{ecv@label@country}{Държава}
 \csdef{ecv@label@credit-type}{Вид учебни кредити}
 \csdef{ecv@label@credits}{Брой кредити}

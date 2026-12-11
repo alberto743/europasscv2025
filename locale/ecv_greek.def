@@ -260,6 +260,7 @@
 \csdef{ecv@label@business-sector}{Βιομηχανικός κλάδος ή τομέας}
 \csdef{ecv@label@cefrlevels}{Επίπεδα: A1 και A2: Βασικός χρήστης· B1 και B2: Ανεξάρτητος χρήστης· C1 και C2: Έμπειρος χρήστης}
 \csdef{ecv@label@city}{Πόλη}
+\csdef{ecv@label@contact}{Επικοινωνία}
 \csdef{ecv@label@country}{Χώρα}
 \csdef{ecv@label@credit-type}{Είδος διδακτικών μονάδων}
 \csdef{ecv@label@credits}{Αριθμός διδακτικών μονάδων}
