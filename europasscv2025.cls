@@ -477,7 +477,7 @@
 % Every other kind of entry: the date and place above, the title below, then the description and the details.
 \NewDocumentCommand{\ecvitem}{m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
-    \ecv@entrygap{0pt}{11.2pt}%
+    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{\ecv@entrygap{0pt}{6.6pt}}{\ecv@entrygap{0pt}{11.2pt}}}{\ecv@entrygap{0pt}{11.2pt}}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\MakeUppercase{\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
     {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
     \nopagebreak\vspace{2.7pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak%
@@ -529,7 +529,7 @@
     }%
     \ifdefempty{\ecv@langrows}{}{%
         \par\vspace{6.9pt}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
-        \arrayrulecolor{ecv@color@tablesep}\renewcommand{\arraystretch}{2.025}\setlength{\tabcolsep}{1pt}%
+        \arrayrulecolor{ecv@color@tablesep}\renewcommand{\arraystretch}{2.0}\setlength{\tabcolsep}{1pt}%
         \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}X}@{}}%
             & \multicolumn{2}{c}{\textbf{\MakeUppercase{\ecvlabel{understanding}}}} & \multicolumn{2}{c}{\textbf{\MakeUppercase{\ecvlabel{speaking}}}} & \textbf{\MakeUppercase{\ecvlabel{writing}}} \\[-9pt]
             \arrayrulecolor{ecv@color@tablesep!30}%
