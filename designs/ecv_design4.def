@@ -54,7 +54,7 @@
 \renewcommand{\ecv@header@content}{%
     \savebox{\ecv@headerbox}{%
         \parbox[t]{538.6pt}{\RaggedRight\ecv@fs{10}{19.95}\color{ecv@d@text}\setlength{\parskip}{0pt}%
-            \ecv@d@items{address}\par\ecv@d@items{email,phone,website,social}\par\ecv@d@items{dob,gender,nationality}}%
+            \ecv@d@items{address}\par\ecv@d@items{email,phone,website,social}\par\ecv@d@items{gender,dob,nationality}}%
     }%
     \setlength{\ecv@header@height}{\dimexpr 89.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%

@@ -76,10 +76,10 @@
     \savebox{\ecv@headerbox}{\parbox[t]{151.5pt}{\hyphenpenalty=10000 \RaggedRight\ecv@fs{10}{15}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}\vspace{-7.5pt}%
         \ecv@d@sidecat{address,email,phone,website,social}}}%
     \savebox{\ecv@birthbox}{\parbox[t]{175pt}{\ecv@fs{10}{19.5}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}%
-        \def\ecv@it@simple##1##2##3{\ecv@d@birth{##1}{##2}{##3}}\ecv@d@sidecat{dob,gender,nationality}}}%
+        \def\ecv@it@simple##1##2##3{\ecv@d@birth{##1}{##2}{##3}}\ecv@d@sidecat{dob,nationality,gender}}}%
     \count@=0\relax
     \ifdefempty{\ecv@cat@dob}{}{\advance\count@ by 1\relax}\ifdefempty{\ecv@cat@gender}{}{\advance\count@ by 1\relax}\ifdefempty{\ecv@cat@nationality}{}{\advance\count@ by 1\relax}%
-    \edef\ecv@d@up{\the\dimexpr 23.2pt*\numexpr 2-\count@\relax\relax}%
+    \edef\ecv@d@up{\ifnum\count@=0 46.4pt\else\the\dimexpr 39pt-19.5pt*\count@\relax\fi}%
     \setlength{\ecv@header@height}{\dimexpr 64.8pt-\ecv@margin@top-\topskip+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
     \noindent\vspace*{\ecv@header@height}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
