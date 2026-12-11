@@ -125,8 +125,8 @@
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
     \IfBooleanTF{#1}{%
-        \ecv@d@gap{-0.1pt}{1.1pt}\ecv@d@indent\ecv@d@begin{-19.8pt+3.4pt}%
-        {\ecv@fs{11}{13}\bfseries\color{ecv@d@datec}\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ {\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@entry@location}}\par\vspace{7.9pt}%
+        \ecv@d@gap{\ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{3.1pt}{-0.1pt}}{-0.1pt}}{\ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{4.3pt}{1.1pt}}{1.1pt}}\ecv@d@indent\ecv@d@begin{\ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{3.4pt}{-19.8pt+3.4pt}}{-19.8pt+3.4pt}}%
+        \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@fs{11}{13}\bfseries\color{ecv@d@datec}\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ {\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@entry@location}}\par\vspace{7.9pt}}}{{\ecv@fs{11}{13}\bfseries\color{ecv@d@datec}\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ {\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@entry@location}}\par\vspace{7.9pt}}%
         \noindent{\ecv@fs{12}{14}\bfseries\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ {\ecv@fs{12}{14}\ecv@entry@org}}\par\vspace{5.9pt}%
         \def\ecv@d@dgap{0pt}\ecv@d@details{}{final-grade,eqf-level,credit-type,credits,thesis,field-of-study,website}%
         \ecv@d@description\ecv@entry@showlink\ecv@d@dedent\ecv@d@end{0pt}%
