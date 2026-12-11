@@ -56,7 +56,7 @@
         \parbox[t]{538.6pt}{\RaggedRight\ecv@fs{10}{19.95}\color{ecv@d@text}\setlength{\parskip}{0pt}%
             \ecv@d@items{address}\par\ecv@d@items{email,phone,website,social}\par\ecv@d@items{gender,dob,nationality}}%
     }%
-    \setlength{\ecv@header@height}{\dimexpr 89.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
+    \setlength{\ecv@header@height}{\dimexpr 89.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\ifecv@nologo-2.1pt\fi\relax}%
     \ifdim\ht\ecv@headerbox=0pt\ifdim\dp\ecv@headerbox=0pt\addtolength{\ecv@header@height}{9.9pt}\fi\fi%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%

@@ -50,7 +50,7 @@
         \parbox[t]{480pt}{\RaggedRight\ecv@fs{10}{19.2}\color{ecv@d@text}%
             \ecv@d@items{nationality,dob,gender,phone,email,social,website,address}}%
     }%
-    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
+    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\ifecv@nologo-1.1pt\fi\relax}%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
