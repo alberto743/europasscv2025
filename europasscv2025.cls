@@ -259,7 +259,7 @@
     \fancyfoot[C]{%
         \begin{tikzpicture}[remember picture,overlay]%
             \ifecv@nototpages\else%
-                \node[anchor=base east,inner sep=0pt,text=ecv@color@dot] at ([xshift=-29.4pt,yshift=15.8pt]current page.south east)%
+                \node[anchor=base east,inner sep=0pt,text=ecv@color@dot] at ([xshift=-14.2pt,yshift=15.8pt]current page.south east)%
                     {\ecv@fs{8}{10}\thepage\,/\,\pageref*{LastPage}};%
             \fi%
             \ifecv@logoall%
@@ -415,11 +415,13 @@
 % ============================================================
 % \ecvdetail{label key}{value}: "Label: value" items of an entry, in 9 pt, with a separator between them.
 \newcommand{\ecv@details}{}
-\newcommand{\ecvdetail}[2]{%
+% \ecvdetail{key}{value}: a bold label, a colon and the value; the starred form has no colon (education and referees).
+\NewDocumentCommand{\ecvdetail}{s m m}{%
+    \IfBooleanTF{#1}{\def\ecv@colon{}}{\def\ecv@colon{:}}%
     \ifdefempty{\ecv@details}{%
-        \gdef\ecv@details{\textbf{\ecvlabel{#1}:}~#2}%
+        \xdef\ecv@details{\unexpanded{\textbf{\ecvlabel{#2}\ecv@colon}~#3}}%
     }{%
-        \xappto\ecv@details{\unexpanded{\ecv@sep\textbf{\ecvlabel{#1}:}~#2}}%
+        \xappto\ecv@details{\unexpanded{\ecv@sep\textbf{\ecvlabel{#2}\ecv@colon}~#3}}%
     }%
 }
 \pgfkeys{
@@ -442,13 +444,14 @@
 \newcommand{\ecv@detailsgap}{5.1pt}
 \newcommand{\ecv@detailsrule}{}
 \newcommand{\ecv@descgap}{11.6pt}
+\newcommand{\ecv@nodetailsgap}{6.3pt}
 % the parts of an entry after its title: details, description and link, in the order the editor uses
 \newcommand{\ecv@entry@showdetails}{%
     \gdef\ecv@details{}\ecv@entry@details%
     \ifdefempty{\ecv@details}{}{\par\vspace{\ecv@detailsgap}\noindent\ecv@detailsrule{\ecv@small\ecv@details}\par}%
 }
 \newcommand{\ecv@entry@showdesc}{%
-    \ifdefempty{\ecv@entry@desc}{}{\par\vspace{0.3pt}\noindent{\ecv@body\color{ecv@color@text}\ecv@entry@desc}\par\vspace{\ecv@descgap}}%
+    \ifdefempty{\ecv@entry@desc}{}{\par\vspace{0.3pt}\ifdefempty{\ecv@entry@details}{\vspace{\ecv@nodetailsgap}}{}\noindent{\ecv@body\color{ecv@color@text}\ecv@entry@desc}\par\vspace{\ecv@descgap}}%
 }
 \newcommand{\ecv@entry@shownote}{%
     \gdef\ecv@details{}\ecv@entry@note%
@@ -460,7 +463,7 @@
 % Work experience (no star) and education (star): the title in capitals, the rest after it.
 \NewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
-    \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{2.5pt}{5.6pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
+    \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{1.8pt}{6.5pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
     \IfBooleanTF{#1}{%
         \ifdefempty{\ecv@entry@date}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.9pt}}%
         {\color{ecv@color@highlight}\ecv@section\textbf{\MakeUppercase{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@entry@org}}\par%
@@ -469,7 +472,7 @@
         {\color{ecv@color@highlight}\textbf{\MakeUppercase{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \MakeUppercase{\ecv@entry@org}}}%
         {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par%
     }%
-    \ecv@entry@showdetails\ecv@entry@showdesc\ecv@entry@showlink\IfBooleanT{#1}{\par\vspace{6.2pt}}%
+    \ecv@entry@showdetails\ecv@entry@showdesc\ecv@entry@showlink\IfBooleanT{#1}{\par\vspace{6.2pt}\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@link}{\vspace{-8.1pt}}{}}{}}{}}%
 }
 % Every other kind of entry: the date and place above, the title below, then the description and the details.
 \NewDocumentCommand{\ecvitem}{m}{%
@@ -478,7 +481,7 @@
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\MakeUppercase{\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
     {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
     \nopagebreak\vspace{2.7pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak%
-    \renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
+    \renewcommand{\ecv@nodetailsgap}{0pt}\renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
     \ecv@entry@showdesc\ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{4pt}%
     \ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\vspace{-9.7pt}}{}}{}}{}}{}%
     \renewcommand{\ecv@descgap}{11.6pt}%
@@ -494,9 +497,9 @@
 
 \newcommand{\ecvmothertongue}[1]{%
     \ifdefempty{\ecv@mtlist}{%
-        \renewcommand{\ecv@mtlist}{#1}%
+        \renewcommand{\ecv@mtlist}{\MakeUppercase{#1}}%
     }{%
-        \gappto{\ecv@mtlist}{\ecv@sep#1}%
+        \gappto{\ecv@mtlist}{\ecv@sep\MakeUppercase{#1}}%
     }%
 }
 
@@ -522,7 +525,7 @@
     \ecv@cefrlevelsfalse\global\ecv@langrow=0\relax%
 }{%
     \ifdefempty{\ecv@mtlist}{}{%
-        \par\vspace{3pt}\noindent\color{ecv@color@black}\ecvlabel{mothertongue}:\ \ {\ecv@heavy\MakeUppercase{\ecv@mtlist}}\par%
+        \par\vspace{3pt}\noindent\color{ecv@color@black}\ecvlabel{mothertongue}:\ \ {\ecv@heavy\ecv@mtlist}\par%
     }%
     \ifdefempty{\ecv@langrows}{}{%
         \par\vspace{6.9pt}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
