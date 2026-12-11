@@ -68,6 +68,10 @@ LABELS = {
     "email@alt": [f"{C}personal-information.email"], "phone@alt": [f"{C}personal-information.phone"],
     "referee-email": [f"{C}recommendation.email"], "referee-phone": [f"{C}recommendation.phone"],
     "page": [f"{T1}footer.page"],
+    "licence-motorbikes": ["compact-cv-editor.templates.legacy-four.driving-licence.motorbikes"],
+    "licence-cars": ["compact-cv-editor.templates.legacy-four.driving-licence.cars"],
+    "licence-trucks": ["compact-cv-editor.templates.legacy-four.driving-licence.trucks"],
+    "licence-others": ["compact-cv-editor.templates.legacy-four.driving-licence.others"],
 }
 for m in ["blended", "hybrid", "online", "presential", "projectBased", "researchLabBased", "workBased"]:
     LABELS[f"learning-{m.lower()}"] = [f"{T1}certifications.learningMode.{m}"]

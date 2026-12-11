@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Prosjektbasert}
 \csdef{ecv@label@learning-researchlabbased}{Forskningslaboratoriebasert}
 \csdef{ecv@label@learning-workbased}{Arbeidsbasert}
+\csdef{ecv@label@licence-cars}{Personbil}
+\csdef{ecv@label@licence-motorbikes}{Motorsykkel}
+\csdef{ecv@label@licence-others}{Annet}
+\csdef{ecv@label@licence-trucks}{Lastebil}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Lenker}
 \csdef{ecv@label@link}{Lenke}

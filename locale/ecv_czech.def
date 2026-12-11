@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{V rámci realizace projektu}
 \csdef{ecv@label@learning-researchlabbased}{V rámci (laboratorního) výzkumu}
 \csdef{ecv@label@learning-workbased}{Učení se prací}
+\csdef{ecv@label@licence-cars}{Osobní automobil}
+\csdef{ecv@label@licence-motorbikes}{Motocykl}
+\csdef{ecv@label@licence-others}{Ostatní}
+\csdef{ecv@label@licence-trucks}{Nákladní vozidla}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Odkazy}
 \csdef{ecv@label@link}{Odkaz}

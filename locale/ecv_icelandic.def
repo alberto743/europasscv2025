@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Verkefnabundið}
 \csdef{ecv@label@learning-researchlabbased}{Rannsóknarstofubundið}
 \csdef{ecv@label@learning-workbased}{Vinnubundið}
+\csdef{ecv@label@licence-cars}{Bílar}
+\csdef{ecv@label@licence-motorbikes}{Vélhjól}
+\csdef{ecv@label@licence-others}{Önnur ökutæki}
+\csdef{ecv@label@licence-trucks}{Flutningabílar}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Krækjur}
 \csdef{ecv@label@link}{Hlekkur}

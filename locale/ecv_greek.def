@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Με βάση συγκεκριμένο έργο}
 \csdef{ecv@label@learning-researchlabbased}{Με βάση έρευνα στο εργαστήριο}
 \csdef{ecv@label@learning-workbased}{Με βάση την εργασία}
+\csdef{ecv@label@licence-cars}{Αυτοκίνητα}
+\csdef{ecv@label@licence-motorbikes}{Μοτοσικλέτες}
+\csdef{ecv@label@licence-others}{Άλλο}
+\csdef{ecv@label@licence-trucks}{Φορτηγά}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Σύνδεσμοι}
 \csdef{ecv@label@link}{Σύνδεσμος}

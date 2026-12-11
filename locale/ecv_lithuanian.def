@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Project Based}
 \csdef{ecv@label@learning-researchlabbased}{Dirbant tyrimų laboratorijoje}
 \csdef{ecv@label@learning-workbased}{Dirbant}
+\csdef{ecv@label@licence-cars}{Lengvieji automobiliai}
+\csdef{ecv@label@licence-motorbikes}{Motociklai}
+\csdef{ecv@label@licence-others}{Kita}
+\csdef{ecv@label@licence-trucks}{Sunkvežimiai}
 \csdef{ecv@label@linkedin}{"LinkedIn"}
 \csdef{ecv@label@links}{Nuorodos}
 \csdef{ecv@label@link}{Nuoroda}

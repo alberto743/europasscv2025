@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Na podlagi projektov}
 \csdef{ecv@label@learning-researchlabbased}{Na podlagi raziskav/laboratorijskih preskusov}
 \csdef{ecv@label@learning-workbased}{Na podlagi dela}
+\csdef{ecv@label@licence-cars}{Avtomobili}
+\csdef{ecv@label@licence-motorbikes}{Motorna kolesa}
+\csdef{ecv@label@licence-others}{Drugo}
+\csdef{ecv@label@licence-trucks}{Tovornjaki}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Povezave}
 \csdef{ecv@label@link}{Povezava}

@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Uz projektu balstītas}
 \csdef{ecv@label@learning-researchlabbased}{Balstītas uz pētniecību laboratorijā}
 \csdef{ecv@label@learning-workbased}{Darbā balstīts}
+\csdef{ecv@label@licence-cars}{Automašīnas}
+\csdef{ecv@label@licence-motorbikes}{Motocikli}
+\csdef{ecv@label@licence-others}{Citi}
+\csdef{ecv@label@licence-trucks}{Kravas automobiļi}
 \csdef{ecv@label@linkedin}{"LinkedIn"}
 \csdef{ecv@label@links}{Saites}
 \csdef{ecv@label@link}{Saite}

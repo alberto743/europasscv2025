@@ -20,6 +20,8 @@
 \definecolor{ecv@d@sideicon}{HTML}{214493}
 \colorlet{ecv@d@sidelink}{ecv@color@link}
 \newcommand{\ecv@d@sidew}{198.6pt}
+\definecolor{ecv@d@langrule}{HTML}{E1E1E1}
+\newcommand{\ecv@d@langrulew}{0.5pt}
 \definecolor{ecv@d@pagenum}{HTML}{8A8A8A}
 \definecolor{ecv@d@sep}{HTML}{C8C8C8}
 \newlength{\ecv@d@shift}\setlength{\ecv@d@shift}{161.7pt}
@@ -108,9 +110,21 @@
 \newif\ifecv@d@afterskills
 \newcommand{\ecv@d@gap}[2]{\par\global\ecv@d@afterskillsfalse\global\ecv@d@afterentrytrue\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi}
 % \ecv@d@begin{dot depth}: marks the start of an entry, \ecv@d@end draws the line and the dot
-\newcommand{\ecv@d@begin}[1]{\stepcounter{ecv@d@n}\gdef\ecv@d@dot{#1}\tikz[remember picture,overlay]\coordinate(ecvs\theecv@d@n);}
-\newcommand{\ecv@d@end}[1]{\par\vspace{#1}\tikz[remember picture,overlay]{\coordinate(ecve);\draw(ecvs\theecv@d@n|-ecve)++(-17pt,0)coordinate(ecvb);\draw[ecv@d@icon,line width=1.1pt]([xshift=-17pt,yshift=9pt]ecvs\theecv@d@n)--(ecvb);\fill[ecv@d@icon]([xshift=-17pt,yshift=\ecv@d@dot]ecvs\theecv@d@n)circle(3.4pt);}}
-\newcommand{\ecv@d@indent}{\begin{list}{}{\setlength\leftmargin{18.5pt}\setlength\topsep{0pt}\setlength\parsep{0pt}\setlength\itemsep{0pt}\setlength\partopsep{0pt}\setlength\listparindent{0pt}}\item[]}
+% an entry stays on one page when it can: the space between its paragraphs is no good place to break
+\let\ecv@d@origvspace\vspace
+\newcommand{\ecv@d@glue}[1]{\par\nobreak\vskip#1\relax}
+\newcommand{\ecv@d@begin}[1]{\stepcounter{ecv@d@n}\gdef\ecv@d@dot{#1}\interlinepenalty=9000 \let\vspace\ecv@d@glue\tikz[remember picture,overlay]\coordinate(ecvs\theecv@d@n);}
+\usetikzlibrary{calc}
+\newif\ifecv@d@split
+% the line of the timeline, from the dot to the end of the entry; an entry that goes on on the next page is drawn there from the top
+\newcommand{\ecv@d@end}[1]{\par\vspace{#1}\tikz[remember picture,overlay]{\coordinate(ecve);%
+    \path let \p1=(ecvs\theecv@d@n), \p2=(ecve) in \pgfextra{\ifdim\y1<\y2 \global\ecv@d@splittrue\else\global\ecv@d@splitfalse\fi};%
+    \ifecv@d@split%
+        \draw[ecv@d@icon,line width=1.1pt]([xshift=-17pt,yshift=-26pt]ecvs\theecv@d@n|-current page.north)--([xshift=-17pt]ecvs\theecv@d@n|-ecve);%
+    \else%
+        \draw(ecvs\theecv@d@n|-ecve)++(-17pt,0)coordinate(ecvb);\draw[ecv@d@icon,line width=1.1pt]([xshift=-17pt,yshift=9pt]ecvs\theecv@d@n)--(ecvb);\fill[ecv@d@icon]([xshift=-17pt,yshift=\ecv@d@dot]ecvs\theecv@d@n)circle(3.4pt);%
+    \fi}}
+\newcommand{\ecv@d@indent}{\begin{list}{}{\@beginparpenalty=10000 \@itempenalty=10000 \setlength\leftmargin{18.5pt}\setlength\topsep{0pt}\setlength\parsep{0pt}\setlength\itemsep{0pt}\setlength\partopsep{0pt}\setlength\listparindent{0pt}}\item[]}
 \newcommand{\ecv@d@dedent}{\par\end{list}}
 \newcommand{\ecv@d@sepbar}{\nobreak\ \textcolor{ecv@d@sep}{\textbar}\ }
 \renewcommand{\ecv@d@details}[2]{%
@@ -135,7 +149,7 @@
         \def\ecv@d@dgap{0pt}\ecv@d@details{}{final-grade,eqf-level,credit-type,credits,thesis,field-of-study,website}%
         \ecv@d@description\ecv@entry@showlink\ecv@d@dedent\ecv@d@end{0pt}%
     }{%
-        \ecv@d@gap{1.9pt}{-0.2pt}\ecv@d@indent\ecv@d@begin{3.4pt}%
+        \ecv@d@gap{1.9pt}{-0.2pt}\ecv@d@indent\ecv@d@begin{3.4pt}\let\vspace\ecv@d@origvspace\interlinepenalty=0 %
         {\bfseries\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ {\ecv@fs{9}{11}\ecv@entry@location}}\par\vspace{4.6pt}%
         \ecv@d@details{}{business-sector,department,website}\vspace{7.2pt}%
         \noindent{\bfseries\ecv@entry@title}\par\vspace{2.8pt}\noindent{\color{ecv@d@datec}\ecv@entry@date}\par\vspace{-11.9pt}%
@@ -181,7 +195,7 @@
     \ecv@d@addcell{listening}{#2}\ecv@d@addcell{spokenproduction}{#4}\ecv@d@addcell{reading}{#3}\ecv@d@addcell{spokeninteraction}{#5}\ecv@d@addcell{writing}{#6}%
     \begingroup\renewcommand{\arraystretch}{1.3}\noindent\hspace*{7.5pt}%
     \begin{tabular}{@{}p{181.4pt}@{}p{181.4pt}@{}}\ecv@d@cells\end{tabular}\endgroup\par\vspace{3pt}%
-    \noindent{\color{ecv@d@sep}\rule{\linewidth}{0.4pt}}\par\vspace{9pt}%
+    \noindent{\color{ecv@d@langrule}\rule{\linewidth}{\ecv@d@langrulew}}\par\vspace{9pt}%
 }
 
 % --- skills and driving licences
@@ -198,7 +212,7 @@
 % --- the colour schemes: dark ones fill the side column with the colour and write in white; the light ones tint it
 \newcommand{\ecv@d@palette}[4]{%
     \definecolor{ecv@d@side}{HTML}{#1}\definecolor{ecv@d@sideedge}{HTML}{#1}\definecolor{ecv@d@icon}{HTML}{#2}\definecolor{ecv@d@sideicon}{HTML}{#2}%
-    \definecolor{ecv@d@datec}{HTML}{565656}\definecolor{ecv@d@sidetext}{HTML}{#3}\colorlet{ecv@d@sidelink}{ecv@d@sidetext}\renewcommand{\ecv@d@sidew}{190.5pt}%
+    \definecolor{ecv@d@datec}{HTML}{565656}\definecolor{ecv@d@sidetext}{HTML}{#3}\colorlet{ecv@d@sidelink}{ecv@d@sidetext}\renewcommand{\ecv@d@sidew}{190.5pt}\definecolor{ecv@d@langrule}{HTML}{#2}\renewcommand{\ecv@d@langrulew}{0.75pt}%
     \definecolor{ecv@d@sideicon}{HTML}{#4}}
 \ifdefstring{\ecv@colorscheme}{darkblue}{\ecv@d@palette{004B80}{004B80}{FFFFFF}{FFFFFF}}{}
 \ifdefstring{\ecv@colorscheme}{blue}{\ecv@d@palette{F5F9FC}{004B80}{565656}{004B80}}{}

@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Projektalapú}
 \csdef{ecv@label@learning-researchlabbased}{Kutatáson/laboratóriumi munkán alapuló}
 \csdef{ecv@label@learning-workbased}{Munkaalapú}
+\csdef{ecv@label@licence-cars}{Személygépkocsi}
+\csdef{ecv@label@licence-motorbikes}{Motorkerékpár}
+\csdef{ecv@label@licence-others}{Egyéb}
+\csdef{ecv@label@licence-trucks}{Teherautó}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Linkek}
 \csdef{ecv@label@link}{Link}

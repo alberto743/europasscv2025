@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Pe bază de proiect}
 \csdef{ecv@label@learning-researchlabbased}{Pe bază de cercetare de laborator}
 \csdef{ecv@label@learning-workbased}{Bazat pe muncă}
+\csdef{ecv@label@licence-cars}{Autoturism}
+\csdef{ecv@label@licence-motorbikes}{Motocicletă}
+\csdef{ecv@label@licence-others}{Altă variantă}
+\csdef{ecv@label@licence-trucks}{Camion}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Linkuri}
 \csdef{ecv@label@link}{Link}

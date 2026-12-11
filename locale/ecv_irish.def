@@ -291,6 +291,10 @@
 \csdef{ecv@label@learning-projectbased}{Bunaithe ar thionscal}
 \csdef{ecv@label@learning-researchlabbased}{Bunaithe ar thaighde nó ar obair shaotharlainne}
 \csdef{ecv@label@learning-workbased}{Obairbhunaithe}
+\csdef{ecv@label@licence-cars}{Gluaisteáin}
+\csdef{ecv@label@licence-motorbikes}{Gluaisrothair}
+\csdef{ecv@label@licence-others}{Eile}
+\csdef{ecv@label@licence-trucks}{Trucailí}
 \csdef{ecv@label@linkedin}{LinkedIn}
 \csdef{ecv@label@links}{Naisc}
 \csdef{ecv@label@link}{Nasc}

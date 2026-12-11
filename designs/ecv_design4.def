@@ -57,6 +57,7 @@
             \ecv@d@items{address}\par\ecv@d@items{email,phone,website,social}\par\ecv@d@items{gender,dob,nationality}}%
     }%
     \setlength{\ecv@header@height}{\dimexpr 89.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
+    \ifdim\ht\ecv@headerbox=0pt\ifdim\dp\ecv@headerbox=0pt\addtolength{\ecv@header@height}{9.9pt}\fi\fi%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
@@ -160,7 +161,13 @@
     {\color{ecv@d@para}\ecv@skillslist}\par%
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \textcolor{ecv@d@para}{\textbar}\ #1}}}
-\renewcommand{\ecvdrivinglicence}[1]{\ecv@entrygap{-6.2pt}{4pt}\global\ecv@d@afterentrytrue\noindent\makebox[97pt][l]{\bfseries\ecvlabel{drivinglicence}:}{\color{ecv@d@date}#1}\par}
+% the licences are grouped by the kind of vehicle, as the web editor does: motorbikes, cars, trucks, the others
+\newcommand{\ecv@d@licenceclass}[1]{%
+    \ifcsname ecv@lc@#1\endcsname\csname ecv@lc@#1\endcsname\else others\fi}
+\csdef{ecv@lc@AM}{motorbikes}\csdef{ecv@lc@A1}{motorbikes}\csdef{ecv@lc@A2}{motorbikes}\csdef{ecv@lc@A}{motorbikes}
+\csdef{ecv@lc@B1}{cars}\csdef{ecv@lc@B}{cars}\csdef{ecv@lc@BE}{cars}
+\csdef{ecv@lc@C1}{trucks}\csdef{ecv@lc@C1E}{trucks}\csdef{ecv@lc@C}{trucks}\csdef{ecv@lc@CE}{trucks}
+\renewcommand{\ecvdrivinglicence}[1]{\ecv@entrygap{-6.2pt}{-0.5pt}\global\ecv@d@afterentrytrue\noindent\makebox[97pt][l]{\bfseries\ecvlabel{licence-\ecv@d@licenceclass{#1}}:}{\color{ecv@d@date}#1}\par}
 
 % --- the colour schemes: the colours of the rules, of the icons, of the titles and of the name
 \newcommand{\ecv@d@palette}[3]{\definecolor{ecv@d@rule}{HTML}{#1}\definecolor{ecv@d@icon}{HTML}{#2}\definecolor{ecv@d@title}{HTML}{#3}\definecolor{ecv@d@name}{HTML}{404040}}
