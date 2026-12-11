@@ -249,7 +249,7 @@
     \IfFileExists{europass-logo-purple.png}{%
         \includegraphics[width=158.7pt,trim=261bp 410bp 262bp 402bp,clip]{europass-logo-purple.png}%
     }{%
-        \includegraphics[width=158.7pt]{europass_logo.pdf}%
+        \IfFileExists{europass_logo.pdf}{\includegraphics[width=158.7pt]{europass_logo.pdf}}{}%
     }%
 }
 \fancypagestyle{ecv@footer}{%
