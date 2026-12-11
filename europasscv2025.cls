@@ -42,21 +42,33 @@
 \DeclareOption{font-opensans}{\renewcommand{\ecv@font}{opensans}}
 \DeclareOption{font-carlito}{\renewcommand{\ecv@font}{carlito}}
 
-% Europass logo
+% Europass logo: on the first page (default), on every page (logo-all) or not at all (nologo)
 \newif\ifecv@nologo\ecv@nologofalse
+\newif\ifecv@logoall\ecv@logoallfalse
 \DeclareOption{nologo}{\ecv@nologotrue}
+\DeclareOption{logo-all}{\ecv@logoalltrue}
 
 % Page number on the footer
 \newif\ifecv@nototpages\ecv@nototpagesfalse
 \DeclareOption{nototpages}{\ecv@nototpagestrue}
 
-% Language
+% Language: the English name or the ISO 639-1 code of a language with labels in locale/
 \newcommand{\ecv@lang}{english}% Default to english
-\DeclareOption{english}{\renewcommand{\ecv@lang}{english}}
-\DeclareOption{german}{\renewcommand{\ecv@lang}{german}}
-\DeclareOption{hungarian}{\renewcommand{\ecv@lang}{hungarian}}
-\DeclareOption{italian}{\renewcommand{\ecv@lang}{italian}}
-\DeclareOption{romanian}{\renewcommand{\ecv@lang}{romanian}}
+\newcommand{\ecv@declarelang}[2]{%
+    \DeclareOption{#1}{\renewcommand{\ecv@lang}{#2}}%
+    \DeclareOption{#2}{\renewcommand{\ecv@lang}{#2}}%
+}
+\ecv@declarelang{en}{english}
+\ecv@declarelang{de}{german}
+\ecv@declarelang{hu}{hungarian}
+\ecv@declarelang{it}{italian}
+\ecv@declarelang{ro}{romanian}
+
+% Size of the text: small, medium (default) or large, as in the web editor
+\newcommand{\ecv@scale}{1}
+\DeclareOption{size-small}{\renewcommand{\ecv@scale}{0.9}}
+\DeclareOption{size-medium}{\renewcommand{\ecv@scale}{1}}
+\DeclareOption{size-large}{\renewcommand{\ecv@scale}{1.1}}
 
 % Color schemes
 \newcommand{\ecv@colorscheme}{default}% Default color scheme
@@ -94,6 +106,7 @@
 \RequirePackage[normalem]{ulem}
 \RequirePackage{tcolorbox}
 \RequirePackage{xparse}
+\RequirePackage{enumitem}
 \ifecv@debug \RequirePackage{showframe} \fi
 
 % hyperref needs to be the last loaded package
@@ -162,15 +175,16 @@
 % ============================================================
 % PAGE GEOMETRY
 % ============================================================
+% The web editor's PDF: A4, 10 mm side margins, text 10 pt, the page number 8 pt at the bottom right.
 \newlength{\ecv@margin@top}
 \newlength{\ecv@margin@bottom}
 \newlength{\ecv@margin@left}
 \newlength{\ecv@margin@right}
 
-\setlength{\ecv@margin@top}{10mm}
-\setlength{\ecv@margin@bottom}{10mm}
-\setlength{\ecv@margin@left}{14mm}
-\setlength{\ecv@margin@right}{14mm}
+\setlength{\ecv@margin@top}{14pt}
+\setlength{\ecv@margin@bottom}{40pt}
+\setlength{\ecv@margin@left}{10mm}
+\setlength{\ecv@margin@right}{5mm}
 
 \geometry{
   paper=a4paper,
@@ -178,8 +192,11 @@
   right=\ecv@margin@right,
   top=\ecv@margin@top,
   bottom=\ecv@margin@bottom,
-  includefoot=true
+  headheight=0pt,
+  headsep=0pt,
+  footskip=20pt
 }
+\setlength{\topskip}{10pt}
 
 % ============================================================
 % LOAD COLORS SCHEMES
@@ -188,6 +205,11 @@
     \PackageWarning{europasscv2025}{Color file 'ecv_\ecv@colorscheme.def' not found, falling back to default}%
     \input{colors/ecv_default.def}%
 }
+\definecolor{ecv@color@rule}{HTML}{979797}
+\definecolor{ecv@color@dot}{HTML}{8A8A8A}
+\definecolor{ecv@color@date}{HTML}{575757}
+\definecolor{ecv@color@sep}{HTML}{8A8A8A}
+\definecolor{ecv@color@black}{HTML}{000000}
 
 % Setter for all colors
 \newcommand{\ecvaccentcolor}[1]{\definecolor{ecv@color@accent}{HTML}{#1}}
@@ -203,451 +225,272 @@
 \newcommand{\ecvtablesepcolor}[1]{\definecolor{ecv@color@tablesep}{HTML}{#1}}
 
 % ============================================================
-% PAGE STYLE (footer with logo + page number)
+% TEXT SIZES (scaled by the size-* option)
 % ============================================================
+% \ecv@fs{size}{leading} sets the font size and leading in points, times the scale.
+\newcommand{\ecv@fs}[2]{\fontsize{\fpeval{#1*\ecv@scale}pt}{\fpeval{#2*\ecv@scale}pt}\selectfont}
+\newcommand{\ecv@body}{\ecv@fs{10}{12}}
+\newcommand{\ecv@small}{\ecv@fs{9}{11}}
+\newcommand{\ecv@section}{\ecv@fs{11}{13}}
+% The heavier weight of the headings: Open Sans ExtraBold when there is one, bold otherwise.
+\newcommand{\ecv@heavy}{\bfseries}
+\ifPDFTeX\else
+    \IfFontExistsTF{Open Sans Extrabold}{%
+        \newfontfamily\ecv@heavyfont{Open Sans Extrabold}%
+        \renewcommand{\ecv@heavy}{\ecv@heavyfont}%
+    }{}
+\fi
+
+% ============================================================
+% PAGE STYLE (page number and, on request, the logo on every page)
+% ============================================================
+% The Europass logo: the PNG of the web editor when it is next to the document or in the TeX tree, else the class's own.
+\newcommand{\ecv@logo}{%
+    \IfFileExists{europass-logo-purple.png}{%
+        \includegraphics[width=158.7pt,trim=261bp 410bp 262bp 402bp,clip]{europass-logo-purple.png}%
+    }{%
+        \includegraphics[width=158.7pt]{europass_logo.pdf}%
+    }%
+}
 \fancypagestyle{ecv@footer}{%
     \fancyhf{}%
     \renewcommand{\headrulewidth}{0pt}%
-    \fancyfoot[R]{%
-        \ifecv@nologo\else%
-            % Europass logo
-            \raisebox{-0.20\height}{%
-                \includegraphics[height=4mm]{europass_logo.pdf}%
-            }%
-            \hspace{0.5em}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyfoot[C]{%
+        \begin{tikzpicture}[remember picture,overlay]%
+            \ifecv@nototpages\else%
+                \node[anchor=base east,inner sep=0pt,text=ecv@color@dot] at ([xshift=-29.4pt,yshift=15.8pt]current page.south east)%
+                    {\ecv@fs{8}{10}\thepage\,/\,\pageref*{LastPage}};%
             \fi%
-        \ifecv@nototpages\else%
-            {%
-                \color{ecv@color@text}%
-                Page~\thepage/\pageref*{LastPage}%
-            }
-            \normalcolor
-        \fi%
+            \ifecv@logoall%
+                \ifnum\value{page}>1%
+                    \node[anchor=north east,inner sep=0pt] at ([xshift=-14.17pt,yshift=-12.76pt]current page.north east){\ecv@logo};%
+                \fi%
+            \fi%
+        \end{tikzpicture}%
     }%
 }
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
+\setlist{nosep}
+\setlist[itemize]{leftmargin=36.8pt,itemindent=-6.5pt,labelsep=0pt,labelwidth=0pt,label={\textbullet\hspace{3.5pt}},topsep=0pt}
+\setlist[enumerate]{leftmargin=36.8pt,itemindent=-8pt,labelsep=0pt,labelwidth=0pt,label={\arabic*.\hspace{3pt}},topsep=0pt}
 \renewcommand{\normalcolor}{\color{ecv@color@text}}
-\AtBeginDocument{\pagestyle{ecv@footer}}
+\AtBeginDocument{\pagestyle{ecv@footer}\normalcolor\ecv@body}
 
 % ============================================================
 % HELPER FUNCTIONS
 % ============================================================
-% Adds a ' | ' text separator that can be broken to a new line
+% The separator between items: a grey bar that may break to a new line.
 \newcommand{\ecv@sep}{%
-    \allowbreak\space\textbar\space\allowbreak%
+    \allowbreak\hspace{5.5pt}{\color{ecv@color@sep}\textbar}\hspace{5.5pt}\allowbreak%
 }
 
-% Adds an url with underline
+% An URL with underline, or a link with its own text
 \newcommand{\ecv@url}[2][ecv@color@link]{%
     \begingroup%
         \hypersetup{allcolors=#1}%
         \href{#2}{\uline{#2}}%
     \endgroup%
 }
+\newcommand{\ecvhref}[2]{%
+    \begingroup\hypersetup{allcolors=ecv@color@link}\href{#1}{\uline{#2}}\endgroup%
+}
+\newcommand{\ecvunderline}[1]{\uline{#1}}
+\newcommand{\ecvstrike}[1]{\sout{#1}}
+
+% ============================================================
+% LOAD LANGUAGE LABELS
+% ============================================================
+\InputIfFileExists{locale/ecv_\ecv@lang.def}{}{%
+    \PackageWarning{europasscv2025}{Language file 'ecv_\ecv@lang.def' not found, falling back to english}%
+    \input{locale/ecv_english.def}%
+}
+% \ecvlabel{key}: the label of a key in the language of the CV; the key itself when there is none.
+\newcommand{\ecvlabel}[1]{\ifcsname ecv@label@#1\endcsname\csname ecv@label@#1\endcsname\else#1\fi}
+% \ecvtitle{section}: the title of a section.
+\newcommand{\ecvtitle}[1]{\ifcsname ecv@title@#1\endcsname\csname ecv@title@#1\endcsname\else#1\fi}
+\newcommand{\ecvnace}[1]{\ifcsname ecv@nace@#1\endcsname\csname ecv@nace@#1\endcsname\else#1\fi}
+% The names of countries (editor codes: it, uk, el...), nationalities and languages (editor codes: eng, fre...)
+\newcommand{\ecvcountry}[1]{\ifcsname ecv@country@#1\endcsname\csname ecv@country@#1\endcsname\else#1\fi}
+\newcommand{\ecvnationalityname}[1]{\ifcsname ecv@nationality@#1\endcsname\csname ecv@nationality@#1\endcsname\else#1\fi}
+\newcommand{\ecvlanguagename}[1]{\ifcsname ecv@language@#1\endcsname\csname ecv@language@#1\endcsname\else#1\fi}
+\newcommand{\ecvcurrent}{\ecvlabel{current}}
+\newcommand{\ecvlearning}[1]{\ecvlabel{learning-#1}}
+\newcommand{\ecvlabelgender}[1]{\ecvlabel{gender-#1}}
+\newcommand{\ecveqf}[1]{\ecvlabel{eqf}~#1}
 
 % ============================================================
 % USER PHOTO
 % ============================================================
 \newlength{\ecv@photosize}
-\setlength{\ecv@photosize}{3.5cm} 
+\setlength{\ecv@photosize}{3.5cm}
 
 \newif\ifecv@photo\ecv@photofalse
 \newcommand{\ecv@photo}{}
 \newcommand{\ecvphoto}[1]{\ecv@phototrue\renewcommand{\ecv@photo}{#1}}
 
 % ============================================================
-% PERSONAL INFO
+% PERSONAL INFO: the header band
 % ============================================================
+% Every item is a bold label and its value, in the order of the calls.
 \newcommand{\ecv@info@name}{}
-\newcommand{\ecv@info@dob}{}
-\newcommand{\ecv@info@gender}{}
-\newcommand{\ecv@info@nationalitylist}{}
-\newcommand{\ecv@info@addresslist}{}
-\newcommand{\ecv@info@phonelist}{}
-\newcommand{\ecv@info@emaillist}{}
-\newcommand{\ecv@info@websitelist}{}
-\newcommand{\ecv@info@sociallist}{}
-\newcommand{\ecv@info@imlist}{}
-
-\newcommand{\ecvname}[1]{\renewcommand{\ecv@info@name}{#1}}%
-\newcommand{\ecvdateofbirth}[1]{\renewcommand{\ecv@info@dob}{#1}}%
-\newcommand{\ecvgender}[1]{\renewcommand{\ecv@info@gender}{#1}}%
-\newcommand{\ecvnationality}[1]{%
-    \ifdefempty{\ecv@info@nationalitylist}{%
-        \renewcommand{\ecv@info@nationalitylist}{#1}%
-    }{%
-        \gappto{\ecv@info@nationalitylist}{,\ #1}%
-    }%
-}%
-\newcommand{\ecvaddress}[2][\ecv@label@home]{%
-    \ifdefempty{\ecv@info@addresslist}{%
-        \renewcommand{\ecv@info@addresslist}{#2\ (#1)}%
-    }{%
-        \gappto{\ecv@info@addresslist}{,\ #2\ (#1)}%
-    }%
-}%
-\newcommand{\ecvphone}[2][\ecv@label@mobile]{%
-    \ifdefempty{\ecv@info@phonelist}{%
-        \renewcommand{\ecv@info@phonelist}{#2\ (#1)}%
-    }{%
-        \gappto{\ecv@info@phonelist}{,\ #2\ (#1)}%
-    }%
-}%
-\newcommand{\ecvemail}[1]{%
-    \ifdefempty{\ecv@info@emaillist}{%
-        \renewcommand{\ecv@info@emaillist}{\ecv@url[ecv@color@infolink]{#1}}%
-    }{%
-        \gappto{\ecv@info@emaillist}{,\ \ecv@url[ecv@color@infolink]{#1}}%
-    }%
-}%
-\newcommand{\ecvwebsite}[1]{%
-    \ifdefempty{\ecv@info@websitelist}{%
-        \renewcommand{\ecv@info@websitelist}{\ecv@url[ecv@color@infolink]{#1}}%
-    }{%
-        \gappto{\ecv@info@websitelist}{,\ \ecv@url[ecv@color@infolink]{#1}}%
-    }%
-}%
-\newcommand{\ecvsocial}[2]{%
-    \ifdefempty{\ecv@info@sociallist}{%
-        \renewcommand{\ecv@info@sociallist}{#1:~\ecv@url[ecv@color@infolink]{#2}}%
-    }{%
-        \gappto{\ecv@info@sociallist}{\ #1:~\ecv@url[ecv@color@infolink]{#2}}%
-    }%
-}%
-\newcommand{\ecvim}[2]{%
-    \ifdefempty{\ecv@info@imlist}{%
-        \renewcommand{\ecv@info@imlist}{#1:~#2}%
-    }{%
-        \gappto{\ecv@info@imlist}{\ #1:~#2}%
-    }%
-}%
-
-% ------------------------------------------------------------
-% List with personal info
-% ------------------------------------------------------------
 \newcommand{\ecv@personalinfolist}{}
-\newcommand{\ecv@personalinfolist@append}[1]{%
+% A value that fits on a line is not broken; a longer one is.
+\newsavebox{\ecv@nobreakbox}
+\newcommand{\ecv@nobreak}[1]{%
+    \sbox{\ecv@nobreakbox}{#1}%
+    \ifdim\wd\ecv@nobreakbox>0.8\dimexpr\paperwidth-28.35pt\relax #1\else\usebox{\ecv@nobreakbox}\fi%
+}
+\newcommand{\ecv@info@add}[2]{%
     \ifdefempty{\ecv@personalinfolist}{%
-        \renewcommand{\ecv@personalinfolist}{#1}%
+        \gdef\ecv@personalinfolist{\textbf{\mbox{#1:}}\ \ecv@nobreak{#2}}%
     }{%
-        \gappto{\ecv@personalinfolist}{\ecv@sep#1}%
+        \xappto\ecv@personalinfolist{\unexpanded{\ecv@sep\textbf{\mbox{#1:}}\ \ecv@nobreak{#2}}}%
     }%
 }
-\newcommand{\ecv@makepersonalinfolist}{%
-    % Create list of personal info displayed in the header
-    %
-    % Date of birth
-    \ifdefempty{\ecv@info@dob}{}{%
-        \ecv@personalinfolist@append{\ecv@label@dob:~\ecv@info@dob}%
-    }%
-    % Gender
-    \ifdefempty{\ecv@info@gender}{}{%
-        \ecv@personalinfolist@append{\ecv@label@gender:~\ecv@info@gender}%
-    }%
-    % Nationalities
-    \ifdefempty{\ecv@info@nationalitylist}{}{%
-        \ecv@personalinfolist@append{\ecv@label@nationality:~\ecv@info@nationalitylist}%
-    }%
-    % Phone numbers
-    \ifdefempty{\ecv@info@phonelist}{}{%
-        \ecv@personalinfolist@append{\ecv@label@phone:~\ecv@info@phonelist}%
-    }%
-    % Email address
-    \ifdefempty{\ecv@info@emaillist}{}{%
-        \ecv@personalinfolist@append{\ecv@label@email:~\ecv@info@emaillist}%
-    }%
-    % Personal Websites
-    \ifdefempty{\ecv@info@websitelist}{}{%
-        \ecv@personalinfolist@append{\ecv@label@website:~\ecv@info@websitelist}%
-    }%
-    % Social media
-    \ifdefempty{\ecv@info@sociallist}{}{%
-        \ecv@personalinfolist@append{\ecv@info@sociallist}%
-    }%
-    % Address
-    \ifdefempty{\ecv@info@addresslist}{}{%
-        \ecv@personalinfolist@append{\ecv@label@address:~\ecv@info@addresslist}%
-    }%
-}
+\newcommand{\ecvname}[1]{\renewcommand{\ecv@info@name}{#1}}
+\newcommand{\ecvdateofbirth}[1]{\ecv@info@add{\ecvlabel{dob}}{#1}}
+\newcommand{\ecvgender}[1]{\ecv@info@add{\ecvlabel{gender}}{#1}}
+\newcommand{\ecvnationality}[1]{\ecv@info@add{\ecvlabel{nationality}}{#1}}
+\newcommand{\ecvaddress}[2][\ecvlabel{home}]{\ecv@info@add{\ecvlabel{address}}{#2\ifblank{#1}{}{\ (#1)}}}
+\newcommand{\ecvphone}[2][\ecvlabel{mobile}]{\ecv@info@add{\ecvlabel{phone}}{#2\ifblank{#1}{}{\ (#1)}}}
+\newcommand{\ecvemail}[1]{\ecv@info@add{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}}
+\newcommand{\ecvwebsite}[1]{\ecv@info@add{\ecvlabel{website}}{\ecvhref{#1}{#1}}}
+\newcommand{\ecvsocial}[2]{\ecv@info@add{#1}{\ecvhref{#2}{#2}}}
+\newcommand{\ecvim}[2]{\ecv@info@add{#1}{#2}}
 
-% ------------------------------------------------------------
-% Personal info content widget
-% -----------------------------------------------------------
-\newcommand{\ecv@personalinfo@content}{%
-    % Name
-    \ifdefempty{\ecv@info@name}{}{%
-        {%
-            \color{ecv@color@title}%
-            \LARGE\textbf{\ecv@info@name}\par\vspace{8pt}%
-        }\normalcolor%
-    }%
-    {%
-        \color{ecv@color@info}%
-        \ecv@personalinfolist%
-    }\normalcolor%
-}
-
-% ------------------------------------------------------------
-% User photo widget
-% ------------------------------------------------------------
-\newcommand{\ecv@photo@content}{%
-    \begin{tikzpicture}%
-        \clip (0,0) circle (0.5\ecv@photosize);%
-        \node [anchor=center] at (0,0) {%
-            \includegraphics[%
-                width=\ecv@photosize,%
-                height=\ecv@photosize,%
-                keepaspectratio=false%
-            ]{\ecv@photo}%
-        };%
-        \draw[%
-            color=ecv@color@accent,%
-            line width=1pt%
-        ] (0,0) circle (\dimexpr0.5\ecv@photosize-1pt);%
-        \draw[%
-            color=ecv@color@border,%
-            line width=2pt%
-        ] (0,0) circle (0.5\ecv@photosize);%
-    \end{tikzpicture}%
-}
-
-% ------------------------------------------------------------
-% Header content widget
-% ------------------------------------------------------------
 \newsavebox{\ecv@headerbox}%
 \newlength{\ecv@header@height}%
 \newlength{\ecv@header@contentwidth}%
-\newlength{\ecv@header@contentheight}%
-\newlength{\ecv@header@textheight}%
 
 \newcommand{\ecv@header@content}{%
-    % -----------------------------------------------------
-    % Compute content width
-    % -----------------------------------------------------
-    \setlength{\ecv@header@contentwidth}{%
-        \dimexpr\paperwidth-\ecv@margin@left-\ecv@margin@right\relax%
-    }%
-    \ifecv@photo%
-        \addtolength{\ecv@header@contentwidth}{-\ecv@photosize}%
-        \addtolength{\ecv@header@contentwidth}{-0.8cm}% Space between photo and info
-    \fi%
-    % -----------------------------------------------------
-    % Measure text content height
-    % -----------------------------------------------------
+    \setlength{\ecv@header@contentwidth}{\dimexpr\paperwidth-28.35pt\relax}%
+    \ifecv@photo\addtolength{\ecv@header@contentwidth}{-\ecv@photosize}\addtolength{\ecv@header@contentwidth}{-0.8cm}\fi%
     \savebox{\ecv@headerbox}{%
-        \parbox[t]{\ecv@header@contentwidth}{%
-            \RaggedRight%
-            \ecv@personalinfo@content%
-        }%
+        \parbox[t]{\ecv@header@contentwidth}{\RaggedRight\ecv@fs{10}{22.3}\color{ecv@color@info}\ecv@personalinfolist}%
     }%
-    \setlength{\ecv@header@contentheight}{%
-        \dimexpr\ht\ecv@headerbox+\dp\ecv@headerbox\relax%
-    }%
-    % -----------------------------------------------------
-    % Header height
-    % -----------------------------------------------------
-    \ifecv@photo%
-        % Photo and personal info
-        \setlength{\ecv@header@height}{%
-            \dimexpr%
-            1cm%top padding
-            +\ecv@photosize%
-            +0.5cm%bottom padding
-            \relax%
-        }%
-        % Personal info + its paddings
-        \setlength{\ecv@header@textheight}{%
-            \dimexpr%
-            1.5cm%
-            +\ecv@header@contentheight%
-            +0.5cm%
-            \relax%
-        }%
-        % Take the maximum between photo + paddings and info + padding
-        \ifdim\ecv@header@textheight>\ecv@header@height%
-            \setlength{\ecv@header@height}{\ecv@header@textheight}%
-        \fi%
-    \else%
-        % No photo, only personal info
-        \setlength{\ecv@header@height}{%
-            \dimexpr%
-            1.5cm% top text padding
-            + \ecv@header@contentheight%
-            + 0.5cm% bottom padding
-            \relax%
-        }%
-    \fi%
-    % -----------------------------------------------------
-    % Reserve vertical space
-    % -----------------------------------------------------
-    \noindent\vspace*{%
-        \dimexpr%
-            \ecv@header@height% header
-            -\ecv@margin@top% top margin
-            -\baselineskip% text baseline
-        \relax%
-    }%
-    % -----------------------------------------------------
-    % Draw header
-    % -----------------------------------------------------
+    % name baseline 62.5 pt, rule 75.5 pt, first line of items 95.5 pt, 24.5 pt below the last one
+    \setlength{\ecv@header@height}{\dimexpr 95.5pt+\dp\ecv@headerbox+24.5pt\relax}%
+    \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip-2.4pt\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
-        % -------------------------------------------------
-        % Background
-        % -------------------------------------------------
-        \fill[ecv@color@accent]%
-            ([yshift=-\ecv@header@height] current page.north west)%
-            rectangle%
-            (current page.north east);%
-        % -------------------------------------------------
-        % Photo
-        % -------------------------------------------------
-        \ifecv@photo%
-            \node[anchor=north west] 
-            at (%
-                [xshift=\ecv@margin@left,%
-                yshift=-\ecv@margin@top]%
-                current page.north west%
-            ) {\ecv@photo@content};%
-        \fi%
-        % -------------------------------------------------
-        % Text content
-        % -------------------------------------------------
-        \node[%
-            anchor=north west,%
-            inner sep=0pt,%
-            outer sep=0pt,%
-        ]%
-        at ([xshift=\dimexpr%
-            \ecv@margin@left%
-            + \ifecv@photo%
-                \ecv@photosize+0.8cm%Photo + spacing
-            \else%
-                +0pt%
-            \fi%
-            \relax,%
-            yshift=-15mm]%
-            current page.north west%
-        )%
-        {%
-            \begin{minipage}{\ecv@header@contentwidth}%
-                \RaggedRight%
-                \ecv@personalinfo@content%
-            \end{minipage}%
-        };%
+        \fill[ecv@color@accent]([yshift=-\ecv@header@height]current page.north west)rectangle(current page.north east);%
+        \ifecv@nologo\else\node[anchor=north east,inner sep=0pt] at ([xshift=-14.17pt,yshift=-12.76pt]current page.north east){\ecv@logo};\fi%
+        \node[anchor=base west,inner sep=0pt] at ([xshift=14.17pt,yshift=-62.5pt]current page.north west)%
+            {\color{ecv@color@title}\ecv@fs{16}{20}\ecv@heavy\ecv@info@name};%
+        \draw[ecv@color@rule,line width=1pt]([xshift=14.17pt,yshift=-75.5pt]current page.north west)--([xshift=-14.17pt,yshift=-75.5pt]current page.north east);%
+        \ifecv@photo\node[anchor=north west,inner sep=0pt]at([xshift=14.17pt,yshift=-90pt]current page.north west){\begin{tikzpicture}\clip(0,0)circle(0.5\ecv@photosize);\node at(0,0){\includegraphics[width=\ecv@photosize,height=\ecv@photosize,keepaspectratio=false]{\ecv@photo}};\end{tikzpicture}};\fi%
+        \node[anchor=north west,inner sep=0pt] at ([xshift=14.17pt,yshift=-95.5pt+\fpeval{10*\ecv@scale}pt*0.8]current page.north west)%
+            {\usebox{\ecv@headerbox}};%
     \end{tikzpicture}%
-    \ignorespaces%
+    \par\nopagebreak\global\ecv@firstsectiontrue%
 }
-
+\newif\ifecv@firstsection
+\newif\ifecv@firstentry\ecv@firstentrytrue
+% the space before an entry: #1 for the first of a section, #2 for the others
+\newcommand{\ecv@entrygap}[2]{\par\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi\noindent}
 \newenvironment{ecvinfo}{%
-    % Reset environment variables
-    \renewcommand{\ecv@info@name}{}
-    \renewcommand{\ecv@info@dob}{}
-    \renewcommand{\ecv@info@gender}{}
-    \renewcommand{\ecv@info@nationalitylist}{}
-    \renewcommand{\ecv@info@addresslist}{}
-    \renewcommand{\ecv@info@phonelist}{}
-    \renewcommand{\ecv@info@emaillist}{}
-    \renewcommand{\ecv@info@websitelist}{}
-    \renewcommand{\ecv@info@sociallist}{}
-    \renewcommand{\ecv@info@imlist}{}
-    \renewcommand{\ecv@personalinfolist}{}
+    \renewcommand{\ecv@info@name}{}%
+    \gdef\ecv@personalinfolist{}%
 }{%
-    % Make list with personal info
-    \ecv@makepersonalinfolist%
-    % Display header
     \ecv@header@content%
 }
 
 % ============================================================
 % SECTIONS
 % ============================================================
-% \ecvsection{title}
-% Bold small label + full-width rule below
+% \ecvsection{title}: the title in capitals, a dot in the margin and a rule below.
 \newcommand{\ecvsection}[1]{%
-    \par\vspace{12pt}%
-    \noindent{%
-        {%
-            \color{ecv@color@section}%
-            \footnotesize\textbf{#1}%
-            \hspace{4pt}%
-            \leaders\hbox{%
-                \raisebox{0.5ex}{\rule{1pt}{0.5pt}}%
-            }\hfill\kern0pt%
-        }%
-    }\par%
-    \normalcolor%
-    \ignorespaces%
+    \par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
+    \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@dot](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
+    {\color{ecv@color@section}\ecv@section\ecv@heavy\MakeUppercase{#1}}\par\nopagebreak\vspace{-3pt}%
+    \noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{3.7pt}%
+    \normalcolor\ecv@body\ignorespaces%
 }
+\newcommand{\ecvparagraph}[1]{\noindent#1\par\vspace{4pt}}
 
 % ============================================================
-% SECTION ENTRY
+% ENTRIES
 % ============================================================
+% \ecvdetail{label key}{value}: "Label: value" items of an entry, in 9 pt, with a separator between them.
+\newcommand{\ecv@details}{}
+\newcommand{\ecvdetail}[2]{%
+    \ifdefempty{\ecv@details}{%
+        \gdef\ecv@details{\textbf{\ecvlabel{#1}:}~#2}%
+    }{%
+        \xappto\ecv@details{\unexpanded{\ecv@sep\textbf{\ecvlabel{#1}:}~#2}}%
+    }%
+}
 \pgfkeys{
     /ecv/entry/.is family,
     /ecv/entry/.cd,
     title/.store in=\ecv@entry@title,
+    titlelink/.store in=\ecv@entry@titlelink,
     organization/.store in=\ecv@entry@org,
     date/.store in=\ecv@entry@date,
     location/.store in=\ecv@entry@location,
     description/.store in=\ecv@entry@desc,
+    details/.store in=\ecv@entry@details,
+    note/.store in=\ecv@entry@note,
     link/.store in=\ecv@entry@link
 }
+\newcommand{\ecv@entry@reset}{%
+    \pgfkeys{/ecv/entry/.cd,title={},titlelink={},organization={},date={},location={},description={},details={},note={},link={}}%
+}
+% the details line, the description and the link of an entry
+\newcommand{\ecv@detailsgap}{5.1pt}
+\newcommand{\ecv@detailsrule}{}
+\newcommand{\ecv@descgap}{11.6pt}
+% the parts of an entry after its title: details, description and link, in the order the editor uses
+\newcommand{\ecv@entry@showdetails}{%
+    \gdef\ecv@details{}\ecv@entry@details%
+    \ifdefempty{\ecv@details}{}{\par\vspace{\ecv@detailsgap}\noindent\ecv@detailsrule{\ecv@small\ecv@details}\par}%
+}
+\newcommand{\ecv@entry@showdesc}{%
+    \ifdefempty{\ecv@entry@desc}{}{\par\vspace{0.3pt}\noindent{\ecv@body\color{ecv@color@text}\ecv@entry@desc}\par\vspace{\ecv@descgap}}%
+}
+\newcommand{\ecv@entry@shownote}{%
+    \gdef\ecv@details{}\ecv@entry@note%
+    \ifdefempty{\ecv@details}{}{\par\vspace{14.9pt}\noindent{\ecv@body\ecv@details}\par}%
+}
+\newcommand{\ecv@entry@showlink}{%
+    \ifdefempty{\ecv@entry@link}{}{\par\vspace{7.9pt}\noindent{\ecv@small\textbf{\ecvlabel{link}}~\ecv@entry@link}\par\vspace{3.4pt}}%
+}
+% Work experience (no star) and education (star): the title in capitals, the rest after it.
 \NewDocumentCommand{\ecventry}{s m}{%
-    % Reset values
-    \pgfkeys{/ecv/entry/.cd,
-        title={},
-        organization={},
-        date={},
-        location={},
-        description={},
-        link={}
+    \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
+    \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{2.5pt}{5.6pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
+    \IfBooleanTF{#1}{%
+        \ifdefempty{\ecv@entry@date}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.9pt}}%
+        {\color{ecv@color@highlight}\ecv@section\textbf{\MakeUppercase{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@entry@org}}\par%
+        \nopagebreak\vspace{2pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par%
+    }{%
+        {\color{ecv@color@highlight}\textbf{\MakeUppercase{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \MakeUppercase{\ecv@entry@org}}}%
+        {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par%
     }%
-
-    % Parse input
-    \pgfkeys{/ecv/entry/.cd,#2}%
-
-    \vspace{8pt}
-    \noindent
-    {%
-        \color{ecv@color@highlight}
-        \textbf{\ecv@entry@title}%
-        \ifdefempty{\ecv@entry@org}{}{\ecv@sep\ecv@entry@org}%
-        \IfBooleanTF{#1}{%
-            \ifdefempty{\ecv@entry@date}{}{\ecv@sep\ecv@entry@date}%
-            \ifdefempty{\ecv@entry@location}{}{\ecv@sep\ecv@entry@location}%
-        }{%
-            \normalcolor%
-            \ifdefempty{\ecv@entry@date}{}{\footnotesize\ecv@sep\ecv@entry@date}%
-            \ifdefempty{\ecv@entry@location}{}{\footnotesize\ecv@sep\ecv@entry@location}%
-        }%
-        \normalcolor%
-    }\par%
-    \ifdefempty{\ecv@entry@desc}{}{%
-        \vspace{4pt}
-        {\IfBooleanTF{#1}{\footnotesize}{}\ecv@entry@desc}\par%
-    }%
-    \ifdefempty{\ecv@entry@link}{}{%
-        \vspace{6pt}%
-        \ecv@url{\ecv@entry@link}\par%
-    }%
-    \ignorespaces%
+    \ecv@entry@showdetails\ecv@entry@showdesc\ecv@entry@showlink\IfBooleanT{#1}{\par\vspace{6.2pt}}%
+}
+% Every other kind of entry: the date and place above, the title below, then the description and the details.
+\NewDocumentCommand{\ecvitem}{m}{%
+    \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
+    \ecv@entrygap{0pt}{11.2pt}%
+    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\MakeUppercase{\ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
+    {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
+    \nopagebreak\vspace{2.7pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak%
+    \renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
+    \ecv@entry@showdesc\ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{4pt}%
+    \ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\vspace{-9.7pt}}{}}{}}{}}{}%
+    \renewcommand{\ecv@descgap}{11.6pt}%
 }
 
 % ============================================================
 % LANGUAGE SKILLS TABLE
 % ============================================================
-% Internal storage for language lists
 \newcommand{\ecv@mtlist}{}
 \newcommand{\ecv@langrows}{}
 \newif\ifecv@cefrlevels\ecv@cefrlevelsfalse
 \newcommand{\ecvcefrlevels}{\ecv@cefrlevelstrue}
-
-% Set row length and spacing
-\renewcommand{\arraystretch}{2}
-\newlength{\ecv@langrowsep}
-\setlength{\ecv@langrowsep}{\dimexpr((\baselineskip * \arraystretch) - 2mm)}
 
 \newcommand{\ecvmothertongue}[1]{%
     \ifdefempty{\ecv@mtlist}{%
@@ -657,72 +500,46 @@
     }%
 }
 
+\newcount\ecv@langrow
 \newcommand{\ecv@languagerow}[6]{%
-    \rowcolor{ecv@color@accent}%
-    \textcolor{ecv@color@tableitem}{\textbf{#1}} &%
+    \hspace{5.7pt}\textcolor{ecv@color@tableitem}{\ecv@heavy\MakeUppercase{#1}} &%
     \textcolor{ecv@color@tableitem}{#2} &%
     \textcolor{ecv@color@tableitem}{#3} &%
     \textcolor{ecv@color@tableitem}{#4} &%
     \textcolor{ecv@color@tableitem}{#5} &%
-    \textcolor{ecv@color@tableitem}{#6} \\%
+    \textcolor{ecv@color@tableitem}{#6} \\\hline%
 }
 
 \newcommand{\ecvlanguage}[6]{%
-    \ifdefempty{\ecv@langrows}{%
-        \renewcommand{\ecv@langrows}{\ecv@languagerow{#1}{#2}{#3}{#4}{#5}{#6}}%
-    }{%
-        \gappto{\ecv@langrows}{%
-            & & & & & \\[-\ecv@langrowsep]%
-            \ecv@languagerow{#1}{#2}{#3}{#4}{#5}{#6}%
-        }%
-    }%
+    \global\advance\ecv@langrow by 1\relax%
+    \ifodd\ecv@langrow\gappto{\ecv@langrows}{\rowcolor{ecv@color@accent}}\fi%
+    \gappto{\ecv@langrows}{\ecv@languagerow{#1}{#2}{#3}{#4}{#5}{#6}}%
 }
 
 \newenvironment{ecvlanguages}{%
-    % Reset language lists
     \renewcommand{\ecv@mtlist}{}%
     \renewcommand{\ecv@langrows}{}%
-    \ecv@cefrlevelsfalse%
+    \ecv@cefrlevelsfalse\global\ecv@langrow=0\relax%
 }{%
-    % ==== Mother Tongues ====
-    \par\vspace{6pt}
-    {%
-        \color{ecv@color@highlight}%
-        \small\ecv@label@mothertongue: \textbf{\ecv@mtlist}%
-    }\normalcolor%
-    \par\vspace{6pt}
-
-    % ==== Other languages ====
-    \arrayrulecolor{ecv@color@tablesep}%
-    \begin{tabularx}{\linewidth}{%
-        >{\raggedright\arraybackslash}p{3cm}%  Language name
-        |%
-        >{\centering\arraybackslash}X%    Understanding - Listening
-        >{\centering\arraybackslash}X%    Understanding - Reading
-        |%
-        >{\centering\arraybackslash}X%    Speaking - Prod.
-        >{\centering\arraybackslash}X%    Speaking - Int.
-        |%
-        >{\centering\arraybackslash}p{3cm}%    Writing
-        }%
-        % ==== HEADER ====
-        & \multicolumn{2}{c|}{\textbf{\ecv@label@understanding}} & \multicolumn{2}{c|}{\textbf{\ecv@label@speaking}} & \textbf{\ecv@label@writing} \\
-        & \footnotesize{\ecv@label@listening} & \footnotesize{\ecv@label@reading} & \footnotesize{\ecv@label@spokenproduction} & \footnotesize{\ecv@label@spokeninteraction} & \\
-        
-        % ==== ROWS ====
-        \ecv@langrows%
-    \end{tabularx}\par%
-    % ==== Language proficency lavel
-    \ifecv@cefrlevels
-        \vspace{16pt}
-        \footnotesize\textit{\ecv@label@cefrlevels}
-    \fi
+    \ifdefempty{\ecv@mtlist}{}{%
+        \par\vspace{3pt}\noindent\color{ecv@color@black}\ecvlabel{mothertongue}:\ \ {\ecv@heavy\MakeUppercase{\ecv@mtlist}}\par%
+    }%
+    \ifdefempty{\ecv@langrows}{}{%
+        \par\vspace{6.9pt}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
+        \arrayrulecolor{ecv@color@tablesep}\renewcommand{\arraystretch}{2.025}\setlength{\tabcolsep}{1pt}%
+        \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}X}@{}}%
+            & \multicolumn{2}{c}{\textbf{\MakeUppercase{\ecvlabel{understanding}}}} & \multicolumn{2}{c}{\textbf{\MakeUppercase{\ecvlabel{speaking}}}} & \textbf{\MakeUppercase{\ecvlabel{writing}}} \\[-9pt]
+            \arrayrulecolor{ecv@color@tablesep!30}%
+            & \ecv@body\ecvlabel{listening} & \ecv@body\ecvlabel{reading} & \ecv@body\ecvlabel{spokenproduction} & \ecv@body\ecvlabel{spokeninteraction} & \\[-7.5pt]\hline%
+            \ecv@langrows%
+        \end{tabularx}\par%
+    }%
+    \ifecv@cefrlevels\par\vspace{6.6pt}\noindent{\ecv@small\itshape\color{ecv@color@sep}\ecvlabel{cefrlevels}}\par\fi%
 }
 
 % ============================================================
-% PERSONAL SKILLS
+% SKILLS
 % ============================================================
-% Internal storage for skills
 \newcommand{\ecv@skillstitle}{}
 \newcommand{\ecv@skillslist}{}
 
@@ -738,46 +555,22 @@
     \renewcommand{\ecv@skillslist}{}%
     \renewcommand{\ecv@skillstitle}{#1}%
     }{%
-    \vspace{8pt}%
-    \noindent%
-    \ifdefempty{\ecv@skillstitle}{}{%
-        \textbf{\ecv@skillstitle}%
-        \color{ecv@color@highlight}%
-        \ecv@sep%
-    }%
-    {%
-        \color{ecv@color@highlight}%
-        \ecv@skillslist%
-    }\normalcolor%
-    \par%
+    \ifdefempty{\ecv@skillstitle}{\ecv@entrygap{0pt}{5.7pt}}{\ecv@entrygap{0pt}{5.7pt}{\color{ecv@color@highlight}\textbf{\ecv@skillstitle}}\par\vspace{9.7pt}\noindent}%
+    {\color{ecv@color@black}\ecv@skillslist}%
+    \par\vspace{4pt}%
 }
 
 % ============================================================
 % DRIVING LICENCES
 % ============================================================
-% Internal storage for licences
 \newcommand{\ecv@licenceslist}{}
 
-\newcommand{\ecv@drivinglicenceitem}[1]{%
-    \vspace{8pt}%
-    \noindent%
-    \textbf{\ecv@label@drivinglicence~#1}%
-    \par%
-}
-
 \newcommand{\ecvdrivinglicence}[1]{%
-    \ifdefempty{\ecv@licenceslist}{%
-        \renewcommand{\ecv@licenceslist}{\ecv@drivinglicenceitem{#1}}%
-    }{%
-        \gappto{\ecv@licenceslist}{\ecv@drivinglicenceitem{#1}}%
-    }%
+    \ifdefempty{\ecv@licenceslist}{\gdef\ecv@licenceslist{#1}}{\xappto\ecv@licenceslist{\unexpanded{,\ #1}}}%
 }
 
 \newenvironment{ecvdrivinglicences}[1][]{%
-    \renewcommand{\ecv@licenceslist}{}%
+    \gdef\ecv@licenceslist{}%
 }{%
-    {%
-        \color{ecv@color@highlight}%
-        \ecv@licenceslist%
-    }\normalcolor%
+    \par\noindent{\color{ecv@color@black}\textbf{\ecvlabel{drivinglicence}:}~\ecv@licenceslist}\par\vspace{4pt}%
 }

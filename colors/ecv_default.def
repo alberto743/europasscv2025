@@ -18,7 +18,7 @@
 \ProvidesFile{ecv_default.def}[2026-05-20 europasscv2025 Default color scheme]
 %
 \definecolor{ecv@color@accent}{HTML}{F5F5F5}
-\definecolor{ecv@color@text}{HTML}{5A5959}
+\definecolor{ecv@color@text}{HTML}{000000}
 \definecolor{ecv@color@border}{HTML}{000000}
 \definecolor{ecv@color@title}{HTML}{505050}
 \definecolor{ecv@color@info}{HTML}{000000}
