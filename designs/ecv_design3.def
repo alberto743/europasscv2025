@@ -49,7 +49,7 @@
         \parbox[t]{480pt}{\RaggedRight\ecv@fs{10}{19.2}\color{ecv@d@text}%
             \ecv@d@items{nationality,dob,gender,phone,email,social,website,address}}%
     }%
-    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap\relax}%
+    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
@@ -129,7 +129,7 @@
 }{%
     \ifdefempty{\ecv@mtlist}{}{\par\noindent{\bfseries\ecv@fs{11}{13}\ecvlabel{mothertongue}:}\ {\ecv@fs{11}{13}\ecv@mtlistcase}\par\vspace{3pt}}%
     \ifdefempty{\ecv@langrows}{}{%
-        \par\noindent{\bfseries\ecvlabel{otherlanguages}:}\par\vspace{-2pt}%
+        \par\noindent{\bfseries\ecvlabel{otherlanguages}:}\par\nopagebreak\vspace{-2pt}%
         \ecv@langrows%
     }%
     \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{4.1pt}\noindent{\ecv@small\itshape\color{ecv@d@date}\ecvlabel{cefrlevels}}\par\fi\fi\global\ecv@d@afterentrytrue%
@@ -141,7 +141,7 @@
     \global\advance\ecv@langrow by 1\relax%
     \ifodd\ecv@langrow\gappto{\ecv@langrows}{\noindent}\fi%
     \gappto{\ecv@langrows}{\makebox[271.5pt][l]{\ecv@d@lang{#1}{#2}{#3}{#4}{#5}{#6}}}%
-    \ifodd\ecv@langrow\else\gappto{\ecv@langrows}{\par\vspace{11pt}}\fi%
+    \ifodd\ecv@langrow\else\gappto{\ecv@langrows}{\par\vspace{15.3pt}}\fi%
 }
 \newcommand{\ecv@d@lang}[6]{%
     \begin{minipage}[t]{265pt}\RaggedRight\setlength{\parskip}{0pt}%

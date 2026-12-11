@@ -73,15 +73,18 @@
         \ecv@d@sidecat{address,email,phone,website,social}}}%
     \savebox{\ecv@birthbox}{\parbox[t]{175pt}{\ecv@fs{10}{19.5}\color{ecv@d@text}\setlength{\parskip}{0pt}%
         \def\ecv@it@simple##1##2##3{\ecv@d@birth{##1}{##2}{##3}}\ecv@d@sidecat{dob,gender,nationality}}}%
-    \setlength{\ecv@header@height}{\dimexpr 64.8pt-\ecv@margin@top-\topskip+\ecv@d@headergap\relax}%
+    \count@=0\relax
+    \ifdefempty{\ecv@cat@dob}{}{\advance\count@ by 1\relax}\ifdefempty{\ecv@cat@gender}{}{\advance\count@ by 1\relax}\ifdefempty{\ecv@cat@nationality}{}{\advance\count@ by 1\relax}%
+    \edef\ecv@d@up{\the\dimexpr 23.2pt*\numexpr 2-\count@\relax\relax}%
+    \setlength{\ecv@header@height}{\dimexpr 64.8pt-\ecv@margin@top-\topskip+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
     \noindent\vspace*{\ecv@header@height}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
         \node[anchor=base,inner sep=0pt,text width=190pt,align=center] at ([xshift=94.4pt,yshift=-51.8pt]current page.north west)%
             {\color{ecv@d@text}\ecv@fs{16}{20}\bfseries\ecv@info@name};%
         \node[anchor=north west,inner sep=0pt] at ([xshift=9.4pt,yshift=-80pt+8pt]current page.north west){\usebox{\ecv@birthbox}};%
-        \node[anchor=base west,inner sep=0pt] at ([xshift=9.4pt,yshift=-145.8pt]current page.north west){\color{ecv@d@text}\ecv@fs{14}{17}\bfseries\ecv@upper{\ecvlabel{contact}}};%
-        \node[anchor=north west,inner sep=0pt] at ([xshift=32pt,yshift=-169.7pt+9.7pt]current page.north west){\usebox{\ecv@headerbox}};%
+        \node[anchor=base west,inner sep=0pt] at ([xshift=9.4pt,yshift=-145.8pt+\ecv@d@up]current page.north west){\color{ecv@d@text}\ecv@fs{14}{17}\bfseries\ecv@upper{\ecvlabel{contact}}};%
+        \node[anchor=north west,inner sep=0pt] at ([xshift=32pt,yshift=-169.7pt+9.7pt+\ecv@d@up]current page.north west){\usebox{\ecv@headerbox}};%
     \end{tikzpicture}%
     \par\nopagebreak\global\ecv@firstsectiontrue%
 }
@@ -186,5 +189,5 @@
     \ecv@skillslist\par\global\ecv@d@afterskillstrue%
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \textcolor{ecv@d@sep}{\textbar}\ #1}}}
-\renewcommand{\ecvdrivinglicence}[1]{\ecv@d@gap{0pt}{2pt}\ecv@d@indent\ecv@d@begin{3.4pt}{\bfseries\ecvlabel{drivinglicence}:}~#1\ecv@d@dedent\ecv@d@end{0pt}\vspace{7.2pt}}
+\renewcommand{\ecvdrivinglicence}[1]{\ecv@d@gap{0pt}{-13.5pt}\ecv@d@indent\ecv@d@begin{3.4pt}{\bfseries\ecvlabel{drivinglicence}:}~#1\ecv@d@dedent\ecv@d@end{0pt}\vspace{7.2pt}}
 \endinput

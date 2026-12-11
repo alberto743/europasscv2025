@@ -55,7 +55,7 @@
         \parbox[t]{538.6pt}{\RaggedRight\ecv@fs{10}{19.95}\color{ecv@d@text}\setlength{\parskip}{0pt}%
             \ecv@d@items{address}\par\ecv@d@items{email,phone,website,social}\par\ecv@d@items{dob,gender,nationality}}%
     }%
-    \setlength{\ecv@header@height}{\dimexpr 89.7pt+\dp\ecv@headerbox+\ecv@d@headergap\relax}%
+    \setlength{\ecv@header@height}{\dimexpr 89.7pt+\dp\ecv@headerbox+\ecv@d@headergap+\ecv@logoroom pt-32.6pt\relax}%
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
@@ -70,8 +70,8 @@
 % --- sections: the title right-aligned in the left column, a rule beside it
 \newcommand{\ecv@d@headvskip}{10.5pt}
 \renewcommand{\ecvsection}[1]{%
-    \par\ifecv@d@afterwork\vspace{-4pt}\global\ecv@d@afterworkfalse\fi\ifecv@d@afterentry\vspace{-9.3pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{38.3pt}\hrule height 0pt\nobreak\vspace{-24.6pt}\fi\global\ecv@firstentrytrue%
-    \noindent\llap{\parbox[t]{\ecv@d@leftw}{\uchyph=1 \RaggedLeft\color{ecv@d@title}\ecv@section\bfseries\ecv@upper{#1}}\hspace{\ecv@d@leftgap}}%
+    \par\ifecv@d@afterwork\vspace{-4pt}\global\ecv@d@afterworkfalse\fi\ifecv@d@afterentry\vspace{-9.3pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{26.3pt}\hrule height 0pt\nobreak\vspace{-12.6pt}\fi\global\ecv@firstentrytrue%
+    \noindent\llap{\parbox[t]{142pt}{\uchyph=1 \RaggedLeft\color{ecv@d@title}\ecv@section\bfseries\ecv@upper{#1}}\hspace{\ecv@d@leftgap}}%
     \rlap{\hspace{0.2pt}\raisebox{3.9pt}{\textcolor{ecv@d@rule}{\rule{416pt}{0.75pt}}}}\par\nopagebreak\prevdepth=-1000pt\vspace{\ecv@d@headvskip}%
     \normalcolor\ecv@body\ignorespaces%
 }
@@ -145,7 +145,7 @@
     \gappto{\ecv@langrows}{\ecv@d@lang{#1}{#2}{#3}{#4}{#5}{#6}}%
 }
 \newcommand{\ecv@d@lang}[6]{%
-    \par\noindent{\color{ecv@d@title}\ecv@fs{11}{13}\bfseries #1}\par\vspace{-2.0pt}%
+    \par\noindent{\color{ecv@d@title}\ecv@fs{11}{13}\bfseries #1}\par\nopagebreak\vspace{-2.0pt}%
     \noindent\begin{minipage}[t]{310pt}\color{ecv@d@grey}\ecv@fs{10}{18}\setlength{\parskip}{0pt}\RaggedRight%
     \ecv@d@level{listening}{#2}\ecv@d@level{reading}{#3}\ecv@d@level{writing}{#6}\ecv@d@level{spokenproduction}{#4}\ecv@d@level{spokeninteraction}{#5}\end{minipage}\par\vspace{9.3pt}%
 }
