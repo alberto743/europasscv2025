@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Indirizzo}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@awarding-institution}{Istituto che rilascia la qualifica}
 \csdef{ecv@label@business-sector@alt}{Impresa o settore}
 \csdef{ecv@label@business-sector}{Impresa o settore}
 \csdef{ecv@label@cefrlevels}{Livelli: A1 e A2: Livello elementare B1 e B2: Livello intermedio C1 e C2: Livello avanzato}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Dipartimento}
 \csdef{ecv@label@dob}{Data di nascita}
 \csdef{ecv@label@drivinglicence}{Patente di guida}
+\csdef{ecv@label@email@alt}{E-mail}
 \csdef{ecv@label@email}{Indirizzo e-mail}
 \csdef{ecv@label@eqf-level}{Livello EQF}
 \csdef{ecv@label@eqf}{Livello EQF}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Altre lingue}
 \csdef{ecv@label@other}{Altro}
 \csdef{ecv@label@page}{Pagina}
+\csdef{ecv@label@phone@alt}{Telefono}
 \csdef{ecv@label@phone}{Numero di telefono}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Editore}

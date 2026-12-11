@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabve}
 \csdef{ecv@label@address}{Adrese}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@awarding-institution}{Piešķīrusī iestāde}
 \csdef{ecv@label@business-sector@alt}{Nozare}
 \csdef{ecv@label@business-sector}{Nozare}
 \csdef{ecv@label@cefrlevels}{Līmeņi: A1 un A2: pamatlīmenis; B1 un B2: patstāvīgs lietotājs; C1 un C2: kompetents lietotājs}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Departaments/nodaļa}
 \csdef{ecv@label@dob}{Dzimšanas datums}
 \csdef{ecv@label@drivinglicence}{Transportlīdzekļa vadītāja tiesības}
+\csdef{ecv@label@email@alt}{E-pasts}
 \csdef{ecv@label@email}{E-pasta adrese}
 \csdef{ecv@label@eqf-level}{EKI līmenis}
 \csdef{ecv@label@eqf}{Līmenis Eiropas kvalifikāciju ietvarstruktūrā (EKI)}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Cita(-s) valoda(-s)}
 \csdef{ecv@label@other}{Cita}
 \csdef{ecv@label@page}{Lapa}
+\csdef{ecv@label@phone@alt}{Tālrunis}
 \csdef{ecv@label@phone}{Tālruņa numurs}
 \csdef{ecv@label@pinterest}{"Pinterest"}
 \csdef{ecv@label@publisher}{Publicētājs}

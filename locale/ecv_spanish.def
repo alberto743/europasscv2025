@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabue}
 \csdef{ecv@label@address}{Dirección}
 \csdef{ecv@label@authors}{Autores}
+\csdef{ecv@label@awarding-institution}{Institución que concede el título}
 \csdef{ecv@label@business-sector@alt}{Actividad o sector}
 \csdef{ecv@label@business-sector}{Actividad o sector}
 \csdef{ecv@label@cefrlevels}{Niveles: A1 y A2 (usuario básico), B1 y B2 (usuario independiente), C1 y C2 (usuario competente)}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Departamento o servicio}
 \csdef{ecv@label@dob}{Fecha de nacimiento}
 \csdef{ecv@label@drivinglicence}{Permiso de conducción}
+\csdef{ecv@label@email@alt}{Correo electrónico}
 \csdef{ecv@label@email}{Dirección de correo electrónico}
 \csdef{ecv@label@eqf-level}{Nivel en el MEC}
 \csdef{ecv@label@eqf}{Nivel del MEC}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Otro(s) idioma(s)}
 \csdef{ecv@label@other}{Otros}
 \csdef{ecv@label@page}{Página}
+\csdef{ecv@label@phone@alt}{Teléfono}
 \csdef{ecv@label@phone}{Número de teléfono}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Editor}

@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adress}
 \csdef{ecv@label@authors}{Författare}
+\csdef{ecv@label@awarding-institution}{Utfärdande institution}
 \csdef{ecv@label@business-sector@alt}{Verksamhetsområde eller näringsgren}
 \csdef{ecv@label@business-sector}{Verksamhetsområde eller bransch}
 \csdef{ecv@label@cefrlevels}{Nivåer: A1 och A2 – baskunskaper, B1 och B2 – medelgoda kunskaper, C1 och C2 – avancerade kunskaper}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Avdelning}
 \csdef{ecv@label@dob}{Födelsedatum}
 \csdef{ecv@label@drivinglicence}{Körkort}
+\csdef{ecv@label@email@alt}{Mejladress}
 \csdef{ecv@label@email}{Mejladress}
 \csdef{ecv@label@eqf-level}{EQF-nivå}
 \csdef{ecv@label@eqf}{EQF-nivå}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Annat språk}
 \csdef{ecv@label@other}{Annat}
 \csdef{ecv@label@page}{Sida}
+\csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Ansvarig organisation}

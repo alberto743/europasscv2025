@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{An tSiombáib}
 \csdef{ecv@label@address}{Seoladh}
 \csdef{ecv@label@authors}{Údair}
+\csdef{ecv@label@awarding-institution}{Institiúid an bhronnta}
 \csdef{ecv@label@business-sector@alt}{Gnó nó earnáil}
 \csdef{ecv@label@business-sector}{Gnó nó earnáil}
 \csdef{ecv@label@cefrlevels}{Leibhéil: A1 agus A2: Bunúsáideoir; B1 agus B2: Úsáideoir neamhspleách; C1 agus C2: Úsáideoir cumasach}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Roinn}
 \csdef{ecv@label@dob}{Dáta breithe}
 \csdef{ecv@label@drivinglicence}{Ceadúnas Tiomána}
+\csdef{ecv@label@email@alt}{Ríomhphost}
 \csdef{ecv@label@email}{Seoladh ríomhphoist}
 \csdef{ecv@label@eqf-level}{Leibhéal EQF}
 \csdef{ecv@label@eqf}{Leibhéal EQF}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Teanga/teangacha eile}
 \csdef{ecv@label@other}{Eile}
 \csdef{ecv@label@page}{Leathanach}
+\csdef{ecv@label@phone@alt}{Guthán}
 \csdef{ecv@label@phone}{Uimhir ghutháin}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Foilsitheoir}

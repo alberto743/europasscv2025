@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Osoite}
 \csdef{ecv@label@authors}{Tekijät}
+\csdef{ecv@label@awarding-institution}{Myöntävä taho}
 \csdef{ecv@label@business-sector@alt}{Toimiala}
 \csdef{ecv@label@business-sector}{Toimiala}
 \csdef{ecv@label@cefrlevels}{Tasot: A1 ja A2: Perustason kielitaito B1 ja B2: Itsenäisen kielenkäyttäjän kielitaito C1 ja C2: Taitavan kielenkäyttäjän kielitaito}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Osasto}
 \csdef{ecv@label@dob}{Syntymäaika}
 \csdef{ecv@label@drivinglicence}{Ajokortti}
+\csdef{ecv@label@email@alt}{Sähköpostiosoite}
 \csdef{ecv@label@email}{Sähköpostiosoite}
 \csdef{ecv@label@eqf-level}{EQF-taso}
 \csdef{ecv@label@eqf}{EQF-taso}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Muu kieli / Muut kielet}
 \csdef{ecv@label@other}{Muu}
 \csdef{ecv@label@page}{Sivu}
+\csdef{ecv@label@phone@alt}{Puhelin}
 \csdef{ecv@label@phone}{Puhelinnumero}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Julkaisija}

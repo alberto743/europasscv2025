@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabve}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@awarding-institution}{Ustanova koja je dodijelila kvalifikaciju}
 \csdef{ecv@label@business-sector@alt}{Poduzeće ili sektor}
 \csdef{ecv@label@business-sector}{Poduzeće ili sektor}
 \csdef{ecv@label@cefrlevels}{Razine: A1 i A2: temeljni korisnik; B1 i B2: samostalni korisnik; C1 i C2: iskusni korisnik}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Služba}
 \csdef{ecv@label@dob}{Datum rođenja}
 \csdef{ecv@label@drivinglicence}{Vozačka dozvola}
+\csdef{ecv@label@email@alt}{E-adresa}
 \csdef{ecv@label@email}{E-adresa}
 \csdef{ecv@label@eqf-level}{Razina Europskoga kvalifikacijskog okvira}
 \csdef{ecv@label@eqf}{Razina prema Europskom kvalifikacijskom okviru}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Drugi jezici}
 \csdef{ecv@label@other}{Ostalo}
 \csdef{ecv@label@page}{Stranica}
+\csdef{ecv@label@phone@alt}{Telefonski broj}
 \csdef{ecv@label@phone}{Telefonski broj}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Izdavač}

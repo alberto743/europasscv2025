@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Aadress}
 \csdef{ecv@label@authors}{Autorid}
+\csdef{ecv@label@awarding-institution}{Auhinna andnud asutus}
 \csdef{ecv@label@business-sector@alt}{Ettevõtte tüüp või tegevusvaldkond}
 \csdef{ecv@label@business-sector}{Ettevõtte tüüp või tegevusvaldkond}
 \csdef{ecv@label@cefrlevels}{Tasemed: A1 ja A2: algtasemel keelekasutaja; B1 ja B2: iseseisev keelekasutaja; C1 ja C2: vilunud keelekasutaja}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Osakond}
 \csdef{ecv@label@dob}{Sünnikuupäev}
 \csdef{ecv@label@drivinglicence}{Juhiluba}
+\csdef{ecv@label@email@alt}{e-post}
 \csdef{ecv@label@email}{E-posti aadress}
 \csdef{ecv@label@eqf-level}{EQFi tase}
 \csdef{ecv@label@eqf}{Euroopa kvalifikatsiooniraamistiku tase}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Muu(d) keel(ed)}
 \csdef{ecv@label@other}{Muu}
 \csdef{ecv@label@page}{Lehekülg}
+\csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefoninumber}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Teabe avaldanud}

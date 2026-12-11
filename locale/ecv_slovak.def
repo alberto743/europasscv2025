@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@awarding-institution}{Udeľujúca inštitúcia}
 \csdef{ecv@label@business-sector@alt}{Oblasť činnosti alebo odvetvie}
 \csdef{ecv@label@business-sector}{Oblasť činnosti alebo odvetvie}
 \csdef{ecv@label@cefrlevels}{Úrovne: A1 a A2: Základný používateľ; B1 a B2: Samostatný používateľ; C1 a C2: Skúsený používateľ}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Oddelenie}
 \csdef{ecv@label@dob}{Dátum narodenia}
 \csdef{ecv@label@drivinglicence}{Vodičský preukaz}
+\csdef{ecv@label@email@alt}{E-mail}
 \csdef{ecv@label@email}{E-mailová adresa}
 \csdef{ecv@label@eqf-level}{Úroveň v európskom kvalifikačnom rámci (EKR)}
 \csdef{ecv@label@eqf}{Úroveň EKR}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Ďalší jazyk}
 \csdef{ecv@label@other}{Iné}
 \csdef{ecv@label@page}{Strana}
+\csdef{ecv@label@phone@alt}{Telefónne číslo}
 \csdef{ecv@label@phone}{Telefónne číslo}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Subjekt, ktorý informácie zverejnil}

@@ -6,20 +6,12 @@
 % the LaTeX Project Public License, either version 1.3 of this license
 % or (at your option) any later version.
 \ProvidesFile{ecv_design3.def}[2026 europasscv2025 design 3]
+\input{designs/ecv_shared.def}
 %
-\definecolor{ecv@d@frame}{HTML}{82ACD9}
-\definecolor{ecv@d@title}{HTML}{0C56A5}
-\definecolor{ecv@d@icon}{HTML}{214493}
-\definecolor{ecv@d@text}{HTML}{565656}
-\definecolor{ecv@d@grey}{HTML}{6B6B6B}
-\definecolor{ecv@d@date}{HTML}{757575}
-\definecolor{ecv@d@rule}{HTML}{979797}
-\renewcommand{\normalcolor}{\color{ecv@d@text}}
 \renewcommand{\ecv@body}{\ecv@fs{10}{13}}
 \renewcommand{\ecv@small}{\ecv@fs{10}{13}}
 \renewcommand{\ecv@section}{\ecv@fs{11}{13}}
 \renewcommand{\ecv@detaillabel}[1]{{\ecv@semibold #1}}
-\IfFontExistsTF{Open Sans Semibold}{\newfontfamily\ecv@semibold{Open Sans Semibold}}{\newcommand{\ecv@semibold}{\bfseries}}
 \renewcommand{\ecv@heavy}{\bfseries}
 % every detail label has its colon in this design, also those of the education
 \renewcommand{\ecv@dlabel}[1]{\ifcsname ecv@label@#1@alt\endcsname\csname ecv@label@#1@alt\endcsname\else\ecvlabel{#1}\fi\ifx\ecv@colon\@empty:\fi}
@@ -41,7 +33,7 @@
     \fancyfoot[C]{%
         \begin{tikzpicture}[remember picture,overlay]%
             \ifecv@nototpages\else%
-                \node[anchor=base east,inner sep=0pt,text=ecv@d@frame] at ([xshift=-27.5pt,yshift=23.8pt]current page.south east){\ecv@fs{10}{12}\thepage\,/\,\pageref*{LastPage}};%
+                \node[anchor=base east,inner sep=0pt,text=ecv@d@frame] at ([xshift=-25.1pt,yshift=24.8pt]current page.south east){\ecv@fs{10}{12}\thepage\,/\,\pageref*{LastPage}};%
             \fi%
             \ifecv@nologo\else\ifnum\value{page}=1\ecv@d@placelogo\else\ifecv@logoall\ecv@d@placelogo\fi\fi\fi%
         \end{tikzpicture}%
@@ -68,37 +60,6 @@
     \par\nopagebreak\global\ecv@firstsectiontrue%
 }
 \newcommand{\ecv@d@headergap}{22.3pt}
-% the items of the categories in the list, in that order
-\newcommand{\ecv@d@items}[1]{%
-    \global\ecv@d@firstitemtrue%
-    \forcsvlist{\ecv@d@cat}{#1}%
-}
-\newif\ifecv@d@firstitem
-\newif\ifecv@d@afterentry
-\newcommand{\ecv@d@cat}[1]{\csname ecv@cat@#1\endcsname}
-\newcommand{\ecv@d@clear}[1]{\csgdef{ecv@dt@#1}{}}
-\newcommand{\ecv@d@collect}[1]{\expandafter\ifdefempty\csname ecv@dt@#1\endcsname{}{\ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\gappto\ecv@details{\ecv@sep}\fi\expandafter\gappto\expandafter\ecv@details\csname ecv@dt@#1\endcsname}}
-\newcommand{\ecv@d@item}[3]{%
-    \ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\hspace{9pt}\fi%
-    \ecv@nobreak{\ifblank{#1}{}{\ecv@d@icon{#1}\hspace{3pt}}\textbf{#2:}\ #3}%
-}
-\renewcommand{\ecv@it@simple}[3]{\ecv@d@item{#1}{#2}{#3}}
-\renewcommand{\ecv@it@phone}[3]{\ecv@d@item{phone}{\ecvlabel{phone}}{#3}}
-\renewcommand{\ecv@it@address}[5]{\ecv@d@item{pin}{#1}{#2\ifblank{#3#4}{}{, #3 #4}\ifblank{#5}{}{\ (#5)}}}
-% icons of the font of the editor
-\newcommand{\ecv@d@icon}[1]{%
-    {\color{ecv@d@icon}\ecv@fs{10}{10}%
-    \ifstrequal{#1}{pin}{\faMapMarker*}{%
-    \ifstrequal{#1}{phone}{\faPhone*}{%
-    \ifstrequal{#1}{mail}{\faEnvelope}{%
-    \ifstrequal{#1}{globe}{\faGlobe}{%
-    \ifstrequal{#1}{linkedin}{\faLinkedin}{%
-    \ifstrequal{#1}{facebook}{\faFacebook}{%
-    \ifstrequal{#1}{twitter}{\faTwitter}{%
-    \ifstrequal{#1}{instagram}{\faInstagram}{%
-    \ifstrequal{#1}{youtube}{\faYoutube}{%
-    \ifstrequal{#1}{pinterest}{\faPinterest}{%
-    \ifstrequal{#1}{tumblr}{\faTumblr}{\faLink}}}}}}}}}}}}}
 
 % --- sections: a blue title and a rule below
 \renewcommand{\ecvsection}[1]{%
@@ -111,7 +72,6 @@
 % --- entries
 \renewcommand{\ecv@entrygap}[2]{\par\global\ecv@d@afterentrytrue\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi\noindent}
 \newcommand{\ecv@d@date}[1]{\ifblank{#1}{}{{\color{ecv@d@date}[\ifdefempty{\ecv@entry@plain}{\,}{}#1\ifdefempty{\ecv@entry@plain}{\,}{}]}}}
-\newcommand{\ecv@d@dgap}{0pt}
 % work experience: employer line, details, title, dates, description. Education: title, institution and dates, details.
 \RenewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
@@ -131,21 +91,6 @@
     }%
     \ecv@entry@showlink%
 }
-\newcommand{\ecv@detailkeys}{city,country,final-grade,eqf-level,credit-type,credits,thesis,field-of-study,business-sector,department,website,authors,journal,publisher,volume,reference,referee-email,referee-phone}
-% the details of an entry in the order given, between the separators of the entry kind
-\newcommand{\ecv@d@details}[2]{%
-    \begingroup%
-    \expandafter\forcsvlist\expandafter\ecv@d@clear\expandafter{\ecv@detailkeys}%
-    \ifblank{#1}{}{\renewcommand{\ecv@sep}{#1}}%
-    \ifdefempty{\ecv@entry@city}{}{\ecvdetail{city}{\ecv@entry@city}}%
-    \ifdefempty{\ecv@entry@country}{}{\ecvdetail{country}{\ecv@entry@country}}%
-    \ecv@entry@details%
-    \gdef\ecv@details{}\global\ecv@d@firstitemtrue%
-    \forcsvlist{\ecv@d@collect}{#2}%
-    \ifdefempty{\ecv@details}{}{\vspace{\ecv@d@dgap}\noindent{\ecv@small\color{ecv@d@text}\ecv@details}\par}%
-    \endgroup%
-}
-\newcommand{\ecv@d@description}{\ifdefempty{\ecv@entry@desc}{}{\noindent{\ecv@body\color{ecv@d@text}\ecv@entry@desc}\par}}
 \renewcommand{\ecv@entry@showlink}{\ifdefempty{\ecv@entry@link}{}{\par\vspace{6.5pt}\noindent{\ecv@small\ecv@semibold\ecvlabel{link}:}~{\ecv@entry@link}\par\vspace{4.8pt}}}
 % every other kind: [ dates ] place, then the bold title with the description after it, then the details
 \RenewDocumentCommand{\ecvitem}{m}{%
@@ -205,16 +150,15 @@
         \ecv@d@level{listening}{#2}\ecv@d@level{reading}{#3}\ecv@d@level{writing}{#6}\ecv@d@level{spokenproduction}{#4}\ecv@d@level{spokeninteraction}{#5}%
     \end{minipage}%
 }
-\newcommand{\ecv@d@level}[2]{\ifblank{#2}{}{{\bfseries\ecv@upper{\ecvlabel{#1}}}\ #2\hspace{6pt}\allowbreak}}
 
 % --- skills and driving licences
 \renewenvironment{ecvskills}[1][]{%
     \renewcommand{\ecv@skillslist}{}\renewcommand{\ecv@skillstitle}{#1}%
 }{%
-    \ecv@entrygap{0.9pt}{11.1pt}%
+    \ecv@entrygap{0.9pt}{10pt}%
     \ifdefempty{\ecv@skillstitle}{}{{\color{ecv@d@title}\ecv@body\bfseries\ecv@skillstitle}\par\vspace{13.4pt}\noindent}%
     \ecv@skillslist\par\vspace{1pt}%
 }
 \renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \ /\ \ #1}}}
-\renewcommand{\ecvdrivinglicence}[1]{\par\global\ecv@d@afterentrytrue\noindent{\bfseries\ecvlabel{drivinglicence}:}~{\color{ecv@d@date}#1}\par\vspace{2pt}}
+\renewcommand{\ecvdrivinglicence}[1]{\par\global\ecv@d@afterentrytrue\noindent{\bfseries\ecvlabel{drivinglicence}:}~{\color{ecv@d@date}#1}\par\vspace{1pt}}
 \endinput

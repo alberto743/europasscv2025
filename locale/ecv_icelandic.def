@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Simbabve}
 \csdef{ecv@label@address}{Heimilisfang}
 \csdef{ecv@label@authors}{Höfundar}
+\csdef{ecv@label@awarding-institution}{Stofnunin sem gaf út viðurkenninguna}
 \csdef{ecv@label@business-sector@alt}{Atvinnugrein eða svæði}
 \csdef{ecv@label@business-sector}{Starfsemi eða bransi}
 \csdef{ecv@label@cefrlevels}{Færnistig: A1 og A2: Grunnnotandi; B1 og B2: Sjálfstæður notandi; C1 og C2: Fær notandi}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Deild}
 \csdef{ecv@label@dob}{Fæðingardagur}
 \csdef{ecv@label@drivinglicence}{Ökuskírteini}
+\csdef{ecv@label@email@alt}{Tölvupóstfang}
 \csdef{ecv@label@email}{Netfang}
 \csdef{ecv@label@eqf-level}{Þrep í EQF}
 \csdef{ecv@label@eqf}{EQF-þrep}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Önnur tungumál}
 \csdef{ecv@label@other}{Annað}
 \csdef{ecv@label@page}{Blaðsíða}
+\csdef{ecv@label@phone@alt}{Sími}
 \csdef{ecv@label@phone}{Símanúmer}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Útgefandi}

@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Ζιμπάμπουε}
 \csdef{ecv@label@address}{Διεύθυνση}
 \csdef{ecv@label@authors}{Συγγραφείς}
+\csdef{ecv@label@awarding-institution}{Ίδρυμα απονομής διπλώματος}
 \csdef{ecv@label@business-sector@alt}{Επιχείρηση ή κλάδος}
 \csdef{ecv@label@business-sector}{Βιομηχανικός κλάδος ή τομέας}
 \csdef{ecv@label@cefrlevels}{Επίπεδα: A1 και A2: Βασικός χρήστης· B1 και B2: Ανεξάρτητος χρήστης· C1 και C2: Έμπειρος χρήστης}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Τμήμα}
 \csdef{ecv@label@dob}{Ημερομηνία γέννησης}
 \csdef{ecv@label@drivinglicence}{Άδεια οδήγησης}
+\csdef{ecv@label@email@alt}{Email}
 \csdef{ecv@label@email}{Ηλεκτρονική διεύθυνση}
 \csdef{ecv@label@eqf-level}{Επίπεδο ΕΠΕΠ}
 \csdef{ecv@label@eqf}{Επίπεδο ΕΠΕΠ}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Άλλη/-ες γλώσσα/-ες}
 \csdef{ecv@label@other}{Άλλο}
 \csdef{ecv@label@page}{Σελίδα}
+\csdef{ecv@label@phone@alt}{Τηλέφωνο}
 \csdef{ecv@label@phone}{Αριθμός τηλεφώνου}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Δημοσιεύτηκε από}

@@ -37,7 +37,7 @@ const LABELS = {
   "eqf-level": [`${C}education-training.eqf-level`], eqf: ["courses.eqf-level"], thesis: [`${C}education-training.thesis`], "field-of-study": [`${C}education-training.field-of-study`],
   credits: [`${C}education-training.credit-number`], "credit-type": [`${C}education-training.credit-type`], authors: [`${T1}publications.author`], journal: [`${T1}publications.journal-reference`],
   publisher: [`${T1}publications.publisher`], volume: [`${T1}publications.volume-pages`], reference: [`${T1}publications.reference`], "mode-of-learning": [`${C}certifications.modeOfLearning`],
-  name: [`${T1}recommendation.name`], "referee-email": [`${C}recommendation.email`], "referee-phone": [`${C}recommendation.phone`], page: [`${T1}footer.page`],
+  name: [`${T1}recommendation.name`], "awarding-institution": ["compact-cv-editor.templates.legacy-four.honour-award.institution"], "email@alt": [`${C}personal-information.email`], "phone@alt": [`${C}personal-information.phone`], "referee-email": [`${C}recommendation.email`], "referee-phone": [`${C}recommendation.phone`], page: [`${T1}footer.page`],
 };
 for (const m of ["blended", "hybrid", "online", "presential", "projectBased", "researchLabBased", "workBased"]) LABELS[`learning-${m.toLowerCase()}`] = [`${T1}certifications.learningMode.${m}`];
 const SECTIONS = ["work-experience", "education-training", "language", "profile-skills", "driving-licence", "publication", "honour-award", "projects", "volunteering", "membership", "social-or-political-activity", "creative-works", "hobbies-interests", "certifications", "recommendation"];

@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresă}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@awarding-institution}{Instituția emitentă}
 \csdef{ecv@label@business-sector@alt}{Sector de afaceri sau de activitate}
 \csdef{ecv@label@business-sector}{Întreprindere sau sector de activitate}
 \csdef{ecv@label@cefrlevels}{Niveluri: A1 și A2 Utilizator de bază B1 și B2 Utilizator independent C1 și C2 Utilizator experimentat}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Departament}
 \csdef{ecv@label@dob}{Data nașterii}
 \csdef{ecv@label@drivinglicence}{Permis de conducere}
+\csdef{ecv@label@email@alt}{E-mail}
 \csdef{ecv@label@email}{E-mail}
 \csdef{ecv@label@eqf-level}{Nivel CEC}
 \csdef{ecv@label@eqf}{Nivelul CEC}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Altă limbă (Alte limbi)}
 \csdef{ecv@label@other}{Altă variantă}
 \csdef{ecv@label@page}{Pagina}
+\csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Număr de telefon}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Editor}

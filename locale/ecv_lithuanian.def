@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabvė}
 \csdef{ecv@label@address}{Adresas}
 \csdef{ecv@label@authors}{Autoriai}
+\csdef{ecv@label@awarding-institution}{Suteikusi institucija}
 \csdef{ecv@label@business-sector@alt}{Įmonė, verslas arba sektorius}
 \csdef{ecv@label@business-sector}{Įmonė, verslas arba sektorius}
 \csdef{ecv@label@cefrlevels}{Lygiai: A1 ir A2: pradedantysis vartotojas B1 ir B2: pažengęs vartotojas C1 ir C2: įgudęs vartotojas}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Padalinys}
 \csdef{ecv@label@dob}{Gimimo data}
 \csdef{ecv@label@drivinglicence}{Vairuotojo pažymėjimas}
+\csdef{ecv@label@email@alt}{E. pašto adresas}
 \csdef{ecv@label@email}{El. pašto adresas}
 \csdef{ecv@label@eqf-level}{EKS lygis}
 \csdef{ecv@label@eqf}{EKS lygis}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Kita (-os) kalba (-os)}
 \csdef{ecv@label@other}{Kitas}
 \csdef{ecv@label@page}{Puslapis}
+\csdef{ecv@label@phone@alt}{Telefonas}
 \csdef{ecv@label@phone}{Telefono numeris}
 \csdef{ecv@label@pinterest}{"Pinterest"}
 \csdef{ecv@label@publisher}{Paskelbė}

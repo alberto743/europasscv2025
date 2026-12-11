@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Forfattere}
+\csdef{ecv@label@awarding-institution}{Lærestedet for prisen}
 \csdef{ecv@label@business-sector@alt}{Virksomhet eller næring}
 \csdef{ecv@label@business-sector}{Virksomhet eller sektor}
 \csdef{ecv@label@cefrlevels}{Nivå: A1 og A2: Basisbruker; B1 og B2: Selvstendig bruker; C1 og C2: Avansert bruker}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Avdeling}
 \csdef{ecv@label@dob}{Fødselsdato}
 \csdef{ecv@label@drivinglicence}{Førerkort}
+\csdef{ecv@label@email@alt}{E-post}
 \csdef{ecv@label@email}{Epostadresse}
 \csdef{ecv@label@eqf-level}{Nivå i EQF}
 \csdef{ecv@label@eqf}{EQF-nivå}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Andre språk}
 \csdef{ecv@label@other}{Annet}
 \csdef{ecv@label@page}{Side}
+\csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Publisere}

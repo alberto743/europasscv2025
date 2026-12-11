@@ -233,7 +233,7 @@
 \or
     \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{76pt}\setlength{\ecv@margin@left}{26.1pt}\setlength{\ecv@margin@right}{25.2pt}
 \or
-    \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{58pt}\setlength{\ecv@margin@left}{181pt}\setlength{\ecv@margin@right}{14pt}
+    \setlength{\ecv@margin@top}{15pt}\setlength{\ecv@margin@bottom}{57pt}\setlength{\ecv@margin@left}{163.3pt}\setlength{\ecv@margin@right}{25.2pt}
 \fi
 
 \geometry{
@@ -428,21 +428,22 @@
 }
 % the raw items the designs print: \ecv@it@simple{icon}{label}{value}, \ecv@it@phone{kind}{type}{number},
 % \ecv@it@address{type}{street}{postal code}{city}{country}; each design defines them
+\newcommand{\ecv@lab}[1]{\ecvlabel{#1}}
 \newcommand{\ecv@it@simple}[3]{}
 \newcommand{\ecv@it@phone}[3]{}
 \newcommand{\ecv@it@address}[5]{}
 \newcommand{\ecvname}[1]{\renewcommand{\ecv@info@name}{#1}}
-\newcommand{\ecvdateofbirth}[1]{\ecv@info@add{dob}{\ecvlabel{dob}}{#1}{\ecv@it@simple{}{\ecvlabel{dob}}{#1}}}
-\newcommand{\ecvgender}[1]{\ecv@info@add{gender}{\ecvlabel{gender}}{#1}{\ecv@it@simple{}{\ecvlabel{gender}}{#1}}}
-\newcommand{\ecvnationality}[1]{\ecv@info@add{nationality}{\ecvlabel{nationality}}{#1}{\ecv@it@simple{}{\ecvlabel{nationality}}{#1}}}
+\newcommand{\ecvdateofbirth}[1]{\ecv@info@add{dob}{\ecvlabel{dob}}{#1}{\ecv@it@simple{}{\ecv@lab{dob}}{#1}}}
+\newcommand{\ecvgender}[1]{\ecv@info@add{gender}{\ecvlabel{gender}}{#1}{\ecv@it@simple{}{\ecv@lab{gender}}{#1}}}
+\newcommand{\ecvnationality}[1]{\ecv@info@add{nationality}{\ecvlabel{nationality}}{#1}{\ecv@it@simple{}{\ecv@lab{nationality}}{#1}}}
 % \ecvaddress[joined text]{type}{street}{postal code}{city}{country}
 \NewDocumentCommand{\ecvaddress}{o m m m m m}{%
     \ecv@info@add{address}{\ecvlabel{address}}{\IfNoValueTF{#1}{#3, #4 #5, #6}{#1}\ifblank{#2}{}{\ (#2)}}{\ecv@it@address{#2}{#3}{#4}{#5}{#6}}}
 % \ecvphone[kind]{type}{number}: kind is mobile, home, work or other
 \NewDocumentCommand{\ecvphone}{O{other} m m}{%
     \ecv@info@add{phone}{\ecvlabel{phone}}{#3\ifblank{#2}{}{\ (#2)}}{\ecv@it@phone{#1}{#2}{#3}}}
-\newcommand{\ecvemail}[1]{\ecv@info@add{email}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}{\ecv@it@simple{mail}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}}}
-\newcommand{\ecvwebsite}[1]{\ecv@info@add{website}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}{\ecv@it@simple{globe}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}}
+\newcommand{\ecvemail}[1]{\ecv@info@add{email}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}{\ecv@it@simple{mail}{\ecv@lab{email}}{\ecvhref{mailto:#1}{#1}}}}
+\newcommand{\ecvwebsite}[1]{\ecv@info@add{website}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}{\ecv@it@simple{globe}{\ecv@lab{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}}
 \NewDocumentCommand{\ecvsocial}{O{} m m}{\ecv@info@add{social}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}{\ecv@it@simple{#1}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}}}
 \newcommand{\ecvim}[2]{\ecv@info@add{social}{#1}{#2}{\ecv@it@simple{}{#1}{#2}}}
 

@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabve}
 \csdef{ecv@label@address}{Naslov}
 \csdef{ecv@label@authors}{Avtorji}
+\csdef{ecv@label@awarding-institution}{Institucija izdajateljica}
 \csdef{ecv@label@business-sector@alt}{Področje/panoga}
 \csdef{ecv@label@business-sector}{Področje/panoga}
 \csdef{ecv@label@cefrlevels}{Stopnje: A1 in A2: osnovni uporabnik B1 in B2: samostojni uporabnik C1 in C2: usposobljeni uporabnik}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Oddelek}
 \csdef{ecv@label@dob}{Datum rojstva}
 \csdef{ecv@label@drivinglicence}{Vozniško dovoljenje}
+\csdef{ecv@label@email@alt}{E-pošta}
 \csdef{ecv@label@email}{E-naslov}
 \csdef{ecv@label@eqf-level}{Raven EOK}
 \csdef{ecv@label@eqf}{Raven EOK}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Drugi jeziki}
 \csdef{ecv@label@other}{Drugo}
 \csdef{ecv@label@page}{Stran}
+\csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonska številka}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Objavitelj}

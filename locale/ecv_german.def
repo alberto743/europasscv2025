@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Simbabwe}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Verfasst von}
+\csdef{ecv@label@awarding-institution}{Verleihende Einrichtung}
 \csdef{ecv@label@business-sector@alt}{Tätigkeitsbereich oder Branche}
 \csdef{ecv@label@business-sector}{Tätigkeitsbereich oder Branche}
 \csdef{ecv@label@cefrlevels}{Stufen: A1 und A2: Elementar; B1 und B2: Selbstständig; C1 und C2: Kompetent}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Abteilung}
 \csdef{ecv@label@dob}{Geburtsdatum}
 \csdef{ecv@label@drivinglicence}{Führerschein}
+\csdef{ecv@label@email@alt}{E-Mail-Adresse(n)}
 \csdef{ecv@label@email}{E-Mail-Adresse}
 \csdef{ecv@label@eqf-level}{EQR-Niveau}
 \csdef{ecv@label@eqf}{EQR-Niveau}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Weitere Sprache(n)}
 \csdef{ecv@label@other}{Sonstige}
 \csdef{ecv@label@page}{Seite}
+\csdef{ecv@label@phone@alt}{Telefonnummer}
 \csdef{ecv@label@phone}{Telefonnummer}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Veröffentlicht von}

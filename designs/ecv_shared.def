@@ -1,0 +1,69 @@
+% ecv_shared.def
+% What designs 3 and 4 of the web editor have in common: colours, the contact items by category,
+% the icons and the details line of an entry.
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+\ProvidesFile{ecv_shared.def}[2026 europasscv2025 shared by designs 3 and 4]
+
+\definecolor{ecv@d@frame}{HTML}{82ACD9}
+\definecolor{ecv@d@title}{HTML}{0C56A5}
+\definecolor{ecv@d@icon}{HTML}{214493}
+\definecolor{ecv@d@text}{HTML}{565656}
+\definecolor{ecv@d@grey}{HTML}{6B6B6B}
+\definecolor{ecv@d@date}{HTML}{757575}
+\definecolor{ecv@d@rule}{HTML}{979797}
+\IfFontExistsTF{Open Sans Semibold}{\newfontfamily\ecv@semibold{Open Sans Semibold}}{\newcommand{\ecv@semibold}{\bfseries}}
+\renewcommand{\normalcolor}{\color{ecv@d@text}}
+% the items of the categories in the list, in that order
+\newcommand{\ecv@d@items}[1]{%
+    \global\ecv@d@firstitemtrue%
+    \forcsvlist{\ecv@d@cat}{#1}%
+}
+\newif\ifecv@d@firstitem
+\newif\ifecv@d@afterentry
+\newcommand{\ecv@d@cat}[1]{\csname ecv@cat@#1\endcsname}
+\newcommand{\ecv@d@clear}[1]{\csgdef{ecv@dt@#1}{}}
+\newcommand{\ecv@d@collect}[1]{\expandafter\ifdefempty\csname ecv@dt@#1\endcsname{}{\ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\gappto\ecv@details{\ecv@sep}\fi\expandafter\gappto\expandafter\ecv@details\csname ecv@dt@#1\endcsname}}
+\newcommand{\ecv@d@item}[3]{%
+    \ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\hspace{9pt}\fi%
+    \ecv@nobreak{\ifblank{#1}{}{\ecv@d@icon{#1}\hspace{3pt}}\textbf{#2:}\ #3}%
+}
+\renewcommand{\ecv@it@simple}[3]{\ecv@d@item{#1}{#2}{#3}}
+\renewcommand{\ecv@it@phone}[3]{\ecv@d@item{phone}{\ecvlabel{phone}}{#3}}
+\renewcommand{\ecv@it@address}[5]{\ecv@d@item{pin}{#1}{#2\ifblank{#3#4}{}{, #3 #4}\ifblank{#5}{}{\ (#5)}}}
+\newcommand{\ecv@d@dgap}{0pt}
+% icons of the font of the editor
+\newcommand{\ecv@d@iconsize}{10pt}
+\newcommand{\ecv@detailkeys}{city,country,final-grade,eqf-level,credit-type,credits,thesis,field-of-study,business-sector,department,website,authors,journal,publisher,volume,reference,referee-email,referee-phone}
+% the details of an entry in the order given, between the separators of the entry kind
+\newcommand{\ecv@d@details}[2]{%
+    \begingroup%
+    \expandafter\forcsvlist\expandafter\ecv@d@clear\expandafter{\ecv@detailkeys}%
+    \ifblank{#1}{}{\renewcommand{\ecv@sep}{#1}}%
+    \ifdefempty{\ecv@entry@city}{}{\ecvdetail{city}{\ecv@entry@city}}%
+    \ifdefempty{\ecv@entry@country}{}{\ecvdetail{country}{\ecv@entry@country}}%
+    \ecv@entry@details%
+    \gdef\ecv@details{}\global\ecv@d@firstitemtrue%
+    \forcsvlist{\ecv@d@collect}{#2}%
+    \ifdefempty{\ecv@details}{}{\vspace{\ecv@d@dgap}\noindent{\ecv@small\color{ecv@d@text}\ecv@details}\par}%
+    \endgroup%
+}
+\newcommand{\ecv@d@description}{\ifdefempty{\ecv@entry@desc}{}{\noindent{\ecv@body\color{ecv@d@text}\ecv@entry@desc}\par}}
+% icons of the font of the editor
+\newcommand{\ecv@d@icon}[1]{%
+    {\color{ecv@d@icon}\fontsize{\ecv@d@iconsize}{\ecv@d@iconsize}\selectfont%
+    \ifstrequal{#1}{pin}{\faMapMarker*}{%
+    \ifstrequal{#1}{phone}{\faPhone*}{%
+    \ifstrequal{#1}{mail}{\faEnvelope}{%
+    \ifstrequal{#1}{globe}{\faGlobe}{%
+    \ifstrequal{#1}{linkedin}{\faLinkedin}{%
+    \ifstrequal{#1}{facebook}{\faFacebook}{%
+    \ifstrequal{#1}{twitter}{\faTwitter}{%
+    \ifstrequal{#1}{instagram}{\faInstagram}{%
+    \ifstrequal{#1}{youtube}{\faYoutube}{%
+    \ifstrequal{#1}{pinterest}{\faPinterest}{%
+    \ifstrequal{#1}{tumblr}{\faTumblr}{\faLink}}}}}}}}}}}}}
+\newcommand{\ecv@d@level}[2]{\ifblank{#2}{}{{\bfseries\ecv@upper{\ecvlabel{#1}}}\ #2\hspace{6pt}\allowbreak}}
+\endinput

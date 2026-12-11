@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Cím}
 \csdef{ecv@label@authors}{Szerzők}
+\csdef{ecv@label@awarding-institution}{Az elismerő intézmény}
 \csdef{ecv@label@business-sector@alt}{Ágazat/szervezet típusa}
 \csdef{ecv@label@business-sector}{Ágazat vagy szervezet}
 \csdef{ecv@label@cefrlevels}{Szintek: A1 és A2: Alapszintű nyelvhasználó; B1 és B2: Önálló nyelvhasználó; C1 és C2: Mesterfokú nyelvhasználó}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Szervezeti egység}
 \csdef{ecv@label@dob}{Születési idő}
 \csdef{ecv@label@drivinglicence}{Vezetői engedély}
+\csdef{ecv@label@email@alt}{E-mail-cím}
 \csdef{ecv@label@email}{E-mail-cím}
 \csdef{ecv@label@eqf-level}{EKKR-szint}
 \csdef{ecv@label@eqf}{Az európai képesítési keretrendszer (EKKR) szerinti szint}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{További nyelv(ek)}
 \csdef{ecv@label@other}{Egyéb}
 \csdef{ecv@label@page}{Oldal}
+\csdef{ecv@label@phone@alt}{Telefonszám}
 \csdef{ecv@label@phone}{Telefonszám}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Közzétevő}

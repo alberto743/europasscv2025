@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Iż-Żimbabwe}
 \csdef{ecv@label@address}{Indirizz}
 \csdef{ecv@label@authors}{Awturi}
+\csdef{ecv@label@awarding-institution}{Istituzzjoni li tippremja}
 \csdef{ecv@label@business-sector@alt}{Negozju jew settur}
 \csdef{ecv@label@business-sector}{Negozju jew settur}
 \csdef{ecv@label@cefrlevels}{Livelli: A1 u A2: Utent bażiku; B1 u B2: Utent indipendenti; C1 u C2: Utent profiċjenti}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Dipartiment}
 \csdef{ecv@label@dob}{Data tat-twelid}
 \csdef{ecv@label@drivinglicence}{Liċenzja tas-Sewqan}
+\csdef{ecv@label@email@alt}{Email}
 \csdef{ecv@label@email}{Indirizz tal-email}
 \csdef{ecv@label@eqf-level}{Livell fil-QEK}
 \csdef{ecv@label@eqf}{Livell tal-QEK}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Lingwa/i oħra}
 \csdef{ecv@label@other}{Ieħor}
 \csdef{ecv@label@page}{Paġna}
+\csdef{ecv@label@phone@alt}{Nru tat-telefown}
 \csdef{ecv@label@phone}{Numru tat-telefown}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Pubblikatur}

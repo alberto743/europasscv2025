@@ -255,6 +255,7 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autoři}
+\csdef{ecv@label@awarding-institution}{Instituce, která ocenění udělila}
 \csdef{ecv@label@business-sector@alt}{Odvětví nebo obor}
 \csdef{ecv@label@business-sector}{Odvětví nebo obor}
 \csdef{ecv@label@cefrlevels}{Úrovně: A1 a A2: uživatel základů jazyka (začátečník), B1 a B2: samostatný uživatel (mírně pokročilý), C1 a C2: zkušený uživatel (pokročilý)}
@@ -267,6 +268,7 @@
 \csdef{ecv@label@department}{Útvar}
 \csdef{ecv@label@dob}{Datum narození}
 \csdef{ecv@label@drivinglicence}{Řidičský průkaz}
+\csdef{ecv@label@email@alt}{E-mail}
 \csdef{ecv@label@email}{E-mailová adresa}
 \csdef{ecv@label@eqf-level}{Úroveň podle evropského rámce kvalifikací (EQF)}
 \csdef{ecv@label@eqf}{Úroveň podle evropského rámce kvalifikací}
@@ -300,6 +302,7 @@
 \csdef{ecv@label@otherlanguages}{Další jazyk(y)}
 \csdef{ecv@label@other}{Jiné}
 \csdef{ecv@label@page}{Strana}
+\csdef{ecv@label@phone@alt}{Telefon}
 \csdef{ecv@label@phone}{Telefonní číslo}
 \csdef{ecv@label@pinterest}{Pinterest}
 \csdef{ecv@label@publisher}{Zveřejnil(a)}
