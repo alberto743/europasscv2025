@@ -36,6 +36,12 @@
 \newif\ifecv@debug\ecv@debugfalse
 \DeclareOption{debug}{\ecv@debugtrue}
 
+% Font: helvetica (default, or the free font with the same widths), opensans, carlito
+\newcommand{\ecv@font}{helvetica}
+\DeclareOption{font-helvetica}{\renewcommand{\ecv@font}{helvetica}}
+\DeclareOption{font-opensans}{\renewcommand{\ecv@font}{opensans}}
+\DeclareOption{font-carlito}{\renewcommand{\ecv@font}{carlito}}
+
 % Europass logo
 \newif\ifecv@nologo\ecv@nologofalse
 \DeclareOption{nologo}{\ecv@nologotrue}
@@ -101,17 +107,47 @@
 % ============================================================
 % FONT SETUP (Engine-aware)
 % ============================================================
-% Detect the TeX engine and set up fonts accordingly
+% The default is the free font with the same character widths as Helvetica
+% (TeX Gyre Heros, Nimbus Sans, Liberation Sans, Arimo), then Helvetica itself, so that
+% line and page breaks are the same on every machine (XeLaTeX and LuaLaTeX). Options:
+%   font-helvetica (default), font-opensans (the web editor's font),
+%   font-carlito (free, same widths as Calibri)
 \ifPDFTeX
     \RequirePackage[T1]{fontenc}
     \RequirePackage[utf8]{inputenc}
-    \RequirePackage{helvet}
+    \ifdefstring{\ecv@font}{opensans}{%
+        \RequirePackage[default]{opensans}%
+    }{%
+        \ifdefstring{\ecv@font}{carlito}{%
+            \RequirePackage[sfdefault]{carlito}%
+        }{%
+            \RequirePackage{helvet}%
+        }%
+    }
     \renewcommand{\familydefault}{\sfdefault}
 \else
     % XeLaTex and LuaLaTex
     \RequirePackage{fontspec}
-    \setmainfont{Helvetica}
-    \setsansfont{Helvetica}
+    \newcommand{\ecv@setfont}[1]{\setmainfont{#1}\setsansfont{#1}}
+    \newcommand{\ecv@tryfonts}[1]{%
+        \@for\ecv@fontname:=#1\do{%
+            \ifdefempty{\ecv@fontfound}{%
+                \IfFontExistsTF{\ecv@fontname}{%
+                    \edef\ecv@fontfound{\ecv@fontname}%
+                    \expandafter\ecv@setfont\expandafter{\ecv@fontname}%
+                }{}%
+            }{}%
+        }%
+        \ifdefempty{\ecv@fontfound}{%
+            \ClassWarning{europasscv2025}{None of the fonts (#1) is installed, using the default font}%
+        }{}%
+    }
+    \newcommand{\ecv@fontfound}{}
+    \ifdefstring{\ecv@font}{opensans}{\ecv@tryfonts{Open Sans,Noto Sans}}{%
+        \ifdefstring{\ecv@font}{carlito}{\ecv@tryfonts{Carlito,Calibri}}{%
+            \ecv@tryfonts{TeX Gyre Heros,Nimbus Sans,Liberation Sans,Arimo,Helvetica,Arial}%
+        }%
+    }
     \renewcommand{\familydefault}{\sfdefault}
 \fi
 

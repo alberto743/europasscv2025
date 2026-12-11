@@ -54,11 +54,14 @@ class: $(CLASS) $(BIBSTY) $(LOCALE_DEF) $(COLORS_DEF)
 # ------------------------------------------------------------
 images: photo.png europass_logo.pdf
 
+# Inkscape, or else rsvg-convert (librsvg), converts the SVG files.
 europass_logo.pdf: europass_logo.svg
-	inkscape $< --export-area-drawing --export-type="pdf" --export-filename="$@"
+	@if command -v inkscape >/dev/null; then inkscape $< --export-area-drawing --export-type="pdf" --export-filename="$@"; \
+	else rsvg-convert -f pdf $< -o $@; fi
 
 photo.png: photo.svg
-	inkscape $< --export-area-drawing --export-type="png" --export-filename="$@"
+	@if command -v inkscape >/dev/null; then inkscape $< --export-area-drawing --export-type="png" --export-filename="$@"; \
+	else rsvg-convert $< -o $@; fi
 
 # ------------------------------------------------------------
 # pdf file from tex
