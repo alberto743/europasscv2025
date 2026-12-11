@@ -1,0 +1,220 @@
+% ecv_design3.def
+% The framed design of the Europass web editor: a coloured page border, blue titles with a rule,
+% icons before the contact items and the dates between brackets.
+%
+% This work may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3 of this license
+% or (at your option) any later version.
+\ProvidesFile{ecv_design3.def}[2026 europasscv2025 design 3]
+%
+\definecolor{ecv@d@frame}{HTML}{82ACD9}
+\definecolor{ecv@d@title}{HTML}{0C56A5}
+\definecolor{ecv@d@icon}{HTML}{214493}
+\definecolor{ecv@d@text}{HTML}{565656}
+\definecolor{ecv@d@grey}{HTML}{6B6B6B}
+\definecolor{ecv@d@date}{HTML}{757575}
+\definecolor{ecv@d@rule}{HTML}{979797}
+\renewcommand{\normalcolor}{\color{ecv@d@text}}
+\renewcommand{\ecv@body}{\ecv@fs{10}{13}}
+\renewcommand{\ecv@small}{\ecv@fs{10}{13}}
+\renewcommand{\ecv@section}{\ecv@fs{11}{13}}
+\renewcommand{\ecv@detaillabel}[1]{{\ecv@semibold #1}}
+\IfFontExistsTF{Open Sans Semibold}{\newfontfamily\ecv@semibold{Open Sans Semibold}}{\newcommand{\ecv@semibold}{\bfseries}}
+\renewcommand{\ecv@heavy}{\bfseries}
+% every detail label has its colon in this design, also those of the education
+\renewcommand{\ecv@dlabel}[1]{\ifcsname ecv@label@#1@alt\endcsname\csname ecv@label@#1@alt\endcsname\else\ecvlabel{#1}\fi\ifx\ecv@colon\@empty:\fi}
+
+% --- the page: a coloured border with white windows, the page number and, on request, the logo
+\AddToShipoutPictureBG{%
+    \AtPageLowerLeft{%
+        \begin{tikzpicture}[overlay]
+            \fill[ecv@d@frame](0,0)rectangle(\paperwidth,\paperheight);
+            \fill[white](17.5pt,16pt)rectangle(\dimexpr\paperwidth-17pt\relax,\dimexpr\paperheight-17.5pt\relax);
+            \fill[white](0,\dimexpr\paperheight-773.5pt\relax)rectangle(17.6pt,\dimexpr\paperheight-68.5pt\relax);
+            \fill[white](\dimexpr\paperwidth-17.1pt\relax,\dimexpr\paperheight-773.5pt\relax)rectangle(\paperwidth,\dimexpr\paperheight-68.5pt\relax);
+        \end{tikzpicture}%
+    }%
+}
+\fancypagestyle{ecv@footer}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+    \fancyfoot[C]{%
+        \begin{tikzpicture}[remember picture,overlay]%
+            \ifecv@nototpages\else%
+                \node[anchor=base east,inner sep=0pt,text=ecv@d@frame] at ([xshift=-27.5pt,yshift=23.8pt]current page.south east){\ecv@fs{10}{12}\thepage\,/\,\pageref*{LastPage}};%
+            \fi%
+            \ifecv@nologo\else\ifnum\value{page}=1\ecv@d@placelogo\else\ifecv@logoall\ecv@d@placelogo\fi\fi\fi%
+        \end{tikzpicture}%
+    }%
+}
+\newcommand{\ecv@d@placelogo}{\node[anchor=north east,inner sep=0pt] at ([xshift=-27pt,yshift=-29pt]current page.north east){\ecv@logo};}
+\AddToHook{shipout/after}{\ifecv@logoall\global\topskip=\fpeval{10+30}pt\relax\fi}
+
+% --- the header
+\renewcommand{\ecv@header@content}{%
+    \setlength{\ecv@header@contentwidth}{\dimexpr\paperwidth-26.1pt-25.2pt\relax}%
+    \savebox{\ecv@headerbox}{%
+        \parbox[t]{480pt}{\RaggedRight\ecv@fs{10}{19.2}\color{ecv@d@text}%
+            \ecv@d@items{nationality,dob,gender,phone,email,social,website,address}}%
+    }%
+    \setlength{\ecv@header@height}{\dimexpr 100.7pt+\dp\ecv@headerbox+\ecv@d@headergap\relax}%
+    \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip\relax}%
+    \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
+        \useasboundingbox (0,0);%
+        \node[anchor=base west,inner sep=0pt] at ([xshift=26.1pt,yshift=-80.7pt]current page.north west)%
+            {\color{ecv@d@title}\ecv@fs{16}{20}\bfseries\ecv@info@name};%
+        \node[anchor=north west,inner sep=0pt] at ([xshift=26.1pt,yshift=-100.7pt+8pt]current page.north west){\usebox{\ecv@headerbox}};%
+    \end{tikzpicture}%
+    \par\nopagebreak\global\ecv@firstsectiontrue%
+}
+\newcommand{\ecv@d@headergap}{22.3pt}
+% the items of the categories in the list, in that order
+\newcommand{\ecv@d@items}[1]{%
+    \global\ecv@d@firstitemtrue%
+    \forcsvlist{\ecv@d@cat}{#1}%
+}
+\newif\ifecv@d@firstitem
+\newif\ifecv@d@afterentry
+\newcommand{\ecv@d@cat}[1]{\csname ecv@cat@#1\endcsname}
+\newcommand{\ecv@d@clear}[1]{\csgdef{ecv@dt@#1}{}}
+\newcommand{\ecv@d@collect}[1]{\expandafter\ifdefempty\csname ecv@dt@#1\endcsname{}{\ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\gappto\ecv@details{\ecv@sep}\fi\expandafter\gappto\expandafter\ecv@details\csname ecv@dt@#1\endcsname}}
+\newcommand{\ecv@d@item}[3]{%
+    \ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\hspace{9pt}\fi%
+    \ecv@nobreak{\ifblank{#1}{}{\ecv@d@icon{#1}\hspace{3pt}}\textbf{#2:}\ #3}%
+}
+\renewcommand{\ecv@it@simple}[3]{\ecv@d@item{#1}{#2}{#3}}
+\renewcommand{\ecv@it@phone}[3]{\ecv@d@item{phone}{\ecvlabel{phone}}{#3}}
+\renewcommand{\ecv@it@address}[5]{\ecv@d@item{pin}{#1}{#2\ifblank{#3#4}{}{, #3 #4}\ifblank{#5}{}{\ (#5)}}}
+% icons of the font of the editor
+\newcommand{\ecv@d@icon}[1]{%
+    {\color{ecv@d@icon}\ecv@fs{10}{10}%
+    \ifstrequal{#1}{pin}{\faMapMarker*}{%
+    \ifstrequal{#1}{phone}{\faPhone*}{%
+    \ifstrequal{#1}{mail}{\faEnvelope}{%
+    \ifstrequal{#1}{globe}{\faGlobe}{%
+    \ifstrequal{#1}{linkedin}{\faLinkedin}{%
+    \ifstrequal{#1}{facebook}{\faFacebook}{%
+    \ifstrequal{#1}{twitter}{\faTwitter}{%
+    \ifstrequal{#1}{instagram}{\faInstagram}{%
+    \ifstrequal{#1}{youtube}{\faYoutube}{%
+    \ifstrequal{#1}{pinterest}{\faPinterest}{%
+    \ifstrequal{#1}{tumblr}{\faTumblr}{\faLink}}}}}}}}}}}}}
+
+% --- sections: a blue title and a rule below
+\renewcommand{\ecvsection}[1]{%
+    \par\ifecv@d@afterentry\vspace{-9pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{30.4pt}\hrule height 0pt\nobreak\vspace{-5.4pt}\fi\global\ecv@firstentrytrue%
+    \noindent{\color{ecv@d@title}\ecv@section\bfseries\ecv@upper{#1}}\par\nopagebreak\vspace{-2.6pt}%
+    \noindent{\color{ecv@d@rule}\rule{\linewidth}{0.75pt}}\par\nopagebreak\vspace{4.7pt}%
+    \normalcolor\ecv@body\ignorespaces%
+}
+
+% --- entries
+\renewcommand{\ecv@entrygap}[2]{\par\global\ecv@d@afterentrytrue\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi\noindent}
+\newcommand{\ecv@d@date}[1]{\ifblank{#1}{}{{\color{ecv@d@date}[\ifdefempty{\ecv@entry@plain}{\,}{}#1\ifdefempty{\ecv@entry@plain}{\,}{}]}}}
+\newcommand{\ecv@d@dgap}{0pt}
+% work experience: employer line, details, title, dates, description. Education: title, institution and dates, details.
+\RenewDocumentCommand{\ecventry}{s m}{%
+    \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
+    \renewcommand{\ecv@currentcase}[1]{##1}%
+    \IfBooleanTF{#1}{%
+        \ecv@entrygap{1.8pt}{11pt}%
+        {\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\nopagebreak\vspace{3.5pt}%
+        \noindent{\ecv@section\bfseries\itshape\color{ecv@d@grey}\ecv@entry@org}\ifdefempty{\ecv@entry@date}{}{\ {\ecv@body\ecv@d@date{\ecv@entry@date}}}\par\vspace{6.3pt}%
+        \ecv@d@details{}{city,country,final-grade,eqf-level,credit-type,credits,thesis,field-of-study,website}%
+    }{%
+        \ecv@entrygap{1.8pt}{11pt}%
+        \noindent{\ecv@section\color{ecv@d@title}\raisebox{-0.5pt}{\faBuilding[regular]}\ {\bfseries\itshape\color{ecv@d@grey}\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ --\ \ecv@entry@location}}\par\nopagebreak\vspace{9.3pt}%
+        \ecv@d@details{\ \textrm{-}\ }{department,business-sector,website}%
+        \par\vspace{5pt}\noindent{\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\vspace{8pt}%
+        \noindent\ecv@d@date{\ecv@entry@date}\par\vspace{-6pt}%
+        \ecv@d@description%
+    }%
+    \ecv@entry@showlink%
+}
+\newcommand{\ecv@detailkeys}{city,country,final-grade,eqf-level,credit-type,credits,thesis,field-of-study,business-sector,department,website,authors,journal,publisher,volume,reference,referee-email,referee-phone}
+% the details of an entry in the order given, between the separators of the entry kind
+\newcommand{\ecv@d@details}[2]{%
+    \begingroup%
+    \expandafter\forcsvlist\expandafter\ecv@d@clear\expandafter{\ecv@detailkeys}%
+    \ifblank{#1}{}{\renewcommand{\ecv@sep}{#1}}%
+    \ifdefempty{\ecv@entry@city}{}{\ecvdetail{city}{\ecv@entry@city}}%
+    \ifdefempty{\ecv@entry@country}{}{\ecvdetail{country}{\ecv@entry@country}}%
+    \ecv@entry@details%
+    \gdef\ecv@details{}\global\ecv@d@firstitemtrue%
+    \forcsvlist{\ecv@d@collect}{#2}%
+    \ifdefempty{\ecv@details}{}{\vspace{\ecv@d@dgap}\noindent{\ecv@small\color{ecv@d@text}\ecv@details}\par}%
+    \endgroup%
+}
+\newcommand{\ecv@d@description}{\ifdefempty{\ecv@entry@desc}{}{\noindent{\ecv@body\color{ecv@d@text}\ecv@entry@desc}\par}}
+\renewcommand{\ecv@entry@showlink}{\ifdefempty{\ecv@entry@link}{}{\par\vspace{6.5pt}\noindent{\ecv@small\ecv@semibold\ecvlabel{link}:}~{\ecv@entry@link}\par\vspace{4.8pt}}}
+% every other kind: [ dates ] place, then the bold title with the description after it, then the details
+\RenewDocumentCommand{\ecvitem}{m}{%
+    \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
+    \renewcommand{\ecv@currentcase}[1]{##1}%
+    \ecv@entrygap{0.9pt}{9pt}%
+    \ifdefempty{\ecv@entry@location}{\edef\ecv@d@where{\ecv@entry@org}}{\let\ecv@d@where\ecv@entry@location}%
+    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@d@where}{}{{\color{ecv@d@date}\ecv@d@where}\par\nopagebreak\vspace{2.1pt}}}{{\ecv@d@date{\ecv@entry@date}\ifdefempty{\ecv@d@where}{}{\ \color{ecv@d@date}\ecv@d@where}}\par\nopagebreak\vspace{2.1pt}}%
+    \ifdefempty{\ecv@entry@person}{}{\ecv@d@reference}%
+    \ifdefempty{\ecv@entry@person}{\ifdefempty{\ecv@entry@block}{\ecv@d@inlineitem}{\ecv@d@blockitem}}{}%
+    \ecv@d@itemend%
+}
+\newcommand{\ecv@d@reference}{%
+    \noindent{\ecv@semibold\ecvlabel{name}:}\ {\bfseries\ecv@entry@person}\ifdefempty{\ecv@entry@role}{}{\ {\color{ecv@d@rule}\textbar}\ \ {\ecv@entry@role}}\par\vspace{1.9pt}%
+    \ifdefempty{\ecv@entry@desc}{}{\noindent\ecv@entry@desc\par}%
+}
+\newcommand{\ecv@d@blockitem}{%
+    \noindent{\bfseries\color{ecv@d@grey}\ecv@entry@title}\par\vspace{7.6pt}%
+    \ifdefempty{\ecv@entry@desc}{}{\noindent\ecv@entry@desc\par}%
+}
+\newcommand{\ecv@d@inlineitem}{%
+    \noindent{\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@d@grey}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}%
+    \ifdefempty{\ecv@entry@desc}{}{\ \ecv@entry@desc}\par%
+}
+\newcommand{\ecv@d@itemend}{%
+    \ifdefempty{\ecv@entry@person}{\def\ecv@d@dgap{5.9pt}}{\def\ecv@d@dgap{0.9pt}}\ecv@d@details{}{authors,journal,publisher,volume,reference,referee-email,referee-phone}%
+    \ecv@d@note%
+    \ecv@entry@showlink%
+    \ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\vspace{1pt}}{}}{}}{}%
+}
+\newcommand{\ecv@d@note}{\gdef\ecv@details{}\ecv@entry@note\ifdefempty{\ecv@details}{}{\par\vspace{9.6pt}\noindent{\ecv@body\ecv@details}\par}}
+
+% --- languages
+\RenewDocumentEnvironment{ecvlanguages}{}{%
+    \renewcommand{\ecv@mtlist}{}\renewcommand{\ecv@langrows}{}\ecv@cefrlevelsfalse\global\ecv@langrow=0\relax%
+}{%
+    \ifdefempty{\ecv@mtlist}{}{\par\noindent{\bfseries\ecv@fs{11}{13}\ecvlabel{mothertongue}:}\ {\ecv@fs{11}{13}\ecv@mtlistcase}\par\vspace{3pt}}%
+    \ifdefempty{\ecv@langrows}{}{%
+        \par\noindent{\bfseries\ecvlabel{otherlanguages}:}\par\vspace{-2pt}%
+        \ecv@langrows%
+    }%
+    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{4.1pt}\noindent{\ecv@small\itshape\color{ecv@d@date}\ecvlabel{cefrlevels}}\par\fi\fi\global\ecv@d@afterentrytrue%
+}
+\newcommand{\ecv@mtlistcase}{\ecv@mtlist}
+\renewcommand{\ecvmothertongue}[1]{\ifdefempty{\ecv@mtlist}{\renewcommand{\ecv@mtlist}{#1}}{\gappto{\ecv@mtlist}{,\ #1}}}
+% each language: its name in blue, then the levels in capitals; two languages side by side
+\renewcommand{\ecvlanguage}[6]{%
+    \global\advance\ecv@langrow by 1\relax%
+    \ifodd\ecv@langrow\gappto{\ecv@langrows}{\noindent}\fi%
+    \gappto{\ecv@langrows}{\makebox[271.5pt][l]{\ecv@d@lang{#1}{#2}{#3}{#4}{#5}{#6}}}%
+    \ifodd\ecv@langrow\else\gappto{\ecv@langrows}{\par\vspace{11pt}}\fi%
+}
+\newcommand{\ecv@d@lang}[6]{%
+    \begin{minipage}[t]{265pt}\RaggedRight\setlength{\parskip}{0pt}%
+        {\color{ecv@d@title}\ecv@fs{11}{13}\bfseries #1}\par\vspace{-0.1pt}%
+        \color{ecv@d@grey}\ecv@fs{10}{18}%
+        \ecv@d@level{listening}{#2}\ecv@d@level{reading}{#3}\ecv@d@level{writing}{#6}\ecv@d@level{spokenproduction}{#4}\ecv@d@level{spokeninteraction}{#5}%
+    \end{minipage}%
+}
+\newcommand{\ecv@d@level}[2]{\ifblank{#2}{}{{\bfseries\ecv@upper{\ecvlabel{#1}}}\ #2\hspace{6pt}\allowbreak}}
+
+% --- skills and driving licences
+\renewenvironment{ecvskills}[1][]{%
+    \renewcommand{\ecv@skillslist}{}\renewcommand{\ecv@skillstitle}{#1}%
+}{%
+    \ecv@entrygap{0.9pt}{11.1pt}%
+    \ifdefempty{\ecv@skillstitle}{}{{\color{ecv@d@title}\ecv@body\bfseries\ecv@skillstitle}\par\vspace{13.4pt}\noindent}%
+    \ecv@skillslist\par\vspace{1pt}%
+}
+\renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \ /\ \ #1}}}
+\renewcommand{\ecvdrivinglicence}[1]{\par\global\ecv@d@afterentrytrue\noindent{\bfseries\ecvlabel{drivinglicence}:}~{\color{ecv@d@date}#1}\par\vspace{2pt}}
+\endinput
