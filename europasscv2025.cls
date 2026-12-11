@@ -257,7 +257,7 @@
 \ifcase\ecv@design\or
     \setlength{\ecv@margin@top}{14pt}\setlength{\ecv@margin@bottom}{16pt}\setlength{\ecv@margin@left}{10mm}\setlength{\ecv@margin@right}{5mm}
 \or
-    \setlength{\ecv@margin@top}{22pt}\setlength{\ecv@margin@bottom}{65pt}\setlength{\ecv@margin@left}{199.4pt}\setlength{\ecv@margin@right}{22pt}
+    \setlength{\ecv@margin@top}{22pt}\setlength{\ecv@margin@bottom}{40pt}\setlength{\ecv@margin@left}{199.4pt}\setlength{\ecv@margin@right}{22pt}
 \or
     \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{28pt}\setlength{\ecv@margin@left}{26.1pt}\setlength{\ecv@margin@right}{32pt}
 \or

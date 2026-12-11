@@ -176,7 +176,7 @@
 }{%
     \ifdefempty{\ecv@mtlist}{}{\par\vspace{1.2pt}\noindent{\bfseries\ecv@upper{\ecvlabel{mothertongue}}:}\ \ \ecv@mtlist\par\vspace{5.5pt}}%
     \ifdefempty{\ecv@langrows}{}{\par\noindent{\bfseries\ecvlabel{otherlanguages}:}\par\vspace{5.8pt}\ecv@langrows}%
-    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{0pt}\noindent{\ecv@body\itshape\color{ecv@d@text}\ecvlabel{cefrlevels}}\par\fi\fi\global\ecv@d@afterentrytrue%
+    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{0pt}\noindent{\ecv@body\itshape\color{ecv@d@text}\ecvlabel{cefrlevels}}\par\vspace{8pt}\fi\fi\global\ecv@d@afterentrytrue%
 }
 \renewcommand{\ecvmothertongue}[1]{\ifdefempty{\ecv@mtlist}{\renewcommand{\ecv@mtlist}{#1}}{\gappto{\ecv@mtlist}{,\ #1}}}
 \renewcommand{\ecvlanguage}[6]{%
@@ -193,7 +193,7 @@
     \gdef\ecv@d@cells{}\global\ecv@d@cellno=0\relax%
     \ecv@d@addcell{listening}{#2}\ecv@d@addcell{spokenproduction}{#4}\ecv@d@addcell{reading}{#3}\ecv@d@addcell{spokeninteraction}{#5}\ecv@d@addcell{writing}{#6}%
     \begingroup\renewcommand{\arraystretch}{1.3}\noindent\hspace*{7.5pt}%
-    \begin{tabular}{@{}p{181.4pt}@{}p{181.4pt}@{}}\ecv@d@cells\end{tabular}\endgroup\par\vspace{3pt}%
+    \begin{tabular}{@{}p{181.4pt}@{}p{181.4pt}@{}}\ecv@d@cells\end{tabular}\endgroup\par\vspace{5.2pt}%
     \noindent{\color{ecv@d@langrule}\rule{\linewidth}{\ecv@d@langrulew}}\par\vspace{9pt}%
 }
 
