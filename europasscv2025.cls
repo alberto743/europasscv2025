@@ -293,6 +293,15 @@
         \href{#2}{\uline{#2}}%
     \endgroup%
 }
+% An address may break after a slash, a hyphen or a dot.
+\ExplSyntaxOn
+\NewDocumentCommand{\ecv@breakable}{m}{%
+    \tl_set:Nn \l_tmpa_tl {#1}%
+    \tl_replace_all:Nnn \l_tmpa_tl {/} {/\allowbreak{}}%
+    \tl_replace_all:Nnn \l_tmpa_tl {-} {-\allowbreak{}}%
+    \tl_use:N \l_tmpa_tl%
+}
+\ExplSyntaxOff
 \newcommand{\ecvhref}[2]{%
     \begingroup\hypersetup{allcolors=ecv@color@link}\href{#1}{\uline{#2}}\endgroup%
 }
@@ -356,8 +365,8 @@
 \newcommand{\ecvaddress}[2][\ecvlabel{home}]{\ecv@info@add{\ecvlabel{address}}{#2\ifblank{#1}{}{\ (#1)}}}
 \newcommand{\ecvphone}[2][\ecvlabel{mobile}]{\ecv@info@add{\ecvlabel{phone}}{#2\ifblank{#1}{}{\ (#1)}}}
 \newcommand{\ecvemail}[1]{\ecv@info@add{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}}
-\newcommand{\ecvwebsite}[1]{\ecv@info@add{\ecvlabel{website}}{\ecvhref{#1}{#1}}}
-\newcommand{\ecvsocial}[2]{\ecv@info@add{#1}{\ecvhref{#2}{#2}}}
+\newcommand{\ecvwebsite}[1]{\ecv@info@add{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}
+\newcommand{\ecvsocial}[2]{\ecv@info@add{#1}{\ecvhref{#2}{\ecv@breakable{#2}}}}
 \newcommand{\ecvim}[2]{\ecv@info@add{#1}{#2}}
 
 \newsavebox{\ecv@headerbox}%
