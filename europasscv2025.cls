@@ -45,6 +45,7 @@
 % Europass logo: on the first page (default), on every page (logo-all) or not at all (nologo)
 \newif\ifecv@nologo\ecv@nologofalse
 \newif\ifecv@logoall\ecv@logoallfalse
+\newif\ifecv@darkheader\ecv@darkheaderfalse% set by the dark colour schemes
 \DeclareOption{nologo}{\ecv@nologotrue}
 \DeclareOption{logo-all}{\ecv@logoalltrue}
 
@@ -254,7 +255,7 @@
 
 % design-1 (above); design-2 starts the text right of the side column, design-3 and 4 have their own margins
 \ifcase\ecv@design\or
-    \setlength{\ecv@margin@top}{14pt}\setlength{\ecv@margin@bottom}{40pt}\setlength{\ecv@margin@left}{10mm}\setlength{\ecv@margin@right}{5mm}
+    \setlength{\ecv@margin@top}{14pt}\setlength{\ecv@margin@bottom}{16pt}\setlength{\ecv@margin@left}{10mm}\setlength{\ecv@margin@right}{5mm}
 \or
     \setlength{\ecv@margin@top}{22pt}\setlength{\ecv@margin@bottom}{65pt}\setlength{\ecv@margin@left}{199.4pt}\setlength{\ecv@margin@right}{22pt}
 \or
@@ -271,7 +272,7 @@
   bottom=\ecv@margin@bottom,
   headheight=0pt,
   headsep=0pt,
-  footskip=20pt
+  footskip=\dimexpr 60pt-\ecv@margin@bottom\relax
 }
 \setlength{\topskip}{10pt}
 % With the logo on every page, the text of the pages after the first starts 34.1 pt lower.
@@ -284,13 +285,17 @@
     \PackageWarning{europasscv2025}{Color file 'ecv_\ecv@colorscheme.def' not found, falling back to default}%
     \input{colors/ecv_default.def}%
 }
-\definecolor{ecv@color@rule}{HTML}{979797}
 \definecolor{ecv@color@dot}{HTML}{8A8A8A}
 \definecolor{ecv@color@date}{HTML}{575757}
 \definecolor{ecv@color@sep}{HTML}{8A8A8A}
 \definecolor{ecv@color@black}{HTML}{000000}
 
 % Setter for all colors
+\newcommand{\ecvheadrulecolor}[1]{\definecolor{ecv@color@headrule}{HTML}{#1}}
+\newcommand{\ecvrulecolor}[1]{\definecolor{ecv@color@rule}{HTML}{#1}}
+\newcommand{\ecvmarkercolor}[1]{\definecolor{ecv@color@marker}{HTML}{#1}}
+\newcommand{\ecvrowtintcolor}[1]{\definecolor{ecv@color@rowtint}{HTML}{#1}}
+\newcommand{\ecvworkcolor}[1]{\definecolor{ecv@color@work}{HTML}{#1}}
 \newcommand{\ecvaccentcolor}[1]{\definecolor{ecv@color@accent}{HTML}{#1}}
 \newcommand{\ecvtextcolor}[1]{\definecolor{ecv@color@text}{HTML}{#1}}
 \newcommand{\ecvbordercolor}[1]{\definecolor{ecv@color@border}{HTML}{#1}}
@@ -333,12 +338,20 @@
 % PAGE STYLE (page number and, on request, the logo on every page)
 % ============================================================
 % The Europass logo: the PNG of the web editor when it is next to the document or in the TeX tree, else the class's own.
-\newcommand{\ecv@logo}{%
+% The editor's logo sits 16.4 pt left of the margin; the PNG is cropped to that, the drawings are shifted.
+\newcommand{\ecv@vlogo}[1]{\makebox[158.7pt][l]{\hspace*{-16.4pt}\includegraphics[width=158.7pt]{#1}}}
+\newcommand{\ecv@logoplain}{%
     \IfFileExists{europass-logo-purple.png}{%
         \includegraphics[width=158.7pt,trim=261bp 410bp 262bp 402bp,clip]{europass-logo-purple.png}%
     }{%
-        \IfFileExists{europass_logo.pdf}{\includegraphics[width=158.7pt]{europass_logo.pdf}}{}%
+        \IfFileExists{europass_logo.pdf}{\ecv@vlogo{europass_logo.pdf}}{}%
     }%
+}
+% On the dark headers the editor puts a white logo: the class's own white drawing when there is one.
+\newcommand{\ecv@logo}{%
+    \ifecv@darkheader
+        \IfFileExists{europass_logo_white.pdf}{\ecv@vlogo{europass_logo_white.pdf}}{\ecv@logoplain}%
+    \else\ecv@logoplain\fi
 }
 \fancypagestyle{ecv@footer}{%
     \fancyhf{}%
@@ -361,8 +374,8 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlist{nosep}
-\setlist[itemize]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-6.5pt,labelsep=0pt,labelwidth=0pt,label={\textbullet\hspace{3.5pt}},topsep=0pt}
-\setlist[enumerate]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-8pt,labelsep=0pt,labelwidth=0pt,label={\arabic*.\hspace{3pt}},topsep=0pt}
+\setlist[itemize]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-6.5pt,beginpenalty=10000,labelsep=0pt,labelwidth=0pt,label={\textbullet\hspace{3.5pt}},topsep=0pt}
+\setlist[enumerate]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-8pt,beginpenalty=10000,labelsep=0pt,labelwidth=0pt,label={\arabic*.\hspace{3pt}},topsep=0pt}
 \renewcommand{\normalcolor}{\color{ecv@color@text}}
 \AtBeginDocument{\pagestyle{ecv@footer}\normalcolor\ecv@body}
 
@@ -490,7 +503,7 @@
     \setlength{\ecv@header@contentwidth}{\dimexpr\paperwidth-28.35pt\relax}%
     \ifecv@photo\addtolength{\ecv@header@contentwidth}{-\ecv@photosize}\addtolength{\ecv@header@contentwidth}{-0.8cm}\fi%
     \savebox{\ecv@headerbox}{%
-        \parbox[t]{\ecv@header@contentwidth}{\RaggedRight\ecv@fs{10}{22.3}\color{ecv@color@info}\ecv@personalinfolist}%
+        \parbox[t]{\ecv@header@contentwidth}{\RaggedRight\ecv@fs{10}{22.3}\color{ecv@color@info}\colorlet{ecv@color@link}{ecv@color@infolink}\ecv@personalinfolist}%
     }%
     % name baseline 62.5 pt, rule 75.5 pt, first line of items 95.5 pt, 24.5 pt below the last one
     \setlength{\ecv@header@height}{\dimexpr\ecv@itemsy+\dp\ecv@headerbox+24.5pt\relax}%
@@ -501,7 +514,7 @@
         \ifecv@nologo\else\node[anchor=north east,inner sep=0pt] at ([xshift=-14.17pt,yshift=-12.76pt]current page.north east){\ecv@logo};\fi%
         \node[anchor=base west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@namey]current page.north west)%
             {\color{ecv@color@title}\ecv@fs{16}{20}\ecv@heavy\ecv@info@name};%
-        \draw[ecv@color@rule,line width=1pt]([xshift=14.17pt,yshift=-\ecv@ruley]current page.north west)--([xshift=-14.17pt,yshift=-\ecv@ruley]current page.north east);%
+        \draw[ecv@color@headrule,line width=1pt]([xshift=14.17pt,yshift=-\ecv@ruley]current page.north west)--([xshift=-14.17pt,yshift=-\ecv@ruley]current page.north east);%
         \ifecv@photo\node[anchor=north west,inner sep=0pt]at([xshift=14.17pt,yshift=-90pt]current page.north west){\begin{tikzpicture}\clip(0,0)circle(0.5\ecv@photosize);\node at(0,0){\includegraphics[width=\ecv@photosize,height=\ecv@photosize,keepaspectratio=false]{\ecv@photo}};\end{tikzpicture}};\fi%
         \node[anchor=north west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@itemsy+\ecv@mapsize{10}pt*0.8]current page.north west)%
             {\usebox{\ecv@headerbox}};%
@@ -524,10 +537,12 @@
 % ============================================================
 % \ecvsection{title}: the title in capitals, a dot in the margin and a rule below. The starred form
 % capitalises the way a script does, keeping the accents of Greek (the editor does so for "About me").
+% A heading is not left alone at the foot of a page: the editor moves it when the first line after it does not fit.
+\newcommand{\ecv@needspace}[1]{\par\ifdim\pagetotal>0pt\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi\fi}
 \NewDocumentCommand{\ecvsection}{sm}{%
-    \par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
-    \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@dot](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
-    {\color{ecv@color@section}\ecv@section\ecv@heavy\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}\par\nopagebreak\vspace{-3pt}%
+    \ecv@needspace{44pt}\par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
+    \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@marker](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
+    {\color{ecv@color@section}\ecv@section\ecv@heavy\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{-3pt}%
     \noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{3.7pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
@@ -543,13 +558,17 @@
 % The label of a detail in the designs 3 and 4 may differ from design 1: ecv@label@<key>@alt
 \newcommand{\ecv@detailcolon}{:}
 \newcommand{\ecv@dlabel}[1]{\ifnum\ecv@design>2 \ifcsname ecv@label@#1@alt\endcsname\csname ecv@label@#1@alt\endcsname\else\ecvlabel{#1}\fi\else\ecvlabel{#1}\fi}
+% The editor lays the items out as boxes that wrap as a whole: an item that does not fit at the end of the line goes
+% to the next one, unless it is wider than a line itself.
+\newsavebox{\ecv@itembox}
+\newcommand{\ecv@keep}[1]{\sbox\ecv@itembox{#1}\ifdim\wd\ecv@itembox>\linewidth #1\else\usebox\ecv@itembox\fi}
 \NewDocumentCommand{\ecvdetail}{s m m}{%
     \IfBooleanTF{#1}{\def\ecv@colon{}}{\def\ecv@colon{\ecv@detailcolon}}%
     \csedef{ecv@dt@#2}{\unexpanded{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
     \ifdefempty{\ecv@details}{%
-        \xdef\ecv@details{\unexpanded{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
+        \xdef\ecv@details{\unexpanded{\ecv@keep{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}}%
     }{%
-        \xappto\ecv@details{\unexpanded{\ecv@sep\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
+        \xappto\ecv@details{\unexpanded{\ecv@sep\ecv@keep{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}}%
     }%
 }
 \pgfkeys{
@@ -574,7 +593,9 @@
 \newcommand{\ecv@entry@reset}{%
     \pgfkeys{/ecv/entry/.cd,title={},titlelink={},organization={},date={},location={},description={},details={},note={},plain={},person={},role={},block={},city={},country={},link={}}%
 }
-% the details line, the description and the link of an entry
+% the details line, the description and the link of an entry. The editor wraps the items as boxes, left aligned, in rows 20.3 pt apart,
+% so the paragraph is ragged and its first row is put higher by the difference of the two row distances, which keeps the place of a single row.
+\newcommand{\ecv@desccolor}{\color{ecv@color@text}}
 \newcommand{\ecv@detailsgap}{5.1pt}
 \newcommand{\ecv@detailsrule}{}
 \newcommand{\ecv@descgap}{11.6pt}
@@ -582,10 +603,10 @@
 % the parts of an entry after its title: details, description and link, in the order the editor uses
 \newcommand{\ecv@entry@showdetails}{%
     \gdef\ecv@details{}\ecv@entry@details%
-    \ifdefempty{\ecv@details}{}{\par\vspace{\ecv@detailsgap}\noindent\ecv@detailsrule{\ecv@small\ecv@details}\par}%
+    \ifdefempty{\ecv@details}{}{\par\vspace{\dimexpr\ecv@detailsgap+\baselineskip-20.3pt\relax}\noindent\ecv@detailsrule{\rightskip=0pt plus 1fil\relax\ecv@small\baselineskip=20.3pt\relax\ecv@details\par}\nopagebreak}%
 }
 \newcommand{\ecv@entry@showdesc}{%
-    \ifdefempty{\ecv@entry@desc}{}{\par\vspace{0.3pt}\ifdefempty{\ecv@entry@details}{\vspace{\ecv@nodetailsgap}}{}\noindent{\ecv@body\color{ecv@color@text}\ecv@entry@desc}\par\vspace{\ecv@descgap}}%
+    \ifdefempty{\ecv@entry@desc}{}{\par\vspace{0.3pt}\ifdefempty{\ecv@entry@details}{\vspace{\ecv@nodetailsgap}}{}\noindent{\ecv@body\ecv@desccolor\ecv@entry@desc}\par\vspace{\ecv@descgap}}%
 }
 \newcommand{\ecv@entry@shownote}{%
     \gdef\ecv@details{}\ecv@entry@note%
@@ -600,6 +621,7 @@
 % Work experience (no star) and education (star): the title in capitals, the rest after it.
 \NewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
+    \begingroup\IfBooleanF{#1}{\color{ecv@color@work}\renewcommand{\ecv@desccolor}{\color{ecv@color@work}}}%
     \IfBooleanTF{#1}{\renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}}{\renewcommand{\ecv@currentcase}[1]{\ecv@greekupper{##1}}}%
     \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{1.8pt}{6.5pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
     \IfBooleanTF{#1}{%
@@ -607,10 +629,11 @@
         {\color{ecv@color@highlight}\ecv@section\textbf{\ecv@upper{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@greekupper{\ecv@entry@org}}}\par%
         \nopagebreak\vspace{2pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par%
     }{%
-        {\color{ecv@color@highlight}\textbf{\ecv@upper{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@upper{\ecv@entry@org}}}%
-        {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par%
+        {\color{ecv@color@work}\textbf{\ecv@upper{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@upper{\ecv@entry@org}}}%
+        {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par\nopagebreak%
     }%
     \ecv@entry@showdetails\ecv@entry@showdesc\ecv@entry@showlink\IfBooleanT{#1}{\par\vspace{6.2pt}\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@link}{\vspace{-8.1pt}}{}}{}}{}}%
+    \endgroup%
 }
 % Every other kind of entry: the date and place above, the title below, then the description and the details.
 \NewDocumentCommand{\ecvitem}{m}{%
@@ -654,7 +677,7 @@
 
 \newcommand{\ecvlanguage}[6]{%
     \global\advance\ecv@langrow by 1\relax%
-    \ifodd\ecv@langrow\gappto{\ecv@langrows}{\rowcolor{ecv@color@accent}}\fi%
+    \ifodd\ecv@langrow\gappto{\ecv@langrows}{\rowcolor{ecv@color@rowtint}}\fi%
     \gappto{\ecv@langrows}{\ecv@languagerow{#1}{#2}{#3}{#4}{#5}{#6}}%
 }
 
@@ -676,7 +699,7 @@
             \ecv@langrows%
         \end{tabularx}\par%
     }%
-    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{6.6pt}\noindent{\ecv@small\itshape\color{ecv@color@sep}\ecvlabel{cefrlevels}}\par\fi\fi%
+    \ifecv@cefrlevels\ifnum\ecv@langrow>0\par\vspace{6.6pt}\noindent{\ecv@small\itshape\color{ecv@color@sep}\ecvlabel{cefrlevels}}\par\vspace{3.7pt}\fi\fi%
 }
 
 % ============================================================

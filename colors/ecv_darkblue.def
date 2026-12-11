@@ -16,15 +16,21 @@
 % The Current Maintainer of this work is Lorenzo Calisti.
 %
 \ProvidesFile{ecv_darkblue.def}[2026-05-20 europasscv2025 Dark blue color scheme]
-%
-\definecolor{ecv@color@accent}{HTML}{00497F}
-\definecolor{ecv@color@text}{HTML}{2B3647}
-\definecolor{ecv@color@border}{HTML}{FFFFFF}
+% The editor's classic design colours only the header, the rules, the markers and the shaded rows of the language table;
+% the text colours are the same in every scheme.
+\definecolor{ecv@color@accent}{HTML}{004B80}
 \definecolor{ecv@color@title}{HTML}{FFFFFF}
 \definecolor{ecv@color@info}{HTML}{FFFFFF}
 \definecolor{ecv@color@infolink}{HTML}{FFFFFF}
-\definecolor{ecv@color@section}{HTML}{00497F}
-\definecolor{ecv@color@highlight}{HTML}{006DBD}
-\definecolor{ecv@color@link}{HTML}{005AA0}
-\definecolor{ecv@color@tableitem}{HTML}{FFFFFF}
-\definecolor{ecv@color@tablesep}{HTML}{FFFFFF}
+\definecolor{ecv@color@headrule}{HTML}{4D9ACB}
+\definecolor{ecv@color@rule}{HTML}{4D9ACB}
+\definecolor{ecv@color@marker}{HTML}{4D9ACB}
+\definecolor{ecv@color@rowtint}{HTML}{E9F2F8}
+\definecolor{ecv@color@text}{HTML}{000000}
+\definecolor{ecv@color@work}{HTML}{565656}
+\definecolor{ecv@color@highlight}{HTML}{404040}
+\definecolor{ecv@color@section}{HTML}{000000}
+\definecolor{ecv@color@link}{HTML}{004494}
+\definecolor{ecv@color@tableitem}{HTML}{000000}
+\colorlet{ecv@color@tablesep}{ecv@color@rule}
+\ecv@darkheadertrue

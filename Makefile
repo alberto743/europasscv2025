@@ -52,10 +52,10 @@ class: $(CLASS) $(BIBSTY) $(LOCALE_DEF) $(COLORS_DEF)
 # ------------------------------------------------------------
 # images: convert SVG logo to PDF with Inkscape
 # ------------------------------------------------------------
-images: photo.png europass_logo.pdf
+images: photo.png europass_logo.pdf europass_logo_white.pdf
 
 # Inkscape, or else rsvg-convert (librsvg), converts the SVG files.
-europass_logo.pdf: europass_logo.svg
+europass_logo.pdf europass_logo_white.pdf: %.pdf: %.svg
 	@if command -v inkscape >/dev/null; then inkscape $< --export-area-drawing --export-type="pdf" --export-filename="$@"; \
 	else rsvg-convert -f pdf $< -o $@; fi
 
@@ -88,6 +88,7 @@ package: all tds
 	$(INSTALL) $(CLASS) $(PACKAGE_NAME)
 	$(INSTALL) $(BIBSTY) $(PACKAGE_NAME)
 	$(INSTALL) europass_logo.pdf $(PACKAGE_NAME)
+	$(INSTALL) europass_logo_white.pdf $(PACKAGE_NAME)
 	$(INSTALL) locale/*.def $(PACKAGE_NAME)/locale
 	$(INSTALL) colors/*.def $(PACKAGE_NAME)/colors
 	$(INSTALL) europasscv2025.tex $(PACKAGE_NAME)
@@ -117,6 +118,7 @@ tds: all
 	$(INSTALL) $(CLASS) tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) $(BIBSTY) tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) europass_logo.pdf tds/tex/latex/$(PACKAGE_NAME)
+	$(INSTALL) europass_logo_white.pdf tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) locale/*.def tds/tex/latex/$(PACKAGE_NAME)/locale
 	$(INSTALL) colors/*.def tds/tex/latex/$(PACKAGE_NAME)/colors
 	$(INSTALLDIR) tds/doc/latex/$(PACKAGE_NAME)
