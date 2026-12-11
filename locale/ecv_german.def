@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Simbabwe}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Verfasst von}
+\csdef{ecv@label@business-sector@alt}{Tätigkeitsbereich oder Branche}
 \csdef{ecv@label@business-sector}{Tätigkeitsbereich oder Branche}
 \csdef{ecv@label@cefrlevels}{Stufen: A1 und A2: Elementar; B1 und B2: Selbstständig; C1 und C2: Kompetent}
+\csdef{ecv@label@city}{Ort}
+\csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Art der Credits}
 \csdef{ecv@label@credits}{Anzahl der Credits}
 \csdef{ecv@label@current}{Heute}
+\csdef{ecv@label@department@alt}{Name des Referats oder der Abteilung}
 \csdef{ecv@label@department}{Abteilung}
 \csdef{ecv@label@dob}{Geburtsdatum}
 \csdef{ecv@label@drivinglicence}{Führerschein}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobiltelefon}
 \csdef{ecv@label@mode-of-learning}{Lernmethode}
 \csdef{ecv@label@mothertongue}{Muttersprache(n)}
+\csdef{ecv@label@name}{Name}
 \csdef{ecv@label@nationality}{Staatsangehörigkeit}
 \csdef{ecv@label@otherlanguages}{Weitere Sprache(n)}
 \csdef{ecv@label@other}{Sonstige}

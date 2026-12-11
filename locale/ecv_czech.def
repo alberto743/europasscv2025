@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autoři}
+\csdef{ecv@label@business-sector@alt}{Odvětví nebo obor}
 \csdef{ecv@label@business-sector}{Odvětví nebo obor}
 \csdef{ecv@label@cefrlevels}{Úrovně: A1 a A2: uživatel základů jazyka (začátečník), B1 a B2: samostatný uživatel (mírně pokročilý), C1 a C2: zkušený uživatel (pokročilý)}
+\csdef{ecv@label@city}{Město}
+\csdef{ecv@label@country}{Země}
 \csdef{ecv@label@credit-type}{Typ kreditů}
 \csdef{ecv@label@credits}{Počet kreditů}
 \csdef{ecv@label@current}{Aktuální}
+\csdef{ecv@label@department@alt}{Název oddělení nebo útvaru}
 \csdef{ecv@label@department}{Útvar}
 \csdef{ecv@label@dob}{Datum narození}
 \csdef{ecv@label@drivinglicence}{Řidičský průkaz}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobilní telefon}
 \csdef{ecv@label@mode-of-learning}{Způsob učení}
 \csdef{ecv@label@mothertongue}{Mateřský jazyk/jazyky}
+\csdef{ecv@label@name}{Jméno}
 \csdef{ecv@label@nationality}{Státní příslušnost}
 \csdef{ecv@label@otherlanguages}{Další jazyk(y)}
 \csdef{ecv@label@other}{Jiné}

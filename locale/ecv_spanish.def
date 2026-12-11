@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabue}
 \csdef{ecv@label@address}{Dirección}
 \csdef{ecv@label@authors}{Autores}
+\csdef{ecv@label@business-sector@alt}{Actividad o sector}
 \csdef{ecv@label@business-sector}{Actividad o sector}
 \csdef{ecv@label@cefrlevels}{Niveles: A1 y A2 (usuario básico), B1 y B2 (usuario independiente), C1 y C2 (usuario competente)}
+\csdef{ecv@label@city}{Población}
+\csdef{ecv@label@country}{País}
 \csdef{ecv@label@credit-type}{Tipo de créditos}
 \csdef{ecv@label@credits}{Número de créditos}
 \csdef{ecv@label@current}{Actual}
+\csdef{ecv@label@department@alt}{Nombre de la unidad o departamento}
 \csdef{ecv@label@department}{Departamento o servicio}
 \csdef{ecv@label@dob}{Fecha de nacimiento}
 \csdef{ecv@label@drivinglicence}{Permiso de conducción}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Móvil}
 \csdef{ecv@label@mode-of-learning}{Modo de aprendizaje}
 \csdef{ecv@label@mothertongue}{Lengua(s) materna(s)}
+\csdef{ecv@label@name}{Nombre}
 \csdef{ecv@label@nationality}{Nacionalidad}
 \csdef{ecv@label@otherlanguages}{Otro(s) idioma(s)}
 \csdef{ecv@label@other}{Otros}

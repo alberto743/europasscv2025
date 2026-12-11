@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Cím}
 \csdef{ecv@label@authors}{Szerzők}
+\csdef{ecv@label@business-sector@alt}{Ágazat/szervezet típusa}
 \csdef{ecv@label@business-sector}{Ágazat vagy szervezet}
 \csdef{ecv@label@cefrlevels}{Szintek: A1 és A2: Alapszintű nyelvhasználó; B1 és B2: Önálló nyelvhasználó; C1 és C2: Mesterfokú nyelvhasználó}
+\csdef{ecv@label@city}{Település}
+\csdef{ecv@label@country}{Ország}
 \csdef{ecv@label@credit-type}{Kreditek típusa}
 \csdef{ecv@label@credits}{Kreditek száma}
 \csdef{ecv@label@current}{Jelenlegi}
+\csdef{ecv@label@department@alt}{Egység vagy szakág neve}
 \csdef{ecv@label@department}{Szervezeti egység}
 \csdef{ecv@label@dob}{Születési idő}
 \csdef{ecv@label@drivinglicence}{Vezetői engedély}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobil}
 \csdef{ecv@label@mode-of-learning}{A tanulás módja}
 \csdef{ecv@label@mothertongue}{Anyanyelv(ek)}
+\csdef{ecv@label@name}{Név}
 \csdef{ecv@label@nationality}{Állampolgárság}
 \csdef{ecv@label@otherlanguages}{További nyelv(ek)}
 \csdef{ecv@label@other}{Egyéb}

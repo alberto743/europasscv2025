@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresse}
 \csdef{ecv@label@authors}{Auteurs}
+\csdef{ecv@label@business-sector@alt}{Entreprise ou secteur}
 \csdef{ecv@label@business-sector}{Entreprise ou secteur}
 \csdef{ecv@label@cefrlevels}{Niveaux: A1 et A2: utilisateur de base; B1 et B2: utilisateur indépendant; C1 et C2: utilisateur expérimenté}
+\csdef{ecv@label@city}{Localité}
+\csdef{ecv@label@country}{Pays}
 \csdef{ecv@label@credit-type}{Type de crédits}
 \csdef{ecv@label@credits}{Nombre de crédits}
 \csdef{ecv@label@current}{En cours}
+\csdef{ecv@label@department@alt}{Nom de l’unité ou du service}
 \csdef{ecv@label@department}{Service}
 \csdef{ecv@label@dob}{Date de naissance}
 \csdef{ecv@label@drivinglicence}{Permis de conduire}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Tél. mobile}
 \csdef{ecv@label@mode-of-learning}{Mode d’apprentissage}
 \csdef{ecv@label@mothertongue}{Langue(s) maternelle(s)}
+\csdef{ecv@label@name}{Nom}
 \csdef{ecv@label@nationality}{Nationalité}
 \csdef{ecv@label@otherlanguages}{Autre(s) langue(s)}
 \csdef{ecv@label@other}{Autre}

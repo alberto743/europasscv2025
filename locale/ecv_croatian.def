@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabve}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@business-sector@alt}{Poduzeće ili sektor}
 \csdef{ecv@label@business-sector}{Poduzeće ili sektor}
 \csdef{ecv@label@cefrlevels}{Razine: A1 i A2: temeljni korisnik; B1 i B2: samostalni korisnik; C1 i C2: iskusni korisnik}
+\csdef{ecv@label@city}{Mjesto}
+\csdef{ecv@label@country}{Zemlja}
 \csdef{ecv@label@credit-type}{Vrsta bodova}
 \csdef{ecv@label@credits}{Broj bodova}
 \csdef{ecv@label@current}{Trenutačno}
+\csdef{ecv@label@department@alt}{Ime odjela ili službe}
 \csdef{ecv@label@department}{Služba}
 \csdef{ecv@label@dob}{Datum rođenja}
 \csdef{ecv@label@drivinglicence}{Vozačka dozvola}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobilni telefon}
 \csdef{ecv@label@mode-of-learning}{Modalitet učenja}
 \csdef{ecv@label@mothertongue}{Materinski jezik/jezici}
+\csdef{ecv@label@name}{Ime}
 \csdef{ecv@label@nationality}{Državljanstvo}
 \csdef{ecv@label@otherlanguages}{Drugi jezici}
 \csdef{ecv@label@other}{Ostalo}

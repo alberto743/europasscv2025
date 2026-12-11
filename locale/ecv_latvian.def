@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabve}
 \csdef{ecv@label@address}{Adrese}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@business-sector@alt}{Nozare}
 \csdef{ecv@label@business-sector}{Nozare}
 \csdef{ecv@label@cefrlevels}{Līmeņi: A1 un A2: pamatlīmenis; B1 un B2: patstāvīgs lietotājs; C1 un C2: kompetents lietotājs}
+\csdef{ecv@label@city}{Pilsēta}
+\csdef{ecv@label@country}{Valsts}
 \csdef{ecv@label@credit-type}{Kredītpunktu veids}
 \csdef{ecv@label@credits}{Kredītpunktu skaits}
 \csdef{ecv@label@current}{Pašlaik}
+\csdef{ecv@label@department@alt}{Nodaļas vai departamenta nosaukums}
 \csdef{ecv@label@department}{Departaments/nodaļa}
 \csdef{ecv@label@dob}{Dzimšanas datums}
 \csdef{ecv@label@drivinglicence}{Transportlīdzekļa vadītāja tiesības}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobilais tālr.}
 \csdef{ecv@label@mode-of-learning}{Mācību veids}
 \csdef{ecv@label@mothertongue}{Dzimtā(s) valoda(s)}
+\csdef{ecv@label@name}{Vārds, uzvārds}
 \csdef{ecv@label@nationality}{Pilsonība}
 \csdef{ecv@label@otherlanguages}{Cita(-s) valoda(-s)}
 \csdef{ecv@label@other}{Cita}

@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabvė}
 \csdef{ecv@label@address}{Adresas}
 \csdef{ecv@label@authors}{Autoriai}
+\csdef{ecv@label@business-sector@alt}{Įmonė, verslas arba sektorius}
 \csdef{ecv@label@business-sector}{Įmonė, verslas arba sektorius}
 \csdef{ecv@label@cefrlevels}{Lygiai: A1 ir A2: pradedantysis vartotojas B1 ir B2: pažengęs vartotojas C1 ir C2: įgudęs vartotojas}
+\csdef{ecv@label@city}{Miestas}
+\csdef{ecv@label@country}{Šalis}
 \csdef{ecv@label@credit-type}{Kreditų rūšis}
 \csdef{ecv@label@credits}{Kreditų skaičius}
 \csdef{ecv@label@current}{Dabartinis}
+\csdef{ecv@label@department@alt}{Skyriaus arba padalinio pavadinimas}
 \csdef{ecv@label@department}{Padalinys}
 \csdef{ecv@label@dob}{Gimimo data}
 \csdef{ecv@label@drivinglicence}{Vairuotojo pažymėjimas}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobilusis telefonas}
 \csdef{ecv@label@mode-of-learning}{Mokymosi būdas}
 \csdef{ecv@label@mothertongue}{Gimtoji kalba (-os)}
+\csdef{ecv@label@name}{Vardas, pavardė}
 \csdef{ecv@label@nationality}{Pilietybė}
 \csdef{ecv@label@otherlanguages}{Kita (-os) kalba (-os)}
 \csdef{ecv@label@other}{Kitas}

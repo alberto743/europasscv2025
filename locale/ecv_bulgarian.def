@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Зимбабве}
 \csdef{ecv@label@address}{Адрес}
 \csdef{ecv@label@authors}{Автори}
+\csdef{ecv@label@business-sector@alt}{Сфера на дейност или сектор}
 \csdef{ecv@label@business-sector}{Сфера на дейност или сектор}
 \csdef{ecv@label@cefrlevels}{Нива: A1 и A2: Основно ниво на владеене; B1 и B2: Самостоятелно ниво на владеене; C1 и C2: Свободно ниво на владеене}
+\csdef{ecv@label@city}{Град}
+\csdef{ecv@label@country}{Държава}
 \csdef{ecv@label@credit-type}{Вид учебни кредити}
 \csdef{ecv@label@credits}{Брой кредити}
 \csdef{ecv@label@current}{В ход}
+\csdef{ecv@label@department@alt}{Наименование на отдела}
 \csdef{ecv@label@department}{Отдел}
 \csdef{ecv@label@dob}{Дата на раждане}
 \csdef{ecv@label@drivinglicence}{Свидетелство за управление на МПС}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Мобилен телефон}
 \csdef{ecv@label@mode-of-learning}{Начин на обучение}
 \csdef{ecv@label@mothertongue}{Майчин(и) език(ци)}
+\csdef{ecv@label@name}{Име}
 \csdef{ecv@label@nationality}{Гражданство}
 \csdef{ecv@label@otherlanguages}{Други езици}
 \csdef{ecv@label@other}{Друго}

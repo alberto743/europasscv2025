@@ -26,6 +26,8 @@ const LABELS = {
   "gender-other": ["profile.personal-information.sex.other"], "gender-do_not_indicate": ["profile.personal-information.sex.do_not_indicate"],
   facebook: [`${T1}personal-information.facebook`], twitter: [`${T1}personal-information.twitter`], instagram: [`${T1}personal-information.instagram`],
   linkedin: [`${T1}personal-information.linkedin`], youtube: [`${T1}personal-information.youtube`], pinterest: [`${T1}personal-information.pinterest`], tumblr: [`${T1}personal-information.tumblr`],
+  "department@alt": ["profile.work-experience.view.name-unit-department"], "business-sector@alt": ["profile.work-experience.view.business-sector"],
+  city: ["profile.personal-information.label.city"], country: ["profile.personal-information.label.country"],
   mothertongue: [`${T1}language-skills.native-language-label`], otherlanguages: [`${T1}language-skills.otherLanguage-label-plural`],
   understanding: [`${T1}language-skills.table.understanding`], speaking: [`${T1}language-skills.table.speaking`], writing: [`${T1}language-skills.table.writing`],
   listening: [`${T1}language-skills.table.listening`], reading: [`${T1}language-skills.table.reading`], spokenproduction: [`${T1}language-skills.table.spoken-production`],
@@ -35,7 +37,7 @@ const LABELS = {
   "eqf-level": [`${C}education-training.eqf-level`], eqf: ["courses.eqf-level"], thesis: [`${C}education-training.thesis`], "field-of-study": [`${C}education-training.field-of-study`],
   credits: [`${C}education-training.credit-number`], "credit-type": [`${C}education-training.credit-type`], authors: [`${T1}publications.author`], journal: [`${T1}publications.journal-reference`],
   publisher: [`${T1}publications.publisher`], volume: [`${T1}publications.volume-pages`], reference: [`${T1}publications.reference`], "mode-of-learning": [`${C}certifications.modeOfLearning`],
-  "referee-email": [`${C}recommendation.email`], "referee-phone": [`${C}recommendation.phone`], page: [`${T1}footer.page`],
+  name: [`${T1}recommendation.name`], "referee-email": [`${C}recommendation.email`], "referee-phone": [`${C}recommendation.phone`], page: [`${T1}footer.page`],
 };
 for (const m of ["blended", "hybrid", "online", "presential", "projectBased", "researchLabBased", "workBased"]) LABELS[`learning-${m.toLowerCase()}`] = [`${T1}certifications.learningMode.${m}`];
 const SECTIONS = ["work-experience", "education-training", "language", "profile-skills", "driving-licence", "publication", "honour-award", "projects", "volunteering", "membership", "social-or-political-activity", "creative-works", "hobbies-interests", "certifications", "recommendation"];

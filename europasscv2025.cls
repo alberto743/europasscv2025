@@ -90,6 +90,13 @@
 \ecv@declarelang{sl}{slovenian}
 \ecv@declarelang{sv}{swedish}
 
+% Design of the web editor: design-1 (default), design-2 (side column), design-3 (framed page), design-4 (titles in the margin)
+\newcommand{\ecv@design}{1}
+\DeclareOption{design-1}{\renewcommand{\ecv@design}{1}}
+\DeclareOption{design-2}{\renewcommand{\ecv@design}{2}}
+\DeclareOption{design-3}{\renewcommand{\ecv@design}{3}}
+\DeclareOption{design-4}{\renewcommand{\ecv@design}{4}}
+
 % Size of the text: small, medium (default) or large, as in the web editor
 \newcommand{\ecv@sizeindex}{2}% 1 small, 2 medium, 3 large
 \newcommand{\ecv@scale}{1}
@@ -122,6 +129,8 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{lastpage}
 \RequirePackage{tikz}
+\RequirePackage{eso-pic}
+\RequirePackage{fontawesome5}
 \RequirePackage{ragged2e}
 \RequirePackage{array}
 \RequirePackage{tabularx}
@@ -216,10 +225,16 @@
 \newlength{\ecv@margin@left}
 \newlength{\ecv@margin@right}
 
-\setlength{\ecv@margin@top}{14pt}
-\setlength{\ecv@margin@bottom}{40pt}
-\setlength{\ecv@margin@left}{10mm}
-\setlength{\ecv@margin@right}{5mm}
+% design-1 (above); design-2 starts the text right of the side column, design-3 and 4 have their own margins
+\ifcase\ecv@design\or
+    \setlength{\ecv@margin@top}{14pt}\setlength{\ecv@margin@bottom}{40pt}\setlength{\ecv@margin@left}{10mm}\setlength{\ecv@margin@right}{5mm}
+\or
+    \setlength{\ecv@margin@top}{39pt}\setlength{\ecv@margin@bottom}{40pt}\setlength{\ecv@margin@left}{198.6pt}\setlength{\ecv@margin@right}{11pt}
+\or
+    \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{76pt}\setlength{\ecv@margin@left}{26.1pt}\setlength{\ecv@margin@right}{25.2pt}
+\or
+    \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{58pt}\setlength{\ecv@margin@left}{181pt}\setlength{\ecv@margin@right}{14pt}
+\fi
 
 \geometry{
   paper=a4paper,
@@ -399,23 +414,37 @@
     \sbox{\ecv@nobreakbox}{#1}%
     \ifdim\wd\ecv@nobreakbox>0.8\dimexpr\paperwidth-28.35pt\relax #1\else\usebox{\ecv@nobreakbox}\fi%
 }
-\newcommand{\ecv@info@add}[2]{%
+% \ecv@info@add{category}{icon}{label}{value}: the call order is the order of design 1; the other designs
+% place the items by category (dob, gender, nationality, address, phone, email, website, social), so each is kept twice.
+\newcommand{\ecv@infocategories}{dob,gender,nationality,address,phone,email,website,social}
+\newcommand{\ecv@info@resetcategories}{\@for\ecv@cat:=\ecv@infocategories\do{\csgdef{ecv@cat@\ecv@cat}{}}}
+\newcommand{\ecv@info@add}[4]{%
+    \csxappto{ecv@cat@#1}{\unexpanded{#4}}%
     \ifdefempty{\ecv@personalinfolist}{%
-        \gdef\ecv@personalinfolist{\textbf{\mbox{#1:}}\ \ecv@nobreak{#2}}%
+        \gdef\ecv@personalinfolist{\textbf{\mbox{#2:}}\ \ecv@nobreak{#3}}%
     }{%
-        \xappto\ecv@personalinfolist{\unexpanded{\ecv@sep\textbf{\mbox{#1:}}\ \ecv@nobreak{#2}}}%
+        \xappto\ecv@personalinfolist{\unexpanded{\ecv@sep\textbf{\mbox{#2:}}\ \ecv@nobreak{#3}}}%
     }%
 }
+% the raw items the designs print: \ecv@it@simple{icon}{label}{value}, \ecv@it@phone{kind}{type}{number},
+% \ecv@it@address{type}{street}{postal code}{city}{country}; each design defines them
+\newcommand{\ecv@it@simple}[3]{}
+\newcommand{\ecv@it@phone}[3]{}
+\newcommand{\ecv@it@address}[5]{}
 \newcommand{\ecvname}[1]{\renewcommand{\ecv@info@name}{#1}}
-\newcommand{\ecvdateofbirth}[1]{\ecv@info@add{\ecvlabel{dob}}{#1}}
-\newcommand{\ecvgender}[1]{\ecv@info@add{\ecvlabel{gender}}{#1}}
-\newcommand{\ecvnationality}[1]{\ecv@info@add{\ecvlabel{nationality}}{#1}}
-\newcommand{\ecvaddress}[2][\ecvlabel{home}]{\ecv@info@add{\ecvlabel{address}}{#2\ifblank{#1}{}{\ (#1)}}}
-\newcommand{\ecvphone}[2][\ecvlabel{mobile}]{\ecv@info@add{\ecvlabel{phone}}{#2\ifblank{#1}{}{\ (#1)}}}
-\newcommand{\ecvemail}[1]{\ecv@info@add{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}}
-\newcommand{\ecvwebsite}[1]{\ecv@info@add{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}
-\newcommand{\ecvsocial}[2]{\ecv@info@add{#1}{\ecvhref{#2}{\ecv@breakable{#2}}}}
-\newcommand{\ecvim}[2]{\ecv@info@add{#1}{#2}}
+\newcommand{\ecvdateofbirth}[1]{\ecv@info@add{dob}{\ecvlabel{dob}}{#1}{\ecv@it@simple{}{\ecvlabel{dob}}{#1}}}
+\newcommand{\ecvgender}[1]{\ecv@info@add{gender}{\ecvlabel{gender}}{#1}{\ecv@it@simple{}{\ecvlabel{gender}}{#1}}}
+\newcommand{\ecvnationality}[1]{\ecv@info@add{nationality}{\ecvlabel{nationality}}{#1}{\ecv@it@simple{}{\ecvlabel{nationality}}{#1}}}
+% \ecvaddress[joined text]{type}{street}{postal code}{city}{country}
+\NewDocumentCommand{\ecvaddress}{o m m m m m}{%
+    \ecv@info@add{address}{\ecvlabel{address}}{\IfNoValueTF{#1}{#3, #4 #5, #6}{#1}\ifblank{#2}{}{\ (#2)}}{\ecv@it@address{#2}{#3}{#4}{#5}{#6}}}
+% \ecvphone[kind]{type}{number}: kind is mobile, home, work or other
+\NewDocumentCommand{\ecvphone}{O{other} m m}{%
+    \ecv@info@add{phone}{\ecvlabel{phone}}{#3\ifblank{#2}{}{\ (#2)}}{\ecv@it@phone{#1}{#2}{#3}}}
+\newcommand{\ecvemail}[1]{\ecv@info@add{email}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}{\ecv@it@simple{mail}{\ecvlabel{email}}{\ecvhref{mailto:#1}{#1}}}}
+\newcommand{\ecvwebsite}[1]{\ecv@info@add{website}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}{\ecv@it@simple{globe}{\ecvlabel{website}}{\ecvhref{#1}{\ecv@breakable{#1}}}}}
+\NewDocumentCommand{\ecvsocial}{O{} m m}{\ecv@info@add{social}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}{\ecv@it@simple{#1}{#2}{\ecvhref{#3}{\ecv@breakable{#3}}}}}
+\newcommand{\ecvim}[2]{\ecv@info@add{social}{#1}{#2}{\ecv@it@simple{}{#1}{#2}}}
 
 % The header moves down with the size: the name by 1.95 pt and the items by 3.4 pt for each step from medium.
 % Without the logo the whole header is 32.6 pt higher.
@@ -455,7 +484,7 @@
 \newcommand{\ecv@entrygap}[2]{\par\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi\noindent}
 \newenvironment{ecvinfo}{%
     \renewcommand{\ecv@info@name}{}%
-    \gdef\ecv@personalinfolist{}%
+    \gdef\ecv@personalinfolist{}\ecv@info@resetcategories%
 }{%
     \ecv@header@content%
 }
@@ -478,13 +507,17 @@
 % ============================================================
 % \ecvdetail{label key}{value}: "Label: value" items of an entry, in 9 pt, with a separator between them.
 \newcommand{\ecv@details}{}
+\newcommand{\ecv@detaillabel}[1]{\textbf{#1}}
 % \ecvdetail{key}{value}: a bold label, a colon and the value; the starred form has no colon (education and referees).
+% The label of a detail in the designs 3 and 4 may differ from design 1: ecv@label@<key>@alt
+\newcommand{\ecv@dlabel}[1]{\ifnum\ecv@design>2 \ifcsname ecv@label@#1@alt\endcsname\csname ecv@label@#1@alt\endcsname\else\ecvlabel{#1}\fi\else\ecvlabel{#1}\fi}
 \NewDocumentCommand{\ecvdetail}{s m m}{%
     \IfBooleanTF{#1}{\def\ecv@colon{}}{\def\ecv@colon{:}}%
+    \csedef{ecv@dt@#2}{\unexpanded{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
     \ifdefempty{\ecv@details}{%
-        \xdef\ecv@details{\unexpanded{\textbf{\ecvlabel{#2}\ecv@colon}~#3}}%
+        \xdef\ecv@details{\unexpanded{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
     }{%
-        \xappto\ecv@details{\unexpanded{\ecv@sep\textbf{\ecvlabel{#2}\ecv@colon}~#3}}%
+        \xappto\ecv@details{\unexpanded{\ecv@sep\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}%
     }%
 }
 \pgfkeys{
@@ -498,10 +531,16 @@
     description/.store in=\ecv@entry@desc,
     details/.store in=\ecv@entry@details,
     note/.store in=\ecv@entry@note,
+    plain/.store in=\ecv@entry@plain,
+    person/.store in=\ecv@entry@person,
+    role/.store in=\ecv@entry@role,
+    block/.store in=\ecv@entry@block,
+    city/.store in=\ecv@entry@city,
+    country/.store in=\ecv@entry@country,
     link/.store in=\ecv@entry@link
 }
 \newcommand{\ecv@entry@reset}{%
-    \pgfkeys{/ecv/entry/.cd,title={},titlelink={},organization={},date={},location={},description={},details={},note={},link={}}%
+    \pgfkeys{/ecv/entry/.cd,title={},titlelink={},organization={},date={},location={},description={},details={},note={},plain={},person={},role={},block={},city={},country={},link={}}%
 }
 % the details line, the description and the link of an entry
 \newcommand{\ecv@detailsgap}{5.1pt}
@@ -544,7 +583,7 @@
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{\ecv@entrygap{0pt}{6.6pt}}{\ecv@entrygap{0pt}{11.2pt}}}{\ecv@entrygap{0pt}{11.2pt}}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
-    {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
+    {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@entry@org}}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
     \nopagebreak\vspace{2.7pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak%
     \renewcommand{\ecv@nodetailsgap}{0pt}\renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
     \ecv@entry@showdesc\ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{4pt}%
@@ -642,4 +681,14 @@
     \gdef\ecv@licenceslist{}%
 }{%
     \vspace{-1pt}%
+}
+
+% ============================================================
+% THE OTHER DESIGNS
+% ============================================================
+% designs/ecv_design<N>.def redefines the header, the sections, the entries and the tables of design N.
+\AtEndOfClass{%
+    \ifnum\ecv@design>1
+        \InputIfFileExists{designs/ecv_design\ecv@design.def}{}{\ClassError{europasscv2025}{designs/ecv_design\ecv@design.def not found}{}}%
+    \fi
 }

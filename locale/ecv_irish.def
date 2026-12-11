@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{An tSiombáib}
 \csdef{ecv@label@address}{Seoladh}
 \csdef{ecv@label@authors}{Údair}
+\csdef{ecv@label@business-sector@alt}{Gnó nó earnáil}
 \csdef{ecv@label@business-sector}{Gnó nó earnáil}
 \csdef{ecv@label@cefrlevels}{Leibhéil: A1 agus A2: Bunúsáideoir; B1 agus B2: Úsáideoir neamhspleách; C1 agus C2: Úsáideoir cumasach}
+\csdef{ecv@label@city}{Cathair}
+\csdef{ecv@label@country}{Tír}
 \csdef{ecv@label@credit-type}{Cineál creidiúintí}
 \csdef{ecv@label@credits}{Líon na gcreidiúintí}
 \csdef{ecv@label@current}{Reatha}
+\csdef{ecv@label@department@alt}{Ainm an aonaid nó na roinne}
 \csdef{ecv@label@department}{Roinn}
 \csdef{ecv@label@dob}{Dáta breithe}
 \csdef{ecv@label@drivinglicence}{Ceadúnas Tiomána}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Fóin póca}
 \csdef{ecv@label@mode-of-learning}{An modh foghlama}
 \csdef{ecv@label@mothertongue}{Máthairtheanga / máthairtheangacha}
+\csdef{ecv@label@name}{Ainm}
 \csdef{ecv@label@nationality}{Náisiúntacht}
 \csdef{ecv@label@otherlanguages}{Teanga/teangacha eile}
 \csdef{ecv@label@other}{Eile}

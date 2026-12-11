@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Simbabve}
 \csdef{ecv@label@address}{Heimilisfang}
 \csdef{ecv@label@authors}{Höfundar}
+\csdef{ecv@label@business-sector@alt}{Atvinnugrein eða svæði}
 \csdef{ecv@label@business-sector}{Starfsemi eða bransi}
 \csdef{ecv@label@cefrlevels}{Færnistig: A1 og A2: Grunnnotandi; B1 og B2: Sjálfstæður notandi; C1 og C2: Fær notandi}
+\csdef{ecv@label@city}{Sveitarfélag}
+\csdef{ecv@label@country}{Land}
 \csdef{ecv@label@credit-type}{Tegund námseininga}
 \csdef{ecv@label@credits}{Fjöldi námseininga}
 \csdef{ecv@label@current}{Núverandi}
+\csdef{ecv@label@department@alt}{Heiti þinnar deildar eða einingar}
 \csdef{ecv@label@department}{Deild}
 \csdef{ecv@label@dob}{Fæðingardagur}
 \csdef{ecv@label@drivinglicence}{Ökuskírteini}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Farsími}
 \csdef{ecv@label@mode-of-learning}{Námstilhögun}
 \csdef{ecv@label@mothertongue}{Önnur móðurmál}
+\csdef{ecv@label@name}{Nafn}
 \csdef{ecv@label@nationality}{Þjóðerni}
 \csdef{ecv@label@otherlanguages}{Önnur tungumál}
 \csdef{ecv@label@other}{Annað}

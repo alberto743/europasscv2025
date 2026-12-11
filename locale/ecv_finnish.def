@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Osoite}
 \csdef{ecv@label@authors}{Tekijät}
+\csdef{ecv@label@business-sector@alt}{Toimiala}
 \csdef{ecv@label@business-sector}{Toimiala}
 \csdef{ecv@label@cefrlevels}{Tasot: A1 ja A2: Perustason kielitaito B1 ja B2: Itsenäisen kielenkäyttäjän kielitaito C1 ja C2: Taitavan kielenkäyttäjän kielitaito}
+\csdef{ecv@label@city}{Paikkakunta}
+\csdef{ecv@label@country}{Maa}
 \csdef{ecv@label@credit-type}{Opintopisteiden tyyppi}
 \csdef{ecv@label@credits}{Opintopisteiden määrä}
 \csdef{ecv@label@current}{Nykyinen}
+\csdef{ecv@label@department@alt}{Yksikön tai osaston nimi}
 \csdef{ecv@label@department}{Osasto}
 \csdef{ecv@label@dob}{Syntymäaika}
 \csdef{ecv@label@drivinglicence}{Ajokortti}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Matkapuhelin}
 \csdef{ecv@label@mode-of-learning}{Oppimistapa}
 \csdef{ecv@label@mothertongue}{Äidinkieli/-kielet}
+\csdef{ecv@label@name}{Nimi}
 \csdef{ecv@label@nationality}{Kansalaisuus}
 \csdef{ecv@label@otherlanguages}{Muu kieli / Muut kielet}
 \csdef{ecv@label@other}{Muu}

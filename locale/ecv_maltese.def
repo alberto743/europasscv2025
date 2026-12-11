@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Iż-Żimbabwe}
 \csdef{ecv@label@address}{Indirizz}
 \csdef{ecv@label@authors}{Awturi}
+\csdef{ecv@label@business-sector@alt}{Negozju jew settur}
 \csdef{ecv@label@business-sector}{Negozju jew settur}
 \csdef{ecv@label@cefrlevels}{Livelli: A1 u A2: Utent bażiku; B1 u B2: Utent indipendenti; C1 u C2: Utent profiċjenti}
+\csdef{ecv@label@city}{Belt}
+\csdef{ecv@label@country}{Pajjiż}
 \csdef{ecv@label@credit-type}{Tip ta’ krediti}
 \csdef{ecv@label@credits}{Numru ta’ krediti}
 \csdef{ecv@label@current}{Attwali}
+\csdef{ecv@label@department@alt}{Isem l-unità jew id-dipartiment}
 \csdef{ecv@label@department}{Dipartiment}
 \csdef{ecv@label@dob}{Data tat-twelid}
 \csdef{ecv@label@drivinglicence}{Liċenzja tas-Sewqan}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobile}
 \csdef{ecv@label@mode-of-learning}{Mod ta’ tagħlim}
 \csdef{ecv@label@mothertongue}{Lingwa/i materna/i}
+\csdef{ecv@label@name}{Isem}
 \csdef{ecv@label@nationality}{Nazzjonalità}
 \csdef{ecv@label@otherlanguages}{Lingwa/i oħra}
 \csdef{ecv@label@other}{Ieħor}

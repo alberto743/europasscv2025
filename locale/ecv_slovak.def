@@ -255,11 +255,15 @@
 \csdef{ecv@country@zw}{Zimbabwe}
 \csdef{ecv@label@address}{Adresa}
 \csdef{ecv@label@authors}{Autori}
+\csdef{ecv@label@business-sector@alt}{Oblasť činnosti alebo odvetvie}
 \csdef{ecv@label@business-sector}{Oblasť činnosti alebo odvetvie}
 \csdef{ecv@label@cefrlevels}{Úrovne: A1 a A2: Základný používateľ; B1 a B2: Samostatný používateľ; C1 a C2: Skúsený používateľ}
+\csdef{ecv@label@city}{Mesto}
+\csdef{ecv@label@country}{Štát}
 \csdef{ecv@label@credit-type}{Druh kreditov}
 \csdef{ecv@label@credits}{Počet kreditov}
 \csdef{ecv@label@current}{Súčasné}
+\csdef{ecv@label@department@alt}{Názov oddelenia alebo odboru}
 \csdef{ecv@label@department}{Oddelenie}
 \csdef{ecv@label@dob}{Dátum narodenia}
 \csdef{ecv@label@drivinglicence}{Vodičský preukaz}
@@ -291,6 +295,7 @@
 \csdef{ecv@label@mobile}{Mobil}
 \csdef{ecv@label@mode-of-learning}{Forma vzdelávania}
 \csdef{ecv@label@mothertongue}{Materinský(-é) jazyk(y):}
+\csdef{ecv@label@name}{Meno}
 \csdef{ecv@label@nationality}{Štátne občianstvo}
 \csdef{ecv@label@otherlanguages}{Ďalší jazyk}
 \csdef{ecv@label@other}{Iné}
