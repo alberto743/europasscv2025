@@ -1,4 +1,8 @@
-# Unreleased
+# Version 0.2 2026-12-12
+
+- Changed, not compatible with 0.1: `\ecvaddress[joined]{type}{street}{code}{city}{country}` and `\ecvphone[kind]{type}{number}`; the examples use them
+- Fixed: the profile picture of design 1 was cut wrongly and lay under the header items; `\ecvbordercolor` draws its ring again
+- Makefile: all engines build (pdfLaTeX too), designs/ is packaged, `clean` removes only what make made
 
 - Designs: the options design-1 to design-4 set the layout of the four designs of the web editor (the grey header; the grey side column with a timeline; the framed page; the section titles in the left margin); designs 2 to 4 need LuaLaTeX, and take the colour schemes, the sizes and the logo options
 - New entry keys (city, country, plain, person, role, block), `\ecvphone[kind]`, `\ecvsocial[type]`, and the labels the other designs use

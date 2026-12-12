@@ -18,9 +18,9 @@ introducing multiple new templates with a significantly different visual identit
 The current 2025 version of the platform offers a further refined set of
 templates, but no LaTeX implementation existed for any of the post-2020 layouts.
 
-`europasscv2025` fills this gap by implementing the **classic** template of the
-2025 Europass CV editor, as available on the
-[official Europass website](https://europa.eu/europass) at the time of writing.
+`europasscv2025` fills this gap. It implements the four designs of the 2025
+Europass CV editor, as available on the
+[official Europass website](https://europa.eu/europass).
 
 This class is inspired by [europasscv](https://ctan.org/pkg/europasscv) by
 Giacomo Mazzamuto, which remains the reference implementation for the 2013
@@ -30,70 +30,75 @@ layout. However, `europasscv2025` is an entirely independent reimplementation:
 
 ## Features
 
-The class implements the four designs of the Europass CV editor: `design-1` (the *classic* theme, the default),
-`design-2` (grey side column with a timeline), `design-3` (framed page) and `design-4` (section titles in the left
-margin). Designs 2 to 4 need LuaLaTeX. The locale files in `locale/` are made from the editor's translations by
-`maintainer/fetch_locale.py` (Python 3, standard library only). Some features available are:
-
-- Full-width colored header with personal information and optional circular profile picture
-- Seven predefined color schemes: `default`, `darkblue`, `blue`, `darkgreen`, `green`, `darkviolet`, `violet`
-- Individual color overrides for fine-grained customization
-- Section headings with full-width decorative rule
-- Optional bibliography support via `europasscv2025-bibliography.sty` (powered by `biblatex` and `biber`)
-- Supports pdfLaTeX, XeLaTeX, and LuaLaTeX (design 1; designs 2 to 4 need LuaLaTeX)
-- Support for `English` and `Italian` labels, easily extensible to other languages
+- The four designs of the editor: `design-1` (header across the page, the default), `design-2` (side column with a
+  timeline), `design-3` (framed page) and `design-4` (section titles in the left margin); designs 2 to 4 need LuaLaTeX
+- Seven colour schemes (`color-default`, `color-darkblue`, `color-blue`, `color-darkgreen`, `color-green`,
+  `color-darkviolet`, `color-violet`) and three text sizes (`size-small`, `size-medium`, `size-large`)
+- Labels, section titles, countries, nationalities, languages and business sectors in 26 languages, in the words of the
+  web editor (made by `maintainer/fetch_locale.py`, Python 3, standard library only)
+- A round profile picture (design 1), and optional bibliography support via `europasscv2025-bibliography.sty`
+  (`biblatex` and `biber`)
+- pdfLaTeX, XeLaTeX and LuaLaTeX for design 1
 
 ## Download and installation
 
-Install the `europasscv2025` package through the package manager of your TeX distribution or download it from [CTAN](https://ctan.org/pkg/europasscv2025).
+[CTAN](https://ctan.org/pkg/europasscv2025) distributes the original class by Lorenzo Calisti. For version 0.2, clone
+this repository, run `make images`, and keep the class, the `.sty`, `locale/`, `colors/`, `designs/` and the logo PDFs
+next to your CV or in your TeX tree.
 
 ## How to use
 
-Please refer to the [documentation](europasscv2025.pdf) for full instructions. A quick example:
+Run `make documentation` and read `europasscv2025.pdf` for all commands and options. A short example:
 
 ```latex
-\documentclass[english, color-default]{europasscv2025}
+\documentclass[english,design-2,color-darkblue]{europasscv2025}
 \begin{document}
-
-  \ecvphoto{photo.png}
   \begin{ecvinfo}
     \ecvname{Katie Smith}
-    \ecvdateofbirth{1 March 1975}
     \ecvemail{smith@example.com}
   \end{ecvinfo}
 
-  \ecvsection{Work experience}
+  \ecvsection{\ecvtitle{work-experience}}
   \ecventry{
-    title={Software Engineer},
-    organization={Acme Corp},
-    date={2020--Present}
+    title={Software engineer},
+    organization={Sample Company},
+    date={2020 -- \ecvcurrent},
+    description={\begin{itemize}\item Back-end services.\end{itemize}}
   }
-
 \end{document}
 ```
 
-## Building from source
+### Changes from 0.1
 
-The repository comes with a `Makefile` that handles all build steps, including converting logos from SVG to PDF using [Inkscape](https://inkscape.org) and compiling all documents with `latexmk`.
+`\ecvaddress` and `\ecvphone` now take the parts of an address and the kind of a number, so documents written for 0.1
+must be changed: `\ecvaddress{Home}{street}{code}{city}{country}` and `\ecvphone[home]{Home}{number}`. See
+[CHANGELOG.md](CHANGELOG.md).
+
+## Building
 
 ```bash
-make                    # build everything (default: xelatex)
-make ENGINE=lualatex    # use lualatex
-make ENGINE=pdflatex    # use pdflatex
-make documentation      # build documentation only
-make examples           # build examples only
+make                    # logos, sample photo, manual and examples (XeLaTeX)
+make ENGINE=lualatex    # the same with LuaLaTeX; ENGINE=pdflatex also works
+make images             # the logos and the sample photo only
+make documentation      # the manual
+make examples           # the examples
+make package            # the archive for CTAN
 make distclean          # remove auxiliary files
-make clean              # remove auxiliary files and PDFs
+make clean              # remove auxiliary files and what make made
 ```
 
-You need to have **Inkscape** and **latexmk** installed on your system.
+You need a recent TeX Live with `latexmk`, and either **Inkscape** or **rsvg-convert** (librsvg) for the SVG files;
+`make package` also needs `zip`.
+
+## Authors
+
+- Lorenzo Calisti, original author
+- Alberto Previti, <alberto743@tutamail.com>, version 0.2
 
 ## Contributing
 
-Contributions are welcome, in particular:
-
-- **New language files** — add a `locale/ecv_<lang>.def` file following the structure of the existing ones and open a pull request
-- **Bug reports and feature requests** — open an issue on GitHub
+Contributions are welcome: bug reports and feature requests as issues on GitHub, and new languages as pull requests (see
+the section on languages in the manual).
 
 ## The Europass logo
 

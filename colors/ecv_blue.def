@@ -15,7 +15,7 @@
 %
 % The Current Maintainer of this work is Lorenzo Calisti.
 %
-\ProvidesFile{ecv_blue.def}[2026-05-20 europasscv2025 Blue color scheme]
+\ProvidesFile{ecv_blue.def}[2026-12-12 v0.2 europasscv2025 Blue color scheme]
 % The editor's classic design colours only the header, the rules, the markers and the shaded rows of the language table;
 % the text colours are the same in every scheme.
 \definecolor{ecv@color@accent}{HTML}{F4F9FC}

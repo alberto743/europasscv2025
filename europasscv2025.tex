@@ -32,6 +32,8 @@
 }
 
 \newcommand{\bs}{\textbackslash}
+\newcommand{\meta}[1]{\textit{#1}}
+\emergencystretch=3em
 \newcommand{\cmd}[1]{\texttt{\bs #1}}
 \newcommand{\opt}[1]{\texttt{#1}}
 \newcommand{\env}[1]{\texttt{#1}}
@@ -40,24 +42,29 @@
 \title{
     Documentation of the \LaTeX\ class\\
     \Large\textbf{\texttt{europasscv2025.cls}}\\
-    \normalsize{\href{https://github.com/Supercaly/europasscv2025}{\texttt{https://github.com/Supercaly/europasscv2025}}}\\
-    \vspace{0.2cm}\normalsize Version 0.1 2026-05-20
+    \normalsize{\url{https://github.com/alberto743/europasscv2025}}\\
+    \vspace{0.2cm}\normalsize Version 0.2 2026-12-12
 }
 \author{
     Lorenzo Calisti\\
     \href{mailto:l.calisti96@gmail.com}{\texttt{l.calisti96@gmail.com}}
+    \and
+    Alberto Previti\\
+    \href{mailto:alberto743@tutamail.com}{\texttt{alberto743@tutamail.com}}
 }
+\date{}
 
 \begin{document}
+\sloppy
 \maketitle
 \clearpage
 
 \begin{abstract}
 This document describes how to use \pkg{europasscv2025}, an unofficial \LaTeX\ class for 
-typesetting a curriculum vit\ae following the Europass format as defined by the European
-Commission. In particular, it implements the \emph{classic} template of
-the 2025 version of the Europass CV, as available on the official Europass
-online editor (\url{https://europa.eu/europass}) at the time of writing.
+typesetting a curriculum vit\ae{} following the Europass format as defined by the European
+Commission. It implements the four designs of the 2025 Europass online CV editor
+(\url{https://europa.eu/europass}), with the editor's colour schemes, text sizes
+and labels in 26 languages.
 \end{abstract}
 
 \tableofcontents
@@ -67,7 +74,7 @@ online editor (\url{https://europa.eu/europass}) at the time of writing.
 \section{Introduction}
 % ============================================================
 
-The Europass CV is the standard model for curriculum vit\ae recommended by
+The Europass CV is the standard model for curriculum vit\ae{} recommended by
 the European Commission, widely used across the European Union and beyond.
 Since its introduction, the Europass CV has gone through several major
 revisions, each bringing significant changes to both content and visual
@@ -91,16 +98,18 @@ layout:
         different from the 2013 layout.
     \item[2025] The current version of the Europass online editor offers
         a further refined set of templates. The \emph{classic} template,
-        which this class implements, features a full-width colored header
-        with personal information and photo, clean section separators, and
-        a structured layout for entries.
+        which is the first of the four designs of this class, features a full-width
+        header with the personal information, clean section separators, and a
+        structured layout for entries.
 \end{description}
 
 Despite the availability of \LaTeX\ implementations for the 2013 layout,
 no package existed at the time of writing that targets the current 2025
 template as found on the Europass website. \pkg{europasscv2025} fills
-this gap by providing a \LaTeX\ implementation of the \emph{classic}
-template of the 2025 Europass CV editor.
+this gap by providing a \LaTeX\ implementation of the designs of the 2025
+Europass CV editor. Version 0.1, by Lorenzo Calisti, implemented the
+\emph{classic} design (see \url{https://github.com/Supercaly/europasscv2025});
+version 0.2 adds the other three and the rest listed in section~\ref{sec:changes}.
 
 This class is inspired by \pkg{europasscv} by Giacomo Mazzamuto
 (\url{https://ctan.org/pkg/europasscv}), which remains the reference
@@ -118,382 +127,306 @@ trademarks of the European Union.
 \section{Requirements and compilation}
 % ============================================================
 
-\pkg{europasscv2025} requires a reasonably up-to-date \LaTeX\ distribution
-(TeX Live 2022 or later is recommended). It depends on the following
-packages: \pkg{xcolor}, \pkg{graphicx}, \pkg{geometry}, \pkg{fancyhdr},
-\pkg{lastpage}, \pkg{tikz}, \pkg{array}, \pkg{tabularx}, \pkg{booktabs},
-\pkg{colortbl}, \pkg{longtable}, \pkg{microtype}, \pkg{pgfkeys},
-\pkg{ulem}, \pkg{tcolorbox}, \pkg{etoolbox}, \pkg{ragged2e}, and
-\pkg{hyperref}. All of these are included in standard \LaTeX\ distributions.
+\pkg{europasscv2025} needs a recent \LaTeX\ distribution (version 0.2 was built with TeX~Live 2025) with the
+packages \pkg{array}, \pkg{booktabs}, \pkg{colortbl}, \pkg{enumitem}, \pkg{eso-pic}, \pkg{etoolbox},
+\pkg{fancyhdr}, \pkg{fontawesome5}, \pkg{geometry}, \pkg{graphicx}, \pkg{hyperref}, \pkg{iftex},
+\pkg{lastpage}, \pkg{longtable}, \pkg{microtype}, \pkg{pgfkeys}, \pkg{ragged2e}, \pkg{tabularx},
+\pkg{tcolorbox}, \pkg{tikz}, \pkg{ulem}, \pkg{xcolor} and \pkg{xparse}; \pkg{fontspec} for \XeLaTeX\ and
+\LuaLaTeX; \pkg{biblatex} and \pkg{biber} for the optional bibliography.
 
-The class supports pdf\LaTeX, \XeLaTeX, and \LuaLaTeX, and automatically
-adapts the font setup to the detected engine. \XeLaTeX\ or \LuaLaTeX\ are
-recommended for best font rendering and full Unicode support; pdf\LaTeX\
-is supported but may produce slightly different font rendering.
-
-The recommended way to compile the document is via the provided
-\texttt{Makefile}, which handles all compilation steps automatically,
-including running \pkg{biber} when bibliography support is used:
-
+Design~1 compiles with pdf\LaTeX, \XeLaTeX\ and \LuaLaTeX. Designs 2 to 4 need \LuaLaTeX. \XeLaTeX\ or
+\LuaLaTeX\ are also needed for scripts outside the Latin alphabet, such as Greek and Bulgarian. A CV is
+compiled like any document; two or three runs settle the page number:
 \begin{verbatim}
-make          %% compile the CV
-make clean    %% remove auxiliary files
-make cleanall %% remove auxiliary files and output PDF
+latexmk -lualatex mycv.tex
 \end{verbatim}
 
-The \texttt{Makefile} uses \texttt{latexmk} internally, which automatically
-detects and reruns the necessary compilation steps (\XeLaTeX, \pkg{biber},
-etc.) until the document is stable. No manual multi-pass compilation is
-needed.
+\subsection{The Makefile}
+
+The \texttt{Makefile} of the repository builds the logos and the sample photo from their SVG sources (with
+Inkscape, or with \texttt{rsvg-convert} when there is no Inkscape), this manual and the two examples:
+
+\begin{description}
+    \item[\texttt{make}] Everything, with \XeLaTeX.
+    \item[\texttt{make ENGINE=lualatex}] The same with \LuaLaTeX; \texttt{ENGINE=pdflatex} also works.
+    \item[\texttt{make images}] The logos and the photo only. A CV needs \texttt{europass\_logo.pdf} and,
+        for the dark colour schemes of design~1, \texttt{europass\_logo\_white.pdf}.
+    \item[\texttt{make documentation}, \texttt{make examples}] The manual, or the examples.
+    \item[\texttt{make package}] The archive for CTAN (needs \texttt{zip}).
+    \item[\texttt{make distclean}] Removes the auxiliary files.
+    \item[\texttt{make clean}] Removes them and the files the \texttt{Makefile} made.
+\end{description}
 
 % ============================================================
 \section{Tutorial}
 % ============================================================
 
-This section walks through the main features of \pkg{europasscv2025} with practical examples. 
-
-Let's start with a minimal (empty) CV:
+A minimal CV:
 
 \begin{verbatim}
-    \documentclass{europasscv2025}
-    \begin{document}
-    \end{document}
-\end{verbatim}
-
-You can start adding content by specifying your personal information and then 
-adding sections and entries as described below.
-For a complete reference of all available commands and options, see section~\ref{sec:advanced}.
-
-% ------------------------------------------------------------
-\subsection{Personal information}
-% ------------------------------------------------------------
-
-Personal information is specified inside the \env{ecvinfo} environment,which renders the 
-full-width colored header at the top of the CV.
-Commands inside the environment can be called in any order.
-
-\begin{verbatim}
+\documentclass[english]{europasscv2025}
+\begin{document}
 \begin{ecvinfo}
     \ecvname{Katie Smith}
-    \ecvgender{Female}
-    \ecvdateofbirth{1 March 1975}
-    \ecvnationality{Irish}
-    \ecvaddress[Home]{12 Strawberry Hill, Dublin 8, Ireland}
-    \ecvphone{(+353) 555 123 555}
-    \ecvphone[Home]{(+353) 127 6689}
     \ecvemail{smith@example.com}
-    \ecvwebsite{www.myhomepage.com}
-    \ecvsocial{GitHub}{www.github.com/smith}
-    \ecvsocial{LinkedIn}{www.linkedin.com/in/smith}
-    \ecvim{Whatsapp}{katie.smith}
 \end{ecvinfo}
+\ecvsection{Work experience}
+\ecventry{title={Software engineer}, organization={Sample Company},
+    date={2020 -- Present}}
+\end{document}
 \end{verbatim}
 
-Some commands can be called multiple times to build a list of values ---
-for example \cmd{ecvphone}, \cmd{ecvemail}, \cmd{ecvwebsite},
-\cmd{ecvsocial}, \cmd{ecvim}, \cmd{ecvnationality}, and \cmd{ecvaddress}.
+For all commands and options, see section~\ref{sec:advanced}.
 
-% ------------------------------------------------------------
-\subsection{Profile picture}
-% ------------------------------------------------------------
+\subsection{Personal information}
 
-An optional profile picture can be shown in the header. Call \cmd{ecvphoto}
-with the image filename \emph{before} the \env{ecvinfo} environment:
+The \env{ecvinfo} environment makes the header of the CV. Each command adds an item; design~1 prints the
+items in the order of the commands, the other designs group them by kind.
 
 \begin{verbatim}
-\ecvphoto{photo.jpg}
 \begin{ecvinfo}
     \ecvname{Katie Smith}
-    ...
+    \ecvdateofbirth{01/03/1975}
+    \ecvnationality{Exampleland}
+    \ecvaddress{Home}{12 Sample Street}{00000}
+        {Samplebridge}{Exampleland}
+    \ecvphone[mobile]{Mobile}{(+00) 555 123 555}
+    \ecvemail{smith@example.com}
+    \ecvwebsite{https://example.org/smith}
+    \ecvsocial[linkedin]{LinkedIn}
+        {https://www.linkedin.com/in/example}
+    \ecvim{Telegram}{ksmith}
 \end{ecvinfo}
 \end{verbatim}
 
-The image is automatically cropped to a circle with a colored border.
-Any format supported by \pkg{graphicx} is accepted (jpg, png, pdf).
-To remove the photo, simply omit \cmd{ecvphoto}.
+\subsection{Profile picture}
 
-% ------------------------------------------------------------
-\subsection{Sections and entries}
-% ------------------------------------------------------------
-
-Use \cmd{ecvsection} to divide the CV into named sections, and
-\cmd{ecventry} to add individual items inside each section:
+Design~1 shows a picture cut to a circle, left of the personal information. Name the file \emph{before} the
+\env{ecvinfo} environment:
 
 \begin{verbatim}
-\ecvsection{Work experience}
+\ecvphoto{photo.png}
+\end{verbatim}
 
+The picture has a ring only when \cmd{ecvbordercolor} gives it a colour. Designs 2 to 4 do not show a
+picture.
+
+\subsection{Sections and entries}
+
+\cmd{ecvsection} starts a section. \cmd{ecventry} is a job, \cmd{ecventry*} a course of education, and
+\cmd{ecvitem} any other kind of entry (project, publication, hobby and so on). Each takes a list of keys.
+A value with a comma must be in braces.
+
+\begin{verbatim}
+\ecvsection{\ecvtitle{work-experience}}
 \ecventry{
-    title={Software Engineer},
-    organization={Acme Corp},
-    location={Rome, Italy},
-    date={2020--Present},
-    description={Designed and maintained backend services.}
+    title={Software engineer},
+    organization={Sample Company},
+    location={Samplebridge, Exampleland},
+    date={2020 -- \ecvcurrent},
+    details={\ecvdetail{department}{Research}},
+    description={\begin{itemize}
+        \item Designed the back-end services.
+        \item Looked after their operation.
+    \end{itemize}}
 }
 
-\ecvsection{Education and training}
-
+\ecvsection{\ecvtitle{education-training}}
 \ecventry*{
     title={Master of Science in Computer Science},
-    organization={Sapienza University of Rome},
-    location={Rome, Italy},
-    date={2018--2020}
+    organization={Sample University},
+    date={2018 -- 2020},
+    details={\ecvdetail*{final-grade}{110/110}
+        \ecvdetail*{credits}{120}}
 }
+
+\ecvsection{\ecvtitle{projects}}
+\ecvitem{date={2021}, title={Electronic invoicing},
+    description={Moved the archive to electronic documents.}}
 \end{verbatim}
 
-Note the two variants of \cmd{ecventry}:
-\begin{description}
-    \item[\cmd{ecventry\{...\}}] Work experience style: date and location
-        are displayed smaller and in body text color.
-    \item[\cmd{ecventry*\{...\}}] Education style: date and location are
-        displayed at the same size and color as the title.
-\end{description}
-
-% ------------------------------------------------------------
 \subsection{Language skills}
-% ------------------------------------------------------------
-
-The language skills table follows the CEFR framework and is rendered
-inside the \env{ecvlanguages} environment:
 
 \begin{verbatim}
-\ecvsection{Language skills}
+\ecvsection{\ecvtitle{language}}
 \begin{ecvlanguages}
-    \ecvmothertongue{English}
-    \ecvlanguage{French}{C1}{C2}{B2}{C1}{C2}
-    \ecvlanguage{German}{A2}{A2}{A2}{A2}{A2}
+    \ecvmothertongue{\ecvlanguagename{eng}}
+    \ecvlanguage{\ecvlanguagename{fre}}{C1}{C2}{B2}{C1}{C2}
     \ecvcefrlevels
 \end{ecvlanguages}
 \end{verbatim}
 
-\cmd{ecvmothertongue} can be called multiple times for multiple mother
-tongues. \cmd{ecvcefrlevels} is optional and adds an explanatory note
-about the CEFR scale at the bottom of the table.
+The five levels are listening, reading, spoken production, spoken interaction and writing.
+\cmd{ecvcefrlevels} adds the note that explains the levels.
 
-% ------------------------------------------------------------
-\subsection{Personal skills}
-% ------------------------------------------------------------
-
-Skills are grouped in named blocks using the \env{ecvskills} environment:
+\subsection{Skills and driving licences}
 
 \begin{verbatim}
-\ecvsection{Skills}
-
+\ecvsection{\ecvtitle{profile-skills}}
 \begin{ecvskills}[Communication skills]
     \ecvskill{Team work}
-    \ecvskill{Mediating skills}
-    \ecvskill{Intercultural skills}
+    \ecvskill{Mediation}
 \end{ecvskills}
 
-\begin{ecvskills}[Computer skills]
-    \ecvskill{Python}
-    \ecvskill{LaTeX}
-\end{ecvskills}
-
-%% Group without a title
-\begin{ecvskills}
-    \ecvskill{First aid certificate}
-\end{ecvskills}
-\end{verbatim}
-
-Skills are displayed on a single line separated by \texttt{|}. Multiple
-\env{ecvskills} environments can follow each other under the same section.
-
-% ------------------------------------------------------------
-\subsection{Driving licences}
-% ------------------------------------------------------------
-
-Driving licence categories are listed inside the \env{ecvdrivinglicences}
-environment:
-
-\begin{verbatim}
+\ecvsection{\ecvtitle{driving-licence}}
 \begin{ecvdrivinglicences}
     \ecvdrivinglicence{A}
     \ecvdrivinglicence{B}
 \end{ecvdrivinglicences}
 \end{verbatim}
 
-Standard European categories are A, A1, A2, AM, B, B1, BE, C, C1,
-CE, D, D1, DE, T.
-
 % ============================================================
 \section{Advanced usage}
 \label{sec:advanced}
 % ============================================================
 
-% ------------------------------------------------------------
-\subsection{Class options reference}
+\subsection{Class options}
 \label{sec:options}
-% ------------------------------------------------------------
 
-Options are passed to the class in the usual \LaTeX\ way:
 \begin{verbatim}
-\documentclass[english, color-darkblue, nologo]{europasscv2025}
+\documentclass[italian,design-2,color-darkblue,
+    font-opensans]{europasscv2025}
 \end{verbatim}
 
-\subsubsection{Language options}
-
-The language option affects only the labels appearing in the CV
-(e.g.\ ``Date of birth'', ``Phone'', column headers in the language
-table). It does not affect hyphenation; use \pkg{babel} or
-\pkg{polyglossia} for that.
-
 \begin{description}
-    \item[\opt{english}] English labels (default).
-    \item[\opt{italian}] Italian labels.
+    \item[Language] The English name or the ISO 639-1 code (default \opt{english}):\\
+        \opt{bulgarian}~(\opt{bg}), \opt{croatian}~(\opt{hr}), \opt{czech}~(\opt{cs}),
+        \opt{danish}~(\opt{da}), \opt{dutch}~(\opt{nl}), \opt{english}~(\opt{en}),
+        \opt{estonian}~(\opt{et}), \opt{finnish}~(\opt{fi}), \opt{french}~(\opt{fr}),
+        \opt{german}~(\opt{de}), \opt{greek}~(\opt{el}), \opt{hungarian}~(\opt{hu}),
+        \opt{icelandic}~(\opt{is}), \opt{irish}~(\opt{ga}), \opt{italian}~(\opt{it}),
+        \opt{latvian}~(\opt{lv}), \opt{lithuanian}~(\opt{lt}), \opt{maltese}~(\opt{mt}),
+        \opt{norwegian}~(\opt{no}), \opt{polish}~(\opt{pl}), \opt{portuguese}~(\opt{pt}),
+        \opt{romanian}~(\opt{ro}), \opt{slovak}~(\opt{sk}), \opt{slovenian}~(\opt{sl}),
+        \opt{spanish}~(\opt{es}), \opt{swedish}~(\opt{sv}).
+    \item[Design] \opt{design-1} (default): a header across the page. \opt{design-2}: a side column and a
+        timeline. \opt{design-3}: a framed page. \opt{design-4}: the section titles in the left margin.
+    \item[Colour] \opt{color-default} (grey), \opt{color-darkblue}, \opt{color-blue}, \opt{color-darkgreen},
+        \opt{color-green}, \opt{color-darkviolet}, \opt{color-violet}.
+    \item[Size] \opt{size-small}, \opt{size-medium} (default), \opt{size-large}.
+    \item[Font] \opt{font-helvetica} (default: Helvetica or a free font with the same character widths),
+        \opt{font-opensans} (the font of the web editor), \opt{font-carlito}.
+    \item[Logo] By default on the first page; \opt{logo-all} on every page; \opt{nologo} on none.
+    \item[Page number] \opt{nototpages} removes it.
+    \item[\opt{debug}] Shows the boxes of the page layout.
 \end{description}
 
-\subsubsection{Color scheme options}
-
-\begin{description}
-    \item[\opt{color-default}] Default gray color scheme (default).
-    \item[\opt{color-darkblue}] Dark blue.
-    \item[\opt{color-blue}] Blue.
-    \item[\opt{color-darkgreen}] Dark green.
-    \item[\opt{color-green}] Green.
-    \item[\opt{color-darkviolet}] Dark violet.
-    \item[\opt{color-violet}] Violet.
-\end{description}
-
-\subsubsection{Layout options}
-
-\begin{description}
-    \item[\opt{nologo}] Remove the Europass logo from the footer.
-    \item[\opt{nototpages}] Remove the ``Page X/Y'' counter from the footer.
-    \item[\opt{debug}] Load \pkg{showframe} and highlight layout boxes
-        for debugging.
-\end{description}
-
-% ------------------------------------------------------------
-\subsection{Command reference}
+\subsection{Commands}
 \label{sec:commands}
-% ------------------------------------------------------------
 
-\subsubsection{Personal information commands}
-
-The following commands are available inside the \env{ecvinfo} environment:
+\subsubsection{Personal information, inside \env{ecvinfo}}
 
 \begin{description}
-    \item[\cmd{ecvname\{full name\}}] Full name, displayed large and bold.
-    \item[\cmd{ecvdateofbirth\{date\}}] Date of birth.
-    \item[\cmd{ecvgender\{gender\}}] Gender.
-    \item[\cmd{ecvnationality\{nationality\}}] Nationality. Repeatable.
-    \item[\cmd{ecvaddress[label]\{address\}}] Address. The optional label
-        defaults to the localized word for ``Home''. Repeatable.
-    \item[\cmd{ecvphone[label]\{number\}}] Phone number. The optional
-        label defaults to the localized word for ``Mobile''. Repeatable.
-    \item[\cmd{ecvemail\{address\}}] Email address. Repeatable.
-    \item[\cmd{ecvwebsite\{url\}}] Personal website URL. Repeatable.
-    \item[\cmd{ecvsocial\{platform\}\{url\}}] Social media profile.
-        Repeatable.
-    \item[\cmd{ecvim\{platform\}\{username\}}] Instant messaging handle.
-        Repeatable.
+    \item[\cmd{ecvname\{name\}}] The name.
+    \item[\cmd{ecvdateofbirth\{date\}}, \cmd{ecvgender\{gender\}}]
+        Date of birth and gender.
+    \item[\cmd{ecvnationality\{nationality\}}] A nationality.
+    \item[\cmd{ecvaddress}] \texttt{[joined]\{type\}\allowbreak\{street\}\allowbreak\{code\}\allowbreak\{city\}\allowbreak\{country\}}: an address. \meta{type} is
+        shown after it (for example ``Home''). In design~1, \meta{joined}, when given, replaces the four parts.
+    \item[\cmd{ecvphone[kind]\{type\}\{number\}}] A number. \meta{kind} is \opt{mobile}, \opt{home},
+        \opt{work} or \opt{other} (default); \meta{type} is shown after the number and may be empty.
+    \item[\cmd{ecvemail\{address\}}, \cmd{ecvwebsite\{url\}}] Links.
+    \item[\cmd{ecvsocial[icon]\{name\}\{url\}}] A profile. The designs 2 to 4 draw the icon:
+        \opt{linkedin}, \opt{facebook}, \opt{twitter}, \opt{instagram}, \opt{youtube}, \opt{pinterest},
+        \opt{tumblr} or \opt{other}; any other word gives a link symbol.
+    \item[\cmd{ecvim\{name\}\{user\}}] An instant messaging name.
 \end{description}
 
-\subsubsection{Section and entry commands}
+All but the name can be given more than once.
+
+\subsubsection{Sections and entries}
 
 \begin{description}
-    \item[\cmd{ecvsection\{title\}}] Renders a section heading with a
-        full-width decorative rule.
-    \item[\cmd{ecventry\{key=value, ...\}}] Work experience entry. Date
-        and location are displayed smaller and in body text color.
-    \item[\cmd{ecventry*\{key=value, ...\}}] Education entry. Date and
-        location are displayed at the same size and color as the title.
+    \item[\cmd{ecvsection\{title\}}] A section heading in capitals. \cmd{ecvsection*} keeps the accents of
+        Greek capitals, as the editor does for ``About me''.
+    \item[\cmd{ecvparagraph\{text\}}] A paragraph of text under a heading.
+    \item[\cmd{ecventry\{keys\}}, \cmd{ecventry*\{keys\}}, \cmd{ecvitem\{keys\}}] Entries.
 \end{description}
 
-Available keys for \cmd{ecventry} and \cmd{ecventry*}:
+The keys of the entries:
 
 \begin{description}
-    \item[\texttt{title}] Entry title, bold and highlighted. Required.
-    \item[\texttt{organization}] Organization, company, or institution.
-    \item[\texttt{location}] City and/or country.
-    \item[\texttt{date}] Date or date range (e.g.\ \texttt{2020--2023}).
-    \item[\texttt{description}] Free-form text below the title line.
-        Supports \cmd{newline}, \cmd{textbf}, and other \LaTeX\ commands.
-    \item[\texttt{link}] URL displayed below the description as a
-        clickable underlined link.
+    \item[\texttt{title}, \texttt{organization}, \texttt{date}, \texttt{location}] The heading of the entry.
+    \item[\texttt{city}, \texttt{country}] The place in two parts, which designs 2 to 4 print separately.
+    \item[\texttt{description}] Text, lists and line breaks.
+    \item[\texttt{details}] A line of \cmd{ecvdetail} items.
+    \item[\texttt{note}] A further line of \cmd{ecvdetail} items, below (\cmd{ecvitem}).
+    \item[\texttt{link}] A link below the entry, for example \cmd{ecvhref\{url\}\{text\}}.
+    \item[\texttt{titlelink}] An address that the title links to (\cmd{ecvitem}).
+    \item[\texttt{person}, \texttt{role}] The name and role of a referee, for the designs 2 to 4; give them
+        also in \texttt{title}, which design~1 prints.
+    \item[\texttt{plain}] Set to 1 to print the date of design~3 without inner spaces (publications).
+    \item[\texttt{block}] Set to 1 to print the description of design~3 below the title (custom sections).
 \end{description}
 
-\subsubsection{Language skill commands}
+\cmd{ecvdetail\{key\}\{value\}} prints the label of \meta{key}, a colon and the value;
+\cmd{ecvdetail*} leaves out the colon. The keys are \opt{business-sector}, \opt{department},
+\opt{website}, \opt{final-grade}, \opt{eqf-level}, \opt{credit-type}, \opt{credits}, \opt{thesis},
+\opt{field-of-study}, \opt{authors}, \opt{journal}, \opt{publisher}, \opt{volume}, \opt{reference},
+\opt{referee-email}, \opt{referee-phone} and \opt{mode-of-learning}. The designs 2 to 4 print only these.
+
+\subsubsection{Languages, skills and driving licences}
 
 \begin{description}
-    \item[\cmd{ecvmothertongue\{language\}}] Mother tongue. Repeatable.
-    \item[\cmd{ecvlanguage\{name\}\{list.\}\{read.\}\{prod.\}\{int.\}\{writ.\}}]
-        Adds a row to the language table. Each skill argument should be
-        a CEFR level (A1--C2) or any string. Repeatable.
-    \item[\cmd{ecvcefrlevels}] Adds a CEFR explanation note at the
-        bottom of the language table. Optional.
+    \item[\cmd{ecvmothertongue\{language\}}] A mother tongue.
+    \item[\cmd{ecvlanguage\{name\}\{L\}\{R\}\{SP\}\{SI\}\{W\}}] Another language with its five levels.
+    \item[\cmd{ecvcefrlevels}] The note on the levels.
+    \item[\env{ecvskills}, \cmd{ecvskill\{skill\}}] A group of skills with an optional title.
+    \item[\env{ecvdrivinglicences}, \cmd{ecvdrivinglicence\{category\}}] Driving licence categories.
 \end{description}
 
-\subsubsection{Skill commands}
+\subsubsection{Words in the language of the CV}
+
+These commands print the word of the web editor in the chosen language, so that a CV can be translated by
+changing the class option:
 
 \begin{description}
-    \item[\cmd{ecvskill\{skill\}}] Adds a skill to the current
-        \env{ecvskills} group.
+    \item[\cmd{ecvtitle\{key\}}] A section title: \opt{about-me}, \opt{work-experience},
+        \opt{education-training}, \opt{language}, \opt{profile-skills}, \opt{driving-licence},
+        \opt{publication}, \opt{honour-award}, \opt{projects}, \opt{conference-seminar},
+        \opt{volunteering}, \opt{membership}, \opt{social-or-}\allowbreak\opt{political-activity}, \opt{creative-works},
+        \opt{hobbies-interests}, \opt{certifications}, \opt{recommendation}.
+    \item[\cmd{ecvlabel\{key\}}] A label, such as \opt{home}, \opt{mobile} or \opt{link}; see
+        \texttt{locale/ecv\_english.def}.
+    \item[\cmd{ecvcurrent}] ``Present'', for a period that has not ended.
+    \item[\cmd{ecvcountry\{it\}}, \cmd{ecvnationalityname\{it\}}] A country or nationality by the code of
+        the editor.
+    \item[\cmd{ecvlanguagename\{fre\}}] A language by its three-letter code.
+    \item[\cmd{ecvnace\{C\}}] A business sector.
+    \item[\cmd{ecveqf\{6\}}] A level of the European Qualifications Framework.
+    \item[\cmd{ecvlearning\{online\}}] A mode of learning: \opt{blended}, \opt{hybrid}, \opt{online},
+        \opt{presential}, \opt{projectbased}, \opt{researchlabbased} or \opt{workbased}.
+    \item[\cmd{ecvlabelgender\{female\}}] A gender: \opt{male}, \opt{female}, \opt{other} or
+        \opt{do\_not\_indicate}.
 \end{description}
 
-\subsubsection{Driving licence commands}
+\subsubsection{Text}
 
-\begin{description}
-    \item[\cmd{ecvdrivinglicence\{category\}}] Adds a driving licence
-        category. Repeatable.
-\end{description}
+\cmd{ecvhref\{url\}\{text\}} makes an underlined link; \cmd{ecvunderline} and \cmd{ecvstrike} underline and
+strike out.
 
-% ------------------------------------------------------------
-\subsection{Color customization}
+\subsection{Colour overrides}
 \label{sec:colors}
-% ------------------------------------------------------------
 
-Individual colors can be overridden in the preamble after
-\cmd{documentclass}, using the following commands. Each command takes
-a 6-digit HTML hex color code as its argument:
+In design~1, single colours can be changed after \cmd{documentclass}. Each command takes six hexadecimal
+digits.
 
 \begin{description}
-    \item[\cmd{ecvaccentcolor\{RRGGBB\}}] Main accent color (header background).
-    \item[\cmd{ecvtextcolor\{RRGGBB\}}] Body text color.
-    \item[\cmd{ecvbordercolor\{RRGGBB\}}] Photo border color.
-    \item[\cmd{ecvtitlecolor\{RRGGBB\}}] Name color in the header.
-    \item[\cmd{ecvinfocolor\{RRGGBB\}}] Personal info text color in the header.
-    \item[\cmd{ecvinfolinkcolor\{RRGGBB\}}] Link color inside the header.
-    \item[\cmd{ecvsectioncolor\{RRGGBB\}}] Section title color.
-    \item[\cmd{ecvhighlightcolor\{RRGGBB\}}] Entry title and skill highlight color.
-    \item[\cmd{ecvlinkcolor\{RRGGBB\}}] General hyperlink color.
-    \item[\cmd{ecvtableitemcolor\{RRGGBB\}}] Text color inside the language table.
-    \item[\cmd{ecvtablesepcolor\{RRGGBB\}}] Separator color in the language table.
+    \item[\cmd{ecvaccentcolor}] Background of the header.
+    \item[\cmd{ecvtitlecolor}, \cmd{ecvinfocolor}, \cmd{ecvinfolinkcolor}] Name, text and links of the header.
+    \item[\cmd{ecvheadrulecolor}, \cmd{ecvrulecolor}, \cmd{ecvmarkercolor}] The rule of the header, the
+        other rules and the dots of the sections.
+    \item[\cmd{ecvtextcolor}, \cmd{ecvworkcolor}] Text, and the text of the jobs.
+    \item[\cmd{ecvsectioncolor}, \cmd{ecvhighlightcolor}] Section titles and entry titles.
+    \item[\cmd{ecvlinkcolor}] Links (all designs).
+    \item[\cmd{ecvtableitemcolor}, \cmd{ecvtablesepcolor}, \cmd{ecvrowtintcolor}] The language table.
+    \item[\cmd{ecvbordercolor}] A ring around the picture.
 \end{description}
 
-The predefined color schemes are:
-
-\begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{ll}
-    \toprule
-    \textbf{Option} & \textbf{Description} \\
-    \midrule
-    \opt{color-default}     & Gray (default) \\
-    \opt{color-darkblue}    & Dark blue \\
-    \opt{color-blue}        & Blue \\
-    \opt{color-darkgreen}   & Dark green \\
-    \opt{color-green}       & Green \\
-    \opt{color-darkviolet}  & Dark violet \\
-    \opt{color-violet}      & Violet \\
-    \bottomrule
-\end{tabular}
-\end{center}
-
-% ------------------------------------------------------------
 \subsection{Bibliography and publications}
 \label{sec:bib}
-% ------------------------------------------------------------
 
-Bibliography support is provided by the optional package
-\pkg{europasscv2025-bibliography}, which must be loaded separately.
-This keeps \pkg{biblatex} as an optional dependency for users who
-do not need a publications section.
-
-\subsubsection{Setup}
-
-Load the package and specify the \texttt{.bib} resource files in
-the preamble:
+The optional package \pkg{europasscv2025-bibliography} loads \pkg{biblatex}:
 
 \begin{verbatim}
 \documentclass[english]{europasscv2025}
@@ -501,72 +434,59 @@ the preamble:
 \addbibresource{publications.bib}
 \end{verbatim}
 
-Compilation requires \pkg{biber}, which is automatically detected
-and run by \texttt{latexmk}:
-\begin{verbatim}
-latexmk -xelatex mycv.tex
-\end{verbatim}
-If you get ``undefined citation'' errors, delete the auxiliary files
-(\texttt{.bcf}, \texttt{.bbl}, \texttt{.blg}) and recompile.
-
-\subsubsection{Printing publications with \cmd{ecvpublications}}
-
-The recommended approach uses \cmd{ecvpublications}, which combines
-\cmd{ecvsection} and \cmd{printbibliography} in a single command with
-continuous numbering across all blocks:
+\cmd{ecvpublications[type]\{title\}} starts a section and prints the entries of the files, all of them or
+those of one \pkg{biblatex} type, numbered continuously:
 
 \begin{verbatim}
-\ecvpublications[article]{Journal Articles}
-\ecvpublications[inproceedings]{Conference Papers}
-\ecvpublications[thesis]{Thesis}
-\ecvpublications{All Publications}  %% no type filter
+\ecvpublications[article]{Journal articles}
+\ecvpublications[thesis]{Theses}
 \end{verbatim}
 
-The optional argument filters by \pkg{biblatex} entry type. Common
-types: \texttt{article}, \texttt{inproceedings}, \texttt{book},
-\texttt{thesis}, \texttt{misc}.
-
-\subsubsection{Raw \env{refsection} blocks}
-
-For full control, use a raw \env{refsection} block. Each block has
-its own independent numbering starting from~[1]:
-
-\begin{verbatim}
-\begin{refsection}
-    \nocite{smith_phd}
-    \renewcommand{\section}[2]{\ecvsection{#2}}
-    \printbibliography[title=Thesis]
-\end{refsection}
-\end{verbatim}
-
-Numbering is \emph{not} continuous between \env{refsection} blocks.
-Use \cmd{ecvpublications} if you want continuous numbering.
-
-% ------------------------------------------------------------
-\subsection{Adding new languages}
+\subsection{Languages}
 \label{sec:locale}
-% ------------------------------------------------------------
 
-To add a new language, create \texttt{locale/ecv\_<lang>.def} and
-add the corresponding \cmd{DeclareOption} in \texttt{europasscv2025.cls}:
+The files \texttt{locale/ecv\_<language>.def} hold the labels, section titles, countries, nationalities,
+languages and business sectors, in the words of the web editor. \texttt{maintainer/fetch\_locale.py}
+(Python~3, standard library only) makes them from the editor's translations:
 
 \begin{verbatim}
-\DeclareOption{french}{\renewcommand{\ecv@lang}{french}}
+python3 maintainer/fetch_locale.py fr
 \end{verbatim}
 
-The \texttt{.def} file must define all label commands. Use the existing
-\texttt{locale/ecv\_english.def} as a template. Contributions of new
-language files are welcome.
+A new language also needs a line \cmd{ecv@declarelang\{code\}\{name\}} in the class.
 
 % ============================================================
-\section{Copyright and license}
+\section{Closeness to the web editor}
 % ============================================================
 
-Europass and the Europass logo are trademarks of the European Union.
-See \url{https://europass.europa.eu} for more information.
+The layout was measured on PDF files that the web editor made of invented CVs, in English, Italian and
+French. It is not the editor's own program: a long line or a page may break at another place.
 
-The \pkg{europasscv2025} class is released under The \LaTeX\ Project
-Public License version~1.3c.
-See \url{https://www.latex-project.org/lppl/} for the full license text.
+% ============================================================
+\section{Changes from version 0.1}
+\label{sec:changes}
+% ============================================================
+
+\begin{itemize}
+    \item Designs 2 to 4, the text sizes, the font options, \opt{logo-all}, and 24 more languages.
+    \item \cmd{ecvaddress} and \cmd{ecvphone} take the parts of an address and the kind of a number.
+        \textbf{Documents written for 0.1 must be changed:} \cmd{ecvaddress[Home]\{address\}} becomes
+        \cmd{ecvaddress\{Home\}}\allowbreak\texttt{\{street\}\allowbreak\{code\}\allowbreak\{city\}\allowbreak\{country\}},
+        and \cmd{ecvphone[Home]\{number\}} becomes \cmd{ecvphone[home]\{Home\}\{number\}}.
+    \item New: \cmd{ecvitem}, \cmd{ecvdetail}, \cmd{ecvparagraph}, \cmd{ecvsection*}, the commands for words
+        in the language of the CV, and new entry keys.
+    \item The colours, layout and logo of design~1 follow the web editor more closely.
+\end{itemize}
+
+% ============================================================
+\section{Copyright and licence}
+% ============================================================
+
+Europass and the Europass logo are trademarks of the European Union. This class is not affiliated with or
+endorsed by the European Commission or the Europass initiative. See \url{https://europass.europa.eu}. The
+texts of the files in \texttt{locale/} are \textcopyright\ European Union, reused under CC~BY~4.0.
+
+The \pkg{europasscv2025} class is released under the \LaTeX\ Project Public License, version 1.3c
+(\url{https://www.latex-project.org/lppl/}).
 
 \end{document}
