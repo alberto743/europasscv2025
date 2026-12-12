@@ -90,18 +90,17 @@
 %%   \ecvnationality{nationality}
 %%     Can be called multiple times to list multiple nationalities.
 %%
-%%   \ecvaddress[label]{address}
-%%     Optional label defaults to "Home". Can be called multiple
-%%     times for multiple addresses.
-%%     Example: \ecvaddress[Home]{12 Strawberry Hill, Dublin}
-%%              \ecvaddress[Work]{200 Rue de la Loi, Brussels}
+%%   \ecvaddress[joined text]{type}{street}{postal code}{city}{country}
+%%     type is the word shown after the address. The joined text,
+%%     when given, replaces "street, code city, country" in design 1.
+%%     Can be called multiple times for multiple addresses.
+%%     Example: \ecvaddress{Work}{3 Example Road}{00000}{Samplebridge}{Exampleland}
 %%
-%%   \ecvphone[label]{number}
-%%     Optional label defaults to "Mobile". Can be called multiple
-%%     times for multiple numbers.
-%%     Example: \ecvphone{(+353) 555 123 555}
-%%              \ecvphone[Home]{(+353) 127 6689}
-%%              \ecvphone[Work]{(+353) 999 888 777}
+%%   \ecvphone[kind]{type}{number}
+%%     kind is mobile, home, work or other (the default); type is the
+%%     word shown after the number and may be empty. Can be called
+%%     multiple times for multiple numbers.
+%%     Example: \ecvphone[mobile]{Mobile}{(+00) 555 123 555}
 %%
 %%   \ecvemail{address}
 %%     Can be called multiple times for multiple email addresses.
@@ -109,7 +108,7 @@
 %%   \ecvwebsite{url}
 %%     Can be called multiple times for multiple websites.
 %%
-%%   \ecvsocial{platform}{url}
+%%   \ecvsocial[icon]{platform}{url}
 %%     Can be called multiple times for different social networks.
 %%     Example: \ecvsocial{GitHub}{www.github.com/smith}
 %%              \ecvsocial{LinkedIn}{www.linkedin.com/in/smith}
@@ -123,22 +122,22 @@
     \ecvname{Katie Smith}
     \ecvgender{Female}
     \ecvdateofbirth{1 March 1975}
-    \ecvnationality{Irish}
+    \ecvnationality{Exampleland}
 
-    \ecvaddress[Home]{12 Strawberry Hill, Dublin 8 Éire/Ireland}
+    \ecvaddress{Home}{12 Sample Street}{00000}{Samplebridge}{Exampleland}
 
-    \ecvphone{(+353) 555 123 555}
-    \ecvphone[Home]{(+353) 127 6689}
-    \ecvphone[Work]{(+353) 999 888 777}
+    \ecvphone[mobile]{Mobile}{(+00) 555 123 555}
+    \ecvphone[home]{Home}{(+00) 127 6689}
+    \ecvphone[work]{Work}{(+00) 999 888 777}
 
-    \ecvemail{smith@kotmail.com}
-    \ecvemail{another@email.com}
+    \ecvemail{smith@example.com}
+    \ecvemail{another@example.org}
 
-    \ecvwebsite{www.myhomepage.com}
-    \ecvwebsite{www.another-homepage.com}
+    \ecvwebsite{https://example.org/smith}
+    \ecvwebsite{https://example.net/blog}
 
-    \ecvsocial{GitHub}{www.github.com/smith}
-    \ecvsocial{LinkedIn}{www.linkedin.com/in/katie-smith}
+    \ecvsocial[github]{GitHub}{https://github.com/example}
+    \ecvsocial[linkedin]{LinkedIn}{https://www.linkedin.com/in/example}
 
     \ecvim{Whatsapp}{katie.smith}
     \ecvim{Telegram}{ksmith}
@@ -176,21 +175,20 @@
 %%                     at the same size and color as the title.
 %%
 \ecventry*{
-    title={PhD --- ``Young People in the Construction of the Virtual University''},
-    organization={Trinity College Dublin, The University of Dublin},
-    location={Ireland},
+    title={PhD --- ``Young people in the virtual university''},
+    organization={Sample University},
+    location={Exampleland},
     date={1997--2001}
 }
 \ecventry*{
     title={Bachelor of Science in Sociology and Psychology},
-    organization={Trinity College Dublin, The University of Dublin},
-    location={Ireland},
+    organization={Sample University},
+    location={Exampleland},
     date={1993--1997},
+    details={\ecvdetail*{final-grade}{First class}\ecvdetail*{credits}{180}},
     description={
         Sociology of risk \newline
-        Sociology of scientific knowledge / information society \newline
         Anthropology \newline
-        E-learning and Psychology \newline
         Research methods
     }
 }
@@ -198,36 +196,33 @@
 \ecvsection{Work experience}
 
 \ecventry{
-    title={Independent Consultant},
-    organization={National Youth Council of Ireland},
-    location={3 Montague Street, Dublin 2, D02 V327, Ireland},
+    title={Independent consultant},
+    organization={Example Youth Council},
+    location={Samplebridge, Exampleland},
     date={August 2002 -- Present},
-    description={Evaluation of European Commission youth training support
-        measures for youth national agencies and young people.}
+    details={\ecvdetail{department}{Training}},
+    description={Evaluation of support measures for youth training.}
 }
 \ecventry{
     title={Internship},
-    organization={European Commission, Youth Unit},
-    location={DG Education and Culture, 200 Rue de la Loi, 1049 Brussels, Belgium},
+    organization={Sample Institute},
+    location={Samplebridge, Exampleland},
     date={March 2002 -- July 2002},
     description={
-        \textbf{Sector:} European institution. \newline
-        Evaluating youth training programmes and the partnership between
-        the Council of Europe and the European Commission. \newline
-        Organizing and running a 2-day workshop on non-formal education
-        for Action 5 large-scale projects. \newline
-        Contributing to the steering group on training and developing
-        action plans for the next 3 years.
+        Evaluating youth training programmes. \newline
+        Organising and running a two-day workshop on non-formal
+        education. \newline
+        Developing action plans for the next three years.
     }
 }
-\ecventry{
-    title={Researcher / Independent Consultant},
-    organization={Council of Europe},
-    location={Budapest, Hungary},
-    date={Oct 2001 -- Feb 2002},
-    description={In-depth qualitative evaluation of the 2-year Advanced
-        Training of Trainers in Europe, using participant observations,
-        in-depth interviews and focus groups.}
+
+\ecvsection{Projects}
+
+% \ecvitem: every other kind of entry
+\ecvitem{
+    date={2001--2002},
+    title={Study of training for trainers},
+    description={Observations, interviews and focus groups.}
 }
 
 

@@ -21,7 +21,10 @@
 ENGINE ?= xelatex
 
 LATEXMK = latexmk
-LATEXMK_FLAGS = -$(ENGINE) -interaction=nonstopmode
+# latexmk calls pdfLaTeX -pdf, and the other engines by their names
+LATEXMK_ENGINE = $(if $(filter pdflatex,$(ENGINE)),pdf,$(ENGINE))
+# -g: compile again even when latexmk remembers a failed run
+LATEXMK_FLAGS = -$(LATEXMK_ENGINE) -g -interaction=nonstopmode -halt-on-error
 
 INSTALL = install -m 644
 INSTALLDIR = install -d
@@ -35,6 +38,14 @@ CLASS = europasscv2025.cls
 BIBSTY = europasscv2025-bibliography.sty
 LOCALE_DEF = $(wildcard locale/*.def)
 COLORS_DEF = $(wildcard colors/*.def)
+DESIGNS_DEF = $(wildcard designs/*.def)
+SOURCES = $(CLASS) $(BIBSTY) $(LOCALE_DEF) $(COLORS_DEF) $(DESIGNS_DEF)
+
+LOGOS = europass_logo.pdf europass_logo_white.pdf
+SVGS = europass_logo.svg europass_logo_white.svg photo.svg
+IMAGES = photo.png $(LOGOS)
+DOC = europasscv2025.pdf
+EXAMPLES = europasscv2025_en.pdf europasscv2025_bib_en.pdf
 
 # ============================================================
 # Targets
@@ -46,16 +57,16 @@ all: class images documentation examples
 # ------------------------------------------------------------
 # class: no build step needed, just a check that files exist
 # ------------------------------------------------------------
-class: $(CLASS) $(BIBSTY) $(LOCALE_DEF) $(COLORS_DEF)
+class: $(SOURCES)
 	@echo "Class files ready."
 
 # ------------------------------------------------------------
 # images: convert SVG logo to PDF with Inkscape
 # ------------------------------------------------------------
-images: photo.png europass_logo.pdf europass_logo_white.pdf
+images: $(IMAGES)
 
 # Inkscape, or else rsvg-convert (librsvg), converts the SVG files.
-europass_logo.pdf europass_logo_white.pdf: %.pdf: %.svg
+$(LOGOS): %.pdf: %.svg
 	@if command -v inkscape >/dev/null; then inkscape $< --export-area-drawing --export-type="pdf" --export-filename="$@"; \
 	else rsvg-convert -f pdf $< -o $@; fi
 
@@ -66,17 +77,21 @@ photo.png: photo.svg
 # ------------------------------------------------------------
 # pdf file from tex
 # ------------------------------------------------------------
-%.pdf: %.tex $(CLASS)
+%.pdf: %.tex
 	$(LATEXMK) $(LATEXMK_FLAGS) $<
+
+$(DOC) $(EXAMPLES): $(SOURCES)
+$(EXAMPLES): $(IMAGES)
+europasscv2025_bib_en.pdf: europasscv2025_example.bib
 # ------------------------------------------------------------
 # documentation
 # ------------------------------------------------------------
-documentation: class images europasscv2025.pdf
+documentation: $(DOC)
 
 # ------------------------------------------------------------
 # examples
 # ------------------------------------------------------------
-examples: class images europasscv2025_en.pdf europasscv2025_bib_en.pdf
+examples: $(EXAMPLES)
 
 # ------------------------------------------------------------
 # package: build a CTAN-ready tarball
@@ -85,12 +100,15 @@ package: all tds
 	$(INSTALLDIR) $(PACKAGE_NAME)
 	$(INSTALLDIR) $(PACKAGE_NAME)/locale
 	$(INSTALLDIR) $(PACKAGE_NAME)/colors
+	$(INSTALLDIR) $(PACKAGE_NAME)/designs
 	$(INSTALL) $(CLASS) $(PACKAGE_NAME)
 	$(INSTALL) $(BIBSTY) $(PACKAGE_NAME)
 	$(INSTALL) europass_logo.pdf $(PACKAGE_NAME)
 	$(INSTALL) europass_logo_white.pdf $(PACKAGE_NAME)
 	$(INSTALL) locale/*.def $(PACKAGE_NAME)/locale
 	$(INSTALL) colors/*.def $(PACKAGE_NAME)/colors
+	$(INSTALL) designs/*.def $(PACKAGE_NAME)/designs
+	$(INSTALL) $(SVGS) $(PACKAGE_NAME)
 	$(INSTALL) europasscv2025.tex $(PACKAGE_NAME)
 	$(INSTALL) europasscv2025.pdf $(PACKAGE_NAME)
 	$(INSTALL) README.md $(PACKAGE_NAME)
@@ -115,12 +133,14 @@ tds: all
 	$(INSTALLDIR) tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALLDIR) tds/tex/latex/$(PACKAGE_NAME)/locale
 	$(INSTALLDIR) tds/tex/latex/$(PACKAGE_NAME)/colors
+	$(INSTALLDIR) tds/tex/latex/$(PACKAGE_NAME)/designs
 	$(INSTALL) $(CLASS) tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) $(BIBSTY) tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) europass_logo.pdf tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) europass_logo_white.pdf tds/tex/latex/$(PACKAGE_NAME)
 	$(INSTALL) locale/*.def tds/tex/latex/$(PACKAGE_NAME)/locale
 	$(INSTALL) colors/*.def tds/tex/latex/$(PACKAGE_NAME)/colors
+	$(INSTALL) designs/*.def tds/tex/latex/$(PACKAGE_NAME)/designs
 	$(INSTALLDIR) tds/doc/latex/$(PACKAGE_NAME)
 	$(INSTALLDIR) tds/doc/latex/$(PACKAGE_NAME)/example
 	$(INSTALL) europasscv2025.tex tds/doc/latex/$(PACKAGE_NAME)
@@ -138,13 +158,14 @@ tds: all
 	rm -fr tds
 
 # ------------------------------------------------------------
-# clean: remove auxiliary files
+# distclean: remove auxiliary files
+# clean: remove them and the files made by this Makefile (not other PDFs and images you keep here)
 # ------------------------------------------------------------
 distclean:
 	rm -f *.aux *.bbl *.bcf *.blg *.fdb_latexmk *.fls *.log *.out
 	rm -f *.run.xml *.synctex.gz *.toc *.xdv *~ *.dvi
 
-# remove also PDFs and pngs
 clean: distclean
-	rm -f *.pdf
-	rm -f *.png
+	rm -f $(DOC) $(EXAMPLES) $(IMAGES)
+	rm -f $(PACKAGE_NAME).tar.gz
+	rm -rf tds $(PACKAGE_NAME)

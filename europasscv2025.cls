@@ -1,5 +1,5 @@
 % europasscv2025.cls
-% An unofficial LaTeX class for the Europass CV (2025 "classic" template)
+% An unofficial LaTeX class for the Europass CV (the designs of the 2025 web editor)
 %
 % Copyright 2025 Lorenzo Calisti
 %
@@ -20,7 +20,7 @@
 %   The engine is auto-detected; no changes needed.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{europasscv2025}[2026-05-20 Europass CV class (2025 classic template)]
+\ProvidesClass{europasscv2025}[2026-12-12 v0.2 Europass CV class (designs of the 2025 web editor)]
 
 % ============================================================
 % EARLY PACKAGES (safe before LoadClass)
@@ -298,7 +298,9 @@
 \newcommand{\ecvworkcolor}[1]{\definecolor{ecv@color@work}{HTML}{#1}}
 \newcommand{\ecvaccentcolor}[1]{\definecolor{ecv@color@accent}{HTML}{#1}}
 \newcommand{\ecvtextcolor}[1]{\definecolor{ecv@color@text}{HTML}{#1}}
-\newcommand{\ecvbordercolor}[1]{\definecolor{ecv@color@border}{HTML}{#1}}
+% the photo has a ring only when a colour is given for it
+\newif\ifecv@photoborder\ecv@photoborderfalse
+\newcommand{\ecvbordercolor}[1]{\definecolor{ecv@color@border}{HTML}{#1}\ecv@photobordertrue}
 \newcommand{\ecvtitlecolor}[1]{\definecolor{ecv@color@title}{HTML}{#1}}
 \newcommand{\ecvinfocolor}[1]{\definecolor{ecv@color@info}{HTML}{#1}}
 \newcommand{\ecvinfolinkcolor}[1]{\definecolor{ecv@color@infolink}{HTML}{#1}}
@@ -496,6 +498,7 @@
 \newcommand{\ecv@ruley}{\fpeval{75.5+1.95*(\ecv@sizeindex-2)-32.6+\ecv@logoroom}pt}
 \newcommand{\ecv@itemsy}{\fpeval{95.5+3.4*(\ecv@sizeindex-2)-32.6+\ecv@logoroom}pt}
 \newsavebox{\ecv@headerbox}%
+\newsavebox{\ecv@photobox}%
 \newlength{\ecv@header@height}%
 \newlength{\ecv@header@contentwidth}%
 
@@ -505,8 +508,18 @@
     \savebox{\ecv@headerbox}{%
         \parbox[t]{\ecv@header@contentwidth}{\RaggedRight\ecv@fs{10}{22.3}\color{ecv@color@info}\colorlet{ecv@color@link}{ecv@color@infolink}\ecv@personalinfolist}%
     }%
+    % the photo cut to a circle, made before the header: a picture inside the header's picture would be clipped wrongly
+    \ifecv@photo\sbox{\ecv@photobox}{\begin{tikzpicture}\clip(0,0)circle(0.5\ecv@photosize);\node[inner sep=0pt] at(0,0){\includegraphics[width=\ecv@photosize,height=\ecv@photosize,keepaspectratio=false]{\ecv@photo}};\ifecv@photoborder\pgfresetboundingbox\useasboundingbox(0,0)circle(0.5\ecv@photosize);\draw[ecv@color@border,line width=1.5pt](0,0)circle(\dimexpr0.5\ecv@photosize-0.75pt\relax);\fi\end{tikzpicture}}\fi%
     % name baseline 62.5 pt, rule 75.5 pt, first line of items 95.5 pt, 24.5 pt below the last one
     \setlength{\ecv@header@height}{\dimexpr\ecv@itemsy+\dp\ecv@headerbox+24.5pt\relax}%
+    % the photo stands under the rule, left of the items, and the header is at least as tall as it needs
+    \def\ecv@itemsx{14.17pt}%
+    \ifecv@photo
+        \def\ecv@itemsx{\dimexpr14.17pt+\ecv@photosize+0.8cm\relax}%
+        \ifdim\ecv@header@height<\dimexpr\ecv@ruley+\ecv@photosize+29pt\relax
+            \setlength{\ecv@header@height}{\dimexpr\ecv@ruley+\ecv@photosize+29pt\relax}%
+        \fi
+    \fi
     \noindent\vspace*{\dimexpr\ecv@header@height-\ecv@margin@top-\topskip-2.4pt\relax}%
     \begin{tikzpicture}[remember picture, overlay, baseline=0pt]%
         \useasboundingbox (0,0);%
@@ -515,8 +528,8 @@
         \node[anchor=base west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@namey]current page.north west)%
             {\color{ecv@color@title}\ecv@fs{16}{20}\ecv@heavy\ecv@info@name};%
         \draw[ecv@color@headrule,line width=1pt]([xshift=14.17pt,yshift=-\ecv@ruley]current page.north west)--([xshift=-14.17pt,yshift=-\ecv@ruley]current page.north east);%
-        \ifecv@photo\node[anchor=north west,inner sep=0pt]at([xshift=14.17pt,yshift=-90pt]current page.north west){\begin{tikzpicture}\clip(0,0)circle(0.5\ecv@photosize);\node at(0,0){\includegraphics[width=\ecv@photosize,height=\ecv@photosize,keepaspectratio=false]{\ecv@photo}};\end{tikzpicture}};\fi%
-        \node[anchor=north west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@itemsy+\ecv@mapsize{10}pt*0.8]current page.north west)%
+        \ifecv@photo\node[anchor=north west,inner sep=0pt]at([xshift=14.17pt,yshift=-\ecv@ruley-14.5pt]current page.north west){\usebox{\ecv@photobox}};\fi%
+        \node[anchor=north west,inner sep=0pt] at ([xshift=\ecv@itemsx,yshift=-\ecv@itemsy+\ecv@mapsize{10}pt*0.8]current page.north west)%
             {\usebox{\ecv@headerbox}};%
     \end{tikzpicture}%
     \par\nopagebreak\global\ecv@firstsectiontrue%
