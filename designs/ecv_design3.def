@@ -63,8 +63,9 @@
 \newcommand{\ecv@d@headergap}{22.3pt}
 
 % --- sections: a blue title and a rule below
+\newif\ifecv@d@titleonly
 \RenewDocumentCommand{\ecvsection}{sm}{%
-    \par\ifecv@d@afterentry\vspace{-9pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{30.4pt}\hrule height 0pt\nobreak\vspace{-5.4pt}\fi\global\ecv@firstentrytrue%
+    \par\ifecv@d@afterentry\vspace{-9pt}\global\ecv@d@afterentryfalse\fi\ifecv@d@titleonly\vspace{2.4pt}\global\ecv@d@titleonlyfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{30.4pt}\hrule height 0pt\nobreak\vspace{-5.4pt}\fi\global\ecv@firstentrytrue%
     \noindent{\color{ecv@d@title}\ecv@section\bfseries\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{-2.6pt}%
     \noindent{\color{ecv@d@rule}\rule{\linewidth}{0.75pt}}\par\nopagebreak\vspace{4.7pt}%
     \normalcolor\ecv@body\ignorespaces%
@@ -77,6 +78,8 @@
 % and may break inside.
 % the referee's phone and the website of an entry have the labels of the other phones and websites here
 \AtBeginDocument{\csletcs{ecv@label@referee-phone}{ecv@label@phone}\csletcs{ecv@label@website}{ecv@label@personal-website}}
+% in French this design words two labels its own way
+\AtBeginDocument{\ifdefstring{\ecv@langcode}{fr}{\csdef{ecv@label@final-grade@alt}{Niveau final}\csdef{ecv@label@eqf-level@alt}{Niveau du CEC}}{}}
 \newcounter{ecv@d@wc}
 \let\ecv@d@barsep\ecv@sep
 \newcommand{\ecv@d@worksep}{\stepcounter{ecv@d@wc}\ifnum\value{ecv@d@wc}=1 \expandafter\ifdefempty\csname ecv@dt@website\endcsname{\ \textrm{-}\ }{\ecv@d@barsep}\else\ \textrm{-}\ \fi}
@@ -92,7 +95,7 @@
     }{%
         \ecv@entrygap{1.8pt}{11pt}%
         \noindent{\ecv@section\color{ecv@d@title}\raisebox{-0.5pt}{\faBuilding[regular]}\ {\bfseries\itshape\color{ecv@d@grey}\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ --\ \ecv@entry@location}}\par\nopagebreak\vspace{9.3pt}%
-        {\renewcommand{\ecv@keep}[1]{##1}\setcounter{ecv@d@wc}{0}\ecv@d@details{\ecv@d@worksep}{website,department,business-sector}}%
+        {\renewcommand{\ecv@keep}[1]{##1}\def~{\ }\setcounter{ecv@d@wc}{0}\ecv@d@details{\ecv@d@worksep}{website,department,business-sector}}%
         \par\vspace{5pt}\noindent{\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\vspace{8pt}%
         \noindent\ecv@d@date{\ecv@entry@date}\par\vspace{-6pt}%
         \ecv@d@description%
@@ -104,7 +107,7 @@
 \RenewDocumentCommand{\ecvitem}{m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
-    \ecv@entrygap{0.9pt}{9pt}%
+    \ecv@entrygap{0.9pt}{10.1pt}%
     \ifdefempty{\ecv@entry@location}{\edef\ecv@d@where{\ecv@entry@org}}{\let\ecv@d@where\ecv@entry@location}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@d@where}{}{{\color{ecv@d@date}\ecv@d@where}\par\nopagebreak\vspace{2.1pt}}}{{\ecv@d@date{\ecv@entry@date}\ifdefempty{\ecv@d@where}{}{\ \color{ecv@d@date}\ecv@d@where}}\par\nopagebreak\vspace{2.1pt}}%
     \ifdefempty{\ecv@entry@person}{}{\ecv@d@reference}%
@@ -112,12 +115,12 @@
     \ecv@d@itemend%
 }
 \newcommand{\ecv@d@reference}{%
-    \noindent{\ecv@semibold\ecvlabel{name}:}\ {\bfseries\ecv@entry@person}\ifdefempty{\ecv@entry@role}{}{\ {\color{ecv@d@rule}\textbar}\ \ {\ecv@entry@role}}\par\vspace{1.9pt}%
+    \noindent{\ecv@semibold\ecvlabel{name}:}\ {\bfseries\ecv@entry@person}\ifdefempty{\ecv@entry@role}{}{\hspace{5.5pt}{\color{ecv@d@rule}\textbar}\hspace{5.4pt}{\ecv@entry@role}}\par\vspace{1.9pt}%
     \ifdefempty{\ecv@entry@desc}{}{\noindent\ecv@entry@desc\par}%
 }
 \newcommand{\ecv@d@blockitem}{%
-    \noindent{\bfseries\color{ecv@d@grey}\ecv@entry@title}\par\vspace{7.6pt}%
-    \ifdefempty{\ecv@entry@desc}{}{\noindent\ecv@entry@desc\par}%
+    \noindent{\bfseries\color{ecv@d@grey}\ecv@entry@title}\par%
+    \ifdefempty{\ecv@entry@desc}{}{\vspace{7.6pt}\noindent\ecv@entry@desc\par}%
 }
 \newcommand{\ecv@d@inlineitem}{%
     \noindent{\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@d@grey}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}%
@@ -127,7 +130,9 @@
     \ifdefempty{\ecv@entry@person}{\def\ecv@d@dgap{5.9pt}}{\def\ecv@d@dgap{0.9pt}}\ecv@d@details{}{authors,journal,publisher,volume,reference,referee-email,referee-phone}%
     \ecv@d@note%
     \ecv@entry@showlink%
-    \ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\vspace{1pt}}{}}{}}{}%
+    \ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@link}{\vspace{1pt}}{}}{}%
+    % an entry of a title alone leaves a little more room before the next section
+    \global\ecv@d@titleonlyfalse\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\ifdefempty{\ecv@entry@date}{\global\ecv@d@titleonlytrue}{}}{}}{}}{}}{}%
 }
 \newcommand{\ecv@d@note}{\gdef\ecv@details{}\ecv@entry@note\ifdefempty{\ecv@details}{}{\par\vspace{9.6pt}\noindent{\ecv@body\ecv@details}\par}}
 

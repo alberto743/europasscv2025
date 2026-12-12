@@ -103,11 +103,6 @@
     \gdef\ecv@d@site{}%
     \begingroup\RenewDocumentCommand{\ecvdetail}{s m m}{\ifstrequal{##2}{website}{\gdef\ecv@d@site{##3}}{}}\ecv@entry@details\endgroup%
 }
-% the address of a referee is a link
-\NewCommandCopy\ecv@d@detail\ecvdetail
-\RenewDocumentCommand{\ecvdetail}{s m m}{%
-    \ifstrequal{#2}{referee-email}{\IfBooleanTF{#1}{\ecv@d@detail*}{\ecv@d@detail}{#2}{\ecvhref{mailto:#3}{#3}}}{\IfBooleanTF{#1}{\ecv@d@detail*}{\ecv@d@detail}{#2}{#3}}%
-}
 \RenewDocumentCommand{\ecventry}{s m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
