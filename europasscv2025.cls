@@ -261,7 +261,7 @@
 \or
     \setlength{\ecv@margin@top}{28.4pt}\setlength{\ecv@margin@bottom}{28pt}\setlength{\ecv@margin@left}{26.1pt}\setlength{\ecv@margin@right}{32pt}
 \or
-    \setlength{\ecv@margin@top}{15pt}\setlength{\ecv@margin@bottom}{38pt}\setlength{\ecv@margin@left}{163.3pt}\setlength{\ecv@margin@right}{25.2pt}
+    \setlength{\ecv@margin@top}{15pt}\setlength{\ecv@margin@bottom}{28pt}\setlength{\ecv@margin@left}{163.3pt}\setlength{\ecv@margin@right}{13.5pt}
 \fi
 
 \geometry{

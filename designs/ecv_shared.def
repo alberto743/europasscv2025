@@ -66,6 +66,6 @@
     \ifstrequal{#1}{instagram}{\faInstagram}{%
     \ifstrequal{#1}{youtube}{\faYoutube}{%
     \ifstrequal{#1}{pinterest}{\faPinterest}{%
-    \ifstrequal{#1}{tumblr}{\faTumblr}{\faLink}}}}}}}}}}}}}
+    \ifstrequal{#1}{tumblr}{\faTumblr}{\ifstrequal{#1}{other}{\faUserCircle}{\faLink}}}}}}}}}}}}}}
 \newcommand{\ecv@d@level}[2]{\ifblank{#2}{}{\mbox{{\bfseries\ecv@upper{\ecvlabel{#1}}}\ #2}\hspace{6pt}\allowbreak}}
 \endinput
