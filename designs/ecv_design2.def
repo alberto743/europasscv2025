@@ -46,7 +46,7 @@
                 \fill[ecv@d@side](0,0)rectangle(\ecv@d@sidew,\paperheight);
                 \shade[left color=ecv@d@side,right color=ecv@d@sideedge](190pt,0)rectangle(\ecv@d@sidew,\paperheight);
             \else
-                \fill[ecv@d@side](161.7pt,0)rectangle(192.7pt,\paperheight);
+                \fill[ecv@d@side](0,0)rectangle(31pt,\paperheight);
             \fi
         \end{tikzpicture}%
     }%
@@ -68,13 +68,13 @@
 
 % --- the side column: name, birth data and the contact items with their icons
 \newcommand{\ecv@d@row}[2]{\par\vspace{7.5pt}\noindent\llap{\makebox[22.6pt][l]{\raisebox{-1.6pt}{\colorlet{ecv@d@icon}{ecv@d@sideicon}\ecv@d@icon{#1}}}}#2}
-\renewcommand{\ecv@it@simple}[3]{\ecv@d@row{#1}{#3}}
+\renewcommand{\ecv@it@simple}[3]{\ecv@d@row{#1}{#3\ifstrequal{#1}{other}{\ {\bfseries(#2)}}{}}}
 \renewcommand{\ecv@it@phone}[3]{\ecv@d@row{phone}{#3\ifstrequal{#1}{mobile}{}{\ifblank{#2}{}{\ {\bfseries(#2)}}}}}
 \renewcommand{\ecv@it@address}[5]{\ecv@d@row{pin}{#2\ifblank{#3#4}{\ifblank{#5}{}{\\#5}}{\\#3 #4\ifblank{#5}{}{, #5}}\ifblank{#1}{}{\ {\bfseries(#1)}}}}
 \newcommand{\ecv@d@birth}[3]{\par\noindent{\bfseries #2:}\ #3\par}
 \newcommand{\ecv@d@sidecat}[1]{\forcsvlist{\ecv@d@cat}{#1}}
 \renewcommand{\ecv@header@content}{%
-    \savebox{\ecv@headerbox}{\parbox[t]{151.5pt}{\hyphenpenalty=10000 \RaggedRight\ecv@fs{10}{15}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}\vspace{-7.5pt}%
+    \savebox{\ecv@headerbox}{\parbox[t]{150.8pt}{\hyphenpenalty=10000 \RaggedRight\ecv@fs{10}{15}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}\vspace{-7.5pt}%
         \ecv@d@sidecat{address,email,phone,website,social}}}%
     \savebox{\ecv@birthbox}{\parbox[t]{175pt}{\ecv@fs{10}{19.5}\color{ecv@d@sidetext}\colorlet{ecv@color@link}{ecv@d@sidelink}\setlength{\parskip}{0pt}%
         \def\ecv@it@simple##1##2##3{\ecv@d@birth{##1}{##2}{##3}}\ecv@d@sidecat{dob,nationality,gender}}}%
@@ -99,6 +99,7 @@
 % --- sections
 \RenewDocumentCommand{\ecvsection}{sm}{%
     \par\ifecv@d@afterskills\vspace{10.3pt}\global\ecv@d@afterskillsfalse\fi\ifecv@d@afterentry\vspace{-6.4pt}\global\ecv@d@afterentryfalse\fi\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{8.2pt}\fi\global\ecv@firstentrytrue%
+    \xdef\ecv@d@first{\arabic{ecv@d@n}}%
     \noindent{\color{ecv@d@text}\ecv@section\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{5.4pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
@@ -115,8 +116,14 @@
 \newcommand{\ecv@d@begin}[1]{\stepcounter{ecv@d@n}\gdef\ecv@d@dot{#1}\interlinepenalty=9000 \let\vspace\ecv@d@glue\tikz[remember picture,overlay]\coordinate(ecvs\theecv@d@n);}
 \usetikzlibrary{calc}
 \newif\ifecv@d@split
+\gdef\ecv@d@first{0}% the number of entries before this section
+\newcommand{\ecv@d@join}{%
+    \path let \p1=(ecvp\the\numexpr\value{ecv@d@n}-1\relax), \p2=(ecvs\theecv@d@n) in \pgfextra{\ifdim\y1>\dimexpr\y2+9pt\relax \global\ecv@d@joinstrue\else\global\ecv@d@joinsfalse\fi};%
+    \ifecv@d@joins\draw[ecv@d@icon,line width=1.1pt]([xshift=-17pt]ecvs\theecv@d@n|-ecvp\the\numexpr\value{ecv@d@n}-1\relax)--([xshift=-17pt,yshift=9pt]ecvs\theecv@d@n);\fi}
+\newif\ifecv@d@joins
 % the line of the timeline, from the dot to the end of the entry; an entry that goes on on the next page is drawn there from the top
-\newcommand{\ecv@d@end}[1]{\par\vspace{#1}\tikz[remember picture,overlay]{\coordinate(ecve);%
+\newcommand{\ecv@d@end}[1]{\par\vspace{#1}\tikz[remember picture,overlay]{\coordinate(ecve);\coordinate(ecvp\theecv@d@n);%
+    \ifnum\value{ecv@d@n}>\numexpr\ecv@d@first+1\relax\ecv@d@join\fi%
     \path let \p1=(ecvs\theecv@d@n), \p2=(ecve) in \pgfextra{\ifdim\y1<\y2 \global\ecv@d@splittrue\else\global\ecv@d@splitfalse\fi};%
     \ifecv@d@split%
         \draw[ecv@d@icon,line width=1.1pt]([xshift=-17pt,yshift=-26pt]ecvs\theecv@d@n|-current page.north)--([xshift=-17pt]ecvs\theecv@d@n|-ecve);%
@@ -126,6 +133,7 @@
 \newcommand{\ecv@d@indent}{\begin{list}{}{\@beginparpenalty=10000 \@itempenalty=10000 \setlength\leftmargin{18.5pt}\setlength\topsep{0pt}\setlength\parsep{0pt}\setlength\itemsep{0pt}\setlength\partopsep{0pt}\setlength\listparindent{0pt}}\item[]}
 \newcommand{\ecv@d@dedent}{\par\end{list}}
 \newcommand{\ecv@d@sepbar}{\nobreak\ \textcolor{ecv@d@sep}{\textbar}\ }
+\renewcommand{\ecv@d@collect}[1]{\expandafter\ifdefempty\csname ecv@dt@#1\endcsname{}{\ifecv@d@firstitem\global\ecv@d@firstitemfalse\else\gappto\ecv@details{\ecv@sep}\fi\ifstrequal{#1}{website}{\gappto\ecv@details{\csuse{ecv@dt@#1}}}{\gappto\ecv@details{\ecv@keep{\csuse{ecv@dt@#1}}}}}}
 \renewcommand{\ecv@d@details}[2]{%
     \begingroup%
     \expandafter\forcsvlist\expandafter\ecv@d@clear\expandafter{\ecv@detailkeys}%
@@ -159,16 +167,16 @@
 \renewcommand{\ecv@entry@showlink}{\ifdefempty{\ecv@entry@link}{}{\par\vspace{3pt}\noindent{\ecv@small\bfseries\ecvlabel{link}}~{\ecv@entry@link}\par}}
 \RenewDocumentCommand{\ecvitem}{m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
-    \renewcommand{\ecv@currentcase}[1]{##1}%
+    \renewcommand{\ecv@currentcase}[1]{\MakeUppercase{##1}}%
     \ifdefempty{\ecv@entry@location}{\edef\ecv@d@where{\ecv@entry@org}}{\let\ecv@d@where\ecv@entry@location}%
     \ecv@d@gap{1.0pt}{3.0pt}\ecv@d@indent\ecv@d@begin{\ifdefempty{\ecv@entry@date}{3.4pt}{-19.9pt+3.4pt}}%
     \ifdefempty{\ecv@entry@date}{}{{\ecv@fs{11}{13}\bfseries\color{ecv@d@datec}\ecv@entry@date}\ifdefempty{\ecv@d@where}{}{\ {\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@d@where}}\par\vspace{7.9pt}\noindent}%
-    {\ecv@fs{12}{14}\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@d@text}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par\vspace{\ifdefempty{\ecv@entry@titlelink}{3.2pt}{6.1pt}}%
+    {\ecv@fs{12}{14}\bfseries\ifdefempty{\ecv@entry@person}{\ifdefempty{\ecv@entry@titlelink}{\color{ecv@d@text}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}{\ecv@entry@person\ifdefempty{\ecv@entry@role}{}{\ {\mdseries\ecv@entry@role}}}}\par\vspace{\ifdefempty{\ecv@entry@titlelink}{3.2pt}{6.1pt}}%
     \ecv@d@description%
     \def\ecv@d@dgap{8.5pt}\ecv@d@details{}{authors,journal,publisher,volume,reference,referee-email,referee-phone}%
     \ecv@d@note\ecv@entry@showlink\ecv@d@dedent\ecv@d@end{0pt}\ifdefempty{\ecv@entry@details}{}{\vspace{3.2pt}}%
 }
-\newcommand{\ecv@d@note}{\gdef\ecv@details{}\ecv@entry@note\ifdefempty{\ecv@details}{}{\par\vspace{4pt}\noindent{\ecv@body\ecv@details}\par}}
+\newcommand{\ecv@d@note}{\gdef\ecv@details{}\def\ecv@detailcolon{:}\ecv@entry@note\ifdefempty{\ecv@details}{}{\par\vspace{4pt}\noindent{\ecv@body\ecv@details}\par}}
 
 % --- languages: two columns, filled row by row
 \RenewDocumentEnvironment{ecvlanguages}{}{%
@@ -205,8 +213,13 @@
     \ifdefempty{\ecv@skillstitle}{}{{\bfseries\ecv@upper{\ecv@skillstitle}}\par\vspace{3pt}\noindent}%
     \ecv@skillslist\par\global\ecv@d@afterskillstrue%
 }
-\renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \textcolor{ecv@d@sep}{\textbar}\ #1}}}
-\renewcommand{\ecvdrivinglicence}[1]{\ecv@d@gap{0pt}{-13.5pt}\ecv@d@indent\ecv@d@begin{3.4pt}{\bfseries\ecvlabel{drivinglicence}:}~#1\ecv@d@dedent\ecv@d@end{0pt}\vspace{7.2pt}}
+\renewcommand{\ecvskill}[1]{\ifdefempty{\ecv@skillslist}{\renewcommand{\ecv@skillslist}{#1}}{\gappto{\ecv@skillslist}{\ \hspace{2pt}\textcolor{ecv@d@sep}{\textbar}\hspace{0.5pt}#1}}}
+% the licences stay together
+\renewcommand{\ecvdrivinglicence}[1]{\par\ifecv@firstentry\else\nobreak\fi\ecv@d@gap{0pt}{-13.5pt}\ecv@d@indent\ecv@d@begin{3.4pt}{\bfseries\ecvlabel{drivinglicence}:}~#1\ecv@d@dedent\ecv@d@end{0pt}\nobreak\vskip7.2pt\relax}
+\newsavebox{\ecv@d@licbox}
+\renewenvironment{ecvdrivinglicences}[1][]{\par\setbox\ecv@d@licbox\vtop\bgroup}{%
+    \par\egroup\dimen@=\dp\ecv@d@licbox\advance\dimen@-14pt\dp\ecv@d@licbox=\dimen@%
+    \nobreak\vskip5pt\nointerlineskip\box\ecv@d@licbox\penalty0\vskip14pt\relax}
 
 % --- the colour schemes: dark ones fill the side column with the colour and write in white; the light ones tint it
 \newcommand{\ecv@d@palette}[4]{%

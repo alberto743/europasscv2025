@@ -7,6 +7,8 @@
 % or (at your option) any later version.
 \ProvidesFile{ecv_shared.def}[2026 europasscv2025 shared by designs 2, 3 and 4]
 
+% the logo of these designs stands on white, also in the dark colour schemes
+\ecv@darkheaderfalse
 \definecolor{ecv@d@frame}{HTML}{82ACD9}
 \definecolor{ecv@d@title}{HTML}{0C56A5}
 \definecolor{ecv@d@icon}{HTML}{214493}
