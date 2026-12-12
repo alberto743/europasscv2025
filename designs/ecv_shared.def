@@ -55,11 +55,6 @@
     \endgroup%
 }
 \newcommand{\ecv@d@description}{\ifdefempty{\ecv@entry@desc}{}{\noindent{\ecv@body\color{ecv@d@text}\ecv@entry@desc}\par}}
-% the address of a referee is a link
-\NewCommandCopy\ecv@d@detail\ecvdetail
-\RenewDocumentCommand{\ecvdetail}{s m m}{%
-    \ifstrequal{#2}{referee-email}{\IfBooleanTF{#1}{\ecv@d@detail*}{\ecv@d@detail}{#2}{\ecvhref{mailto:#3}{#3}}}{\IfBooleanTF{#1}{\ecv@d@detail*}{\ecv@d@detail}{#2}{#3}}%
-}
 % icons of the font of the editor
 \newcommand{\ecv@d@icon}[1]{%
     {\color{ecv@d@icon}\fontsize{\ecv@d@iconsize}{\ecv@d@iconsize}\selectfont%

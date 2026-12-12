@@ -527,7 +527,7 @@
         \ifecv@nologo\else\node[anchor=north east,inner sep=0pt] at ([xshift=-14.17pt,yshift=-12.76pt]current page.north east){\ecv@logo};\fi%
         \node[anchor=base west,inner sep=0pt] at ([xshift=14.17pt,yshift=-\ecv@namey]current page.north west)%
             {\color{ecv@color@title}\ecv@fs{16}{20}\ecv@heavy\ecv@info@name};%
-        \draw[ecv@color@headrule,line width=1pt]([xshift=14.17pt,yshift=-\ecv@ruley]current page.north west)--([xshift=-14.17pt,yshift=-\ecv@ruley]current page.north east);%
+        \draw[ecv@color@headrule,line width=1.5pt]([xshift=14.17pt,yshift=-\ecv@ruley]current page.north west)--([xshift=-14.17pt,yshift=-\ecv@ruley]current page.north east);%
         \ifecv@photo\node[anchor=north west,inner sep=0pt]at([xshift=14.17pt,yshift=-\ecv@ruley-14.5pt]current page.north west){\usebox{\ecv@photobox}};\fi%
         \node[anchor=north west,inner sep=0pt] at ([xshift=\ecv@itemsx,yshift=-\ecv@itemsy+\ecv@mapsize{10}pt*0.8]current page.north west)%
             {\usebox{\ecv@headerbox}};%
@@ -555,8 +555,8 @@
 \NewDocumentCommand{\ecvsection}{sm}{%
     \ecv@needspace{44pt}\par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
     \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@marker](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
-    {\color{ecv@color@section}\ecv@section\ecv@heavy\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{-3pt}%
-    \noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{3.7pt}%
+    {\color{ecv@color@section}\ecv@section\ecv@heavy\rule{0pt}{\fontcharht\font`H}\smash{\IfBooleanTF{#1}{\MakeUppercase{#2}}{\ecv@upper{#2}}}}\par\nopagebreak\vspace{-7pt}%
+    \noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{7.7pt}%
     \normalcolor\ecv@body\ignorespaces%
 }
 \newcommand{\ecvparagraph}[1]{\noindent#1\par\vspace{4pt}}
@@ -583,6 +583,11 @@
     }{%
         \xappto\ecv@details{\unexpanded{\ecv@sep\ecv@keep{\ecv@detaillabel{\ecv@dlabel{#2}\ecv@colon}~#3}}}%
     }%
+}
+% the address of a referee is a link
+\NewCommandCopy\ecv@detail\ecvdetail
+\RenewDocumentCommand{\ecvdetail}{s m m}{%
+    \ifstrequal{#2}{referee-email}{\IfBooleanTF{#1}{\ecv@detail*}{\ecv@detail}{#2}{\ecvhref{mailto:#3}{#3}}}{\IfBooleanTF{#1}{\ecv@detail*}{\ecv@detail}{#2}{#3}}%
 }
 \pgfkeys{
     /ecv/entry/.is family,
@@ -640,7 +645,7 @@
     \IfBooleanTF{#1}{%
         \ifdefempty{\ecv@entry@date}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.9pt}}%
         {\color{ecv@color@highlight}\ecv@section\textbf{\ecv@upper{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@greekupper{\ecv@entry@org}}}\par%
-        \nopagebreak\vspace{2pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par%
+        \nopagebreak\vspace{-5.2pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1.5pt}}\par\nopagebreak\vspace{7.2pt}%
     }{%
         {\color{ecv@color@work}\textbf{\ecv@upper{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@upper{\ecv@entry@org}}}%
         {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par\nopagebreak%
@@ -654,10 +659,16 @@
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{\ecv@entrygap{0pt}{6.6pt}}{\ecv@entrygap{0pt}{11.2pt}}}{\ecv@entrygap{0pt}{11.2pt}}%
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
-    {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@entry@org}}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
-    \nopagebreak\vspace{2.7pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak%
+    \ifdefempty{\ecv@entry@person}{%
+        {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@entry@org}}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
+        \nopagebreak\vspace{-5.4pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1.5pt}}\par\nopagebreak\vspace{8.1pt}%
+    }{%
+        {\ecv@body\color{ecv@color@highlight}\textbf{\ecv@entry@person}\ifdefempty{\ecv@entry@role}{}{\ \ecv@entry@role}}\par%
+        \nopagebreak\vspace{-5.6pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{7.4pt}%
+    }%
     \renewcommand{\ecv@nodetailsgap}{0pt}\renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
-    \ecv@entry@showdesc\ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{4pt}%
+    \ecv@entry@showdesc\ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{3.7pt}%
+    \ifdefempty{\ecv@entry@person}{}{\ifdefempty{\ecv@entry@details}{}{\vspace{10.2pt}}}%
     \ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\vspace{-9.7pt}}{}}{}}{}}{}%
     \renewcommand{\ecv@descgap}{11.6pt}%
 }
@@ -694,6 +705,28 @@
     \gappto{\ecv@langrows}{\ecv@languagerow{#1}{#2}{#3}{#4}{#5}{#6}}%
 }
 
+% The editor centres a skill's heading of one line beside those of two lines: each is lowered by half the difference,
+% the row keeping its height; with two lines the headings stand a little higher.
+\newsavebox{\ecv@headmeasure}
+\newlength{\ecv@headwidth}
+\newlength{\ecv@headmax}
+% \ecv@headbox{key}{strut}: the heading in a box as wide as its column
+\newcommand{\ecv@headbox}[2]{\sbox\ecv@headmeasure{\parbox[t]{\ecv@headwidth}{\centering\ecv@body\ecvlabel{#1}#2}}}
+\newcommand{\ecv@headheight}{\dimexpr\ht\ecv@headmeasure+\dp\ecv@headmeasure\relax}
+\newcommand{\ecv@measureheads}{%
+    \setlength{\ecv@headwidth}{\dimexpr(\linewidth-10pt)/6\relax}\setlength{\ecv@headmax}{0pt}%
+    \@for\ecv@head:=listening,reading,spokenproduction,spokeninteraction\do{%
+        \ecv@headbox{\ecv@head}{}%
+        \ifdim\ecv@headheight>\ecv@headmax \setlength{\ecv@headmax}{\ecv@headheight}\fi
+    }%
+    \sbox\ecv@headmeasure{\parbox[t]{\ecv@headwidth}{\ecv@body x}}\def\ecv@headlift{0pt}% one line
+    \ifdim\ecv@headmax>\dimexpr\ecv@headheight+8pt\relax\def\ecv@headlift{2.3pt}\fi
+}
+% The shifted heading keeps the height and depth it has in its place, so that the row stays as it is.
+\newcommand{\ecv@headcell}[1]{%
+    \ecv@headbox{#1}{}\edef\ecv@headshift{\the\dimexpr(\ecv@headheight-\ecv@headmax)/2+\ecv@headlift\relax}%
+    \ecv@headbox{#1}{\@finalstrut\@arstrutbox}%
+    \raisebox{\ecv@headshift}[\ht\ecv@headmeasure][\dp\ecv@headmeasure]{\usebox\ecv@headmeasure}}
 \newenvironment{ecvlanguages}{%
     \renewcommand{\ecv@mtlist}{}%
     \renewcommand{\ecv@langrows}{}%
@@ -704,11 +737,13 @@
     }%
     \ifdefempty{\ecv@langrows}{}{%
         \par\vspace{6.9pt}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
+        \ecv@measureheads
         \arrayrulecolor{ecv@color@tablesep}\renewcommand{\arraystretch}{2.0}\setlength{\tabcolsep}{1pt}%
+
         \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}X}@{}}%
             & \multicolumn{2}{c}{\textbf{\ecv@upper{\ecvlabel{understanding}}}} & \multicolumn{2}{c}{\textbf{\ecv@upper{\ecvlabel{speaking}}}} & \textbf{\ecv@upper{\ecvlabel{writing}}} \\[-9pt]
             \arrayrulecolor{ecv@color@tablesep!30}%
-            & \ecv@body\ecvlabel{listening} & \ecv@body\ecvlabel{reading} & \ecv@body\ecvlabel{spokenproduction} & \ecv@body\ecvlabel{spokeninteraction} & \\[-7.5pt]\hline%
+            & \ecv@headcell{listening} & \ecv@headcell{reading} & \ecv@headcell{spokenproduction} & \ecv@headcell{spokeninteraction} & \\[-7.5pt]\hline%
             \ecv@langrows%
         \end{tabularx}\par%
     }%
