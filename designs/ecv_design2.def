@@ -146,7 +146,7 @@
     \ifdefempty{\ecv@details}{}{\vspace{\ecv@d@dgap}\noindent{\hyphenpenalty=10000 \exhyphenpenalty=10000 \raggedright\ecv@small\color{ecv@d@text}\ecv@details\par}}%
     \endgroup%
 }
-\RenewDocumentCommand{\ecventry}{s m}{%
+\RenewDocumentCommand{\ecventry}{s +m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
     \IfBooleanTF{#1}{%
@@ -157,20 +157,20 @@
         \ecv@d@description\ecv@entry@showlink\ecv@d@dedent\ecv@d@end{0pt}%
     }{%
         \ecv@d@gap{1.9pt}{-0.2pt}\ecv@d@indent\ecv@d@begin{3.4pt}\let\vspace\ecv@d@origvspace\interlinepenalty=0 %
-        {\bfseries\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ {\ecv@fs{9}{11}\ecv@entry@location}}\par\vspace{4.6pt}%
+        \edef\ecv@d@where{\ifdefempty{\ecv@entry@org}{\ifdefempty{\ecv@entry@location}{}{.}}{.}}\ifdefempty{\ecv@d@where}{}{{\bfseries\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ {\ecv@fs{9}{11}\ecv@entry@location}}\par\vspace{4.6pt}}%
         \ecv@d@details{}{business-sector,department,website}\vspace{7.2pt}%
-        \noindent{\bfseries\ecv@entry@title}\par\vspace{2.8pt}\noindent{\color{ecv@d@datec}\ecv@entry@date}\par\vspace{-11.9pt}%
+        \noindent{\bfseries\ecv@entry@title}\par\vspace{2.8pt}\noindent{\color{ecv@d@datec}\ecv@entry@date}\par\ecv@checklist\ifecv@listfirst\vspace{-11.9pt}\fi% a list brings an empty line of its own
         \ecv@d@description\ecv@entry@showlink\ecv@d@dedent\ecv@d@end{0pt}%
     }%
 }
 \renewcommand{\ecv@d@description}{\ifdefempty{\ecv@entry@desc}{}{\noindent{\ecv@body\color{ecv@d@text}\ecv@entry@desc}\par}}
 \renewcommand{\ecv@entry@showlink}{\ifdefempty{\ecv@entry@link}{}{\par\vspace{3pt}\noindent{\ecv@small\bfseries\ecvlabel{link}}~{\ecv@entry@link}\par}}
-\RenewDocumentCommand{\ecvitem}{m}{%
+\RenewDocumentCommand{\ecvitem}{+m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \renewcommand{\ecv@currentcase}[1]{\MakeUppercase{##1}}%
     \ifdefempty{\ecv@entry@location}{\edef\ecv@d@where{\ecv@entry@org}}{\let\ecv@d@where\ecv@entry@location}%
-    \ecv@d@gap{1.0pt}{3.0pt}\ecv@d@indent\ecv@d@begin{\ifdefempty{\ecv@entry@date}{3.4pt}{-19.9pt+3.4pt}}%
-    \ifdefempty{\ecv@entry@date}{}{{\ecv@fs{11}{13}\bfseries\color{ecv@d@datec}\ecv@entry@date}\ifdefempty{\ecv@d@where}{}{\ {\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@d@where}}\par\vspace{7.9pt}\noindent}%
+    \ecv@d@gap{1.0pt}{3.0pt}\ecv@d@indent\ecv@d@begin{\ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@d@where}{3.4pt}{-19.9pt+3.4pt}}{-19.9pt+3.4pt}}%
+    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@d@where}{}{{\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@d@where}\par\vspace{7.9pt}\noindent}}{{\ecv@fs{11}{13}\bfseries\color{ecv@d@datec}\ecv@entry@date}\ifdefempty{\ecv@d@where}{}{\ {\ecv@fs{11}{13}\color{ecv@d@datec}\ecv@d@where}}\par\vspace{7.9pt}\noindent}%
     {\ecv@fs{12}{14}\bfseries\ifdefempty{\ecv@entry@person}{\ifdefempty{\ecv@entry@titlelink}{\color{ecv@d@text}\ecv@entry@title}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}{\ecv@entry@person\ifdefempty{\ecv@entry@role}{}{\ {\mdseries\ecv@entry@role}}}}\par\vspace{\ifdefempty{\ecv@entry@titlelink}{3.2pt}{6.1pt}}%
     \ecv@d@description%
     \def\ecv@d@dgap{8.5pt}\ecv@d@details{}{authors,journal,publisher,volume,reference,referee-email,referee-phone}%

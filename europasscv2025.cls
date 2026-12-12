@@ -379,7 +379,8 @@
 \setlist[itemize]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-6.5pt,beginpenalty=10000,labelsep=0pt,labelwidth=0pt,label={\textbullet\hspace{3.5pt}},topsep=0pt}
 \setlist[enumerate]{leftmargin=\fpeval{36.8+2.3*(\ecv@sizeindex-2)}pt,itemindent=-8pt,beginpenalty=10000,labelsep=0pt,labelwidth=0pt,label={\arabic*.\hspace{3pt}},topsep=0pt}
 \renewcommand{\normalcolor}{\color{ecv@color@text}}
-\AtBeginDocument{\pagestyle{ecv@footer}\normalcolor\ecv@body}
+% the editor sets one space after a full stop, lines left aligned and words whole
+\AtBeginDocument{\pagestyle{ecv@footer}\normalcolor\ecv@body\frenchspacing\raggedright\hyphenpenalty=10000 \exhyphenpenalty=10000 }
 
 % ============================================================
 % HELPER FUNCTIONS
@@ -536,6 +537,7 @@
 }
 \newif\ifecv@firstsection
 \newif\ifecv@firstentry\ecv@firstentrytrue
+\newif\ifecv@enddetails
 % the space before an entry: #1 for the first of a section, #2 for the others
 \newcommand{\ecv@entrygap}[2]{\par\ifecv@firstentry\nopagebreak\vspace{#1}\global\ecv@firstentryfalse\else\vspace{#2}\fi\noindent}
 \newenvironment{ecvinfo}{%
@@ -551,7 +553,8 @@
 % \ecvsection{title}: the title in capitals, a dot in the margin and a rule below. The starred form
 % capitalises the way a script does, keeping the accents of Greek (the editor does so for "About me").
 % A heading is not left alone at the foot of a page: the editor moves it when the first line after it does not fit.
-\newcommand{\ecv@needspace}[1]{\par\ifdim\pagetotal>0pt\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi\fi}
+% The penalty lets TeX make a page break that is already due, before the room left on the page is measured.
+\newcommand{\ecv@needspace}[1]{\par\penalty0 \ifdim\pagetotal>0pt\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\ifdim\dimexpr\pagegoal-\pagetotal\relax>0pt\newpage\fi\fi\fi}
 \NewDocumentCommand{\ecvsection}{sm}{%
     \ecv@needspace{44pt}\par\ifecv@firstsection\global\ecv@firstsectionfalse\else\vspace{5.7pt}\fi\global\ecv@firstentrytrue%
     \noindent\makebox[0pt][r]{\tikz[baseline]{\fill[ecv@color@marker](0,0.28em)circle(2.8pt);}\hspace{12pt}}%
@@ -619,12 +622,24 @@
 \newcommand{\ecv@descgap}{11.6pt}
 \newcommand{\ecv@nodetailsgap}{6.3pt}
 % the parts of an entry after its title: details, description and link, in the order the editor uses
+% the short rule of a job without details, drawn without moving what follows; its top is 14.6 pt under a title that
+% has a place, 8.6 pt under one without
+\newcommand{\ecv@barerule}{\par\nobreak\dimen@=\prevdepth\nointerlineskip
+    \vbox to 0pt{\kern\dimexpr\ifdefempty{\ecv@entry@location}{8.6pt}{14.6pt}-\dimen@\relax\hbox{\color{ecv@color@rule}\vrule width 289pt height 0.4pt depth 0pt}\vss}%
+    \prevdepth=\dimen@}
+% a description that starts with a list needs no line of its own before it
+\newif\ifecv@listfirst
+\long\def\ecv@firsttoken#1#2\@nil{\ifx#1\begin\ecv@listfirsttrue\fi}
+\newcommand{\ecv@checklist}{\ecv@listfirstfalse\ifdefempty{\ecv@entry@desc}{}{\expandafter\ecv@firsttoken\ecv@entry@desc\relax\@nil}}
 \newcommand{\ecv@entry@showdetails}{%
     \gdef\ecv@details{}\ecv@entry@details%
-    \ifdefempty{\ecv@details}{}{\par\vspace{\dimexpr\ecv@detailsgap+\baselineskip-20.3pt\relax}\noindent\ecv@detailsrule{\rightskip=0pt plus 1fil\relax\ecv@small\baselineskip=20.3pt\relax\ecv@details\par}\nopagebreak}%
+    \ifdefempty{\ecv@details}{\ifdefempty{\ecv@detailsrule}{}{\ecv@barerule}}{\par\vspace{\dimexpr\ecv@detailsgap+\baselineskip-20.3pt\relax}\noindent\ecv@detailsrule{\rightskip=0pt plus 1fil\relax\ecv@small\baselineskip=20.3pt\relax\ecv@details\par}\nopagebreak}%
 }
 \newcommand{\ecv@entry@showdesc}{%
     \ifdefempty{\ecv@entry@desc}{}{\par\vspace{0.3pt}\ifdefempty{\ecv@entry@details}{\vspace{\ecv@nodetailsgap}}{}\noindent{\ecv@body\ecv@desccolor\ecv@entry@desc}\par\vspace{\ecv@descgap}}%
+}
+\newcommand{\ecv@entry@showedudesc}{%
+    \ifdefempty{\ecv@entry@desc}{}{\par\vspace{2pt}\noindent{\ecv@body\ecv@desccolor\ecv@entry@desc}\par\ifdefempty{\ecv@entry@details}{\vspace{2.2pt}}{\vspace{9.3pt}}}%
 }
 \newcommand{\ecv@entry@shownote}{%
     \gdef\ecv@details{}\ecv@entry@note%
@@ -637,11 +652,11 @@
 % in a work entry and the institution of an education entry.
 \newcommand{\ecv@greekupper}[1]{\ifdefstring{\ecv@langcode}{el}{\ecv@upper{#1}}{#1}}
 % Work experience (no star) and education (star): the title in capitals, the rest after it.
-\NewDocumentCommand{\ecventry}{s m}{%
+\NewDocumentCommand{\ecventry}{s +m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
     \begingroup\IfBooleanF{#1}{\color{ecv@color@work}\renewcommand{\ecv@desccolor}{\color{ecv@color@work}}}%
     \IfBooleanTF{#1}{\renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}}{\renewcommand{\ecv@currentcase}[1]{\ecv@greekupper{##1}}}%
-    \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{1.8pt}{6.5pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-5.4pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
+    \IfBooleanTF{#1}{\ecv@entrygap{0pt}{4pt}\renewcommand{\ecv@detailsgap}{0.2pt}\renewcommand{\ecv@detailsrule}{}}{\ecv@entrygap{1.8pt}{6.5pt}\renewcommand{\ecv@detailsgap}{5.1pt}\renewcommand{\ecv@detailsrule}{\rlap{\raisebox{-8.6pt}{\color{ecv@color@rule}\rule{289pt}{0.4pt}}}}}%
     \IfBooleanTF{#1}{%
         \ifdefempty{\ecv@entry@date}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.9pt}}%
         {\color{ecv@color@highlight}\ecv@section\textbf{\ecv@upper{\ecv@entry@title}}\ifdefempty{\ecv@entry@org}{}{\ \ecv@greekupper{\ecv@entry@org}}}\par%
@@ -650,15 +665,18 @@
         {\color{ecv@color@work}\textbf{\ecv@upper{\ecv@entry@title}\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@upper{\ecv@entry@org}}}%
         {\ecv@small\ifdefempty{\ecv@entry@date}{}{\ --\ \ecv@entry@date}\ifdefempty{\ecv@entry@location}{}{\ --\ \MakeUppercase{\ecv@entry@location}}}}\par\nopagebreak%
     }%
-    \ecv@entry@showdetails\ecv@entry@showdesc\ecv@entry@showlink\IfBooleanT{#1}{\par\vspace{6.2pt}\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@link}{\vspace{-8.1pt}}{}}{}}{}}%
+    \IfBooleanTF{#1}{\ecv@entry@showedudesc\ecv@entry@showdetails}{\ecv@entry@showdetails\ecv@entry@showdesc}\ecv@entry@showlink\IfBooleanF{#1}{\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@link}{\par\vspace{\ifdefempty{\ecv@entry@details}{24.1pt}{13pt}}}{}}{}}\IfBooleanT{#1}{\par\vspace{6.2pt}\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@link}{\vspace{-8.1pt}}{}}{}}{}}%
     \endgroup%
 }
 % Every other kind of entry: the date and place above, the title below, then the description and the details.
-\NewDocumentCommand{\ecvitem}{m}{%
+\NewDocumentCommand{\ecvitem}{+m}{%
     \renewcommand{\ecv@currentcase}[1]{\ecv@upper{##1}}%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
+    \par\ifecv@firstentry\else\ecv@needspace{30pt}\fi% the first entry keeps with its heading
+    % the next entry stands closer after one that ends with its details
+    \ifecv@firstentry\else\ifecv@enddetails\vspace{-6.1pt}\fi\fi
     \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{\ecv@entrygap{0pt}{6.6pt}}{\ecv@entrygap{0pt}{11.2pt}}}{\ecv@entrygap{0pt}{11.2pt}}%
-    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nopagebreak\vspace{0.7pt}}%
+    \ifdefempty{\ecv@entry@date}{\ifdefempty{\ecv@entry@location}{}{{\ecv@small\color{ecv@color@date}\ecv@entry@location}\par}}{{\ecv@small\color{ecv@color@date}\ecv@entry@date\ifdefempty{\ecv@entry@location}{}{\ \ecv@entry@location}}\par\nobreak\vskip0.7pt\relax}%
     \ifdefempty{\ecv@entry@person}{%
         {\ecv@section\bfseries\ifdefempty{\ecv@entry@titlelink}{\color{ecv@color@highlight}\ecv@entry@title\ifdefempty{\ecv@entry@org}{}{\ --\ \ecv@entry@org}}{\ecvhref{\ecv@entry@titlelink}{\ecv@entry@title}}}\par%
         \nopagebreak\vspace{-5.4pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1.5pt}}\par\nopagebreak\vspace{8.1pt}%
@@ -667,7 +685,11 @@
         \nopagebreak\vspace{-5.6pt}\noindent{\color{ecv@color@rule}\rule{\linewidth}{1pt}}\par\nopagebreak\vspace{7.4pt}%
     }%
     \renewcommand{\ecv@nodetailsgap}{0pt}\renewcommand{\ecv@descgap}{0pt}\renewcommand{\ecv@detailsgap}{9.8pt}\renewcommand{\ecv@detailsrule}{}%
-    \ecv@entry@showdesc\ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{3.7pt}%
+    \ecv@checklist\ifecv@listfirst
+        \par{\ecv@body\ecv@desccolor\ecv@entry@desc\par}%
+    \else\ecv@entry@showdesc\fi
+    \ecv@entry@showdetails\ecv@entry@shownote\ecv@entry@showlink\par\vspace{3.7pt}%
+    \global\ecv@enddetailsfalse\ifdefempty{\ecv@entry@details}{}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\ifdefempty{\ecv@entry@person}{\global\ecv@enddetailstrue}{}}{}}{}}%
     \ifdefempty{\ecv@entry@person}{}{\ifdefempty{\ecv@entry@details}{}{\vspace{10.2pt}}}%
     \ifdefempty{\ecv@entry@desc}{\ifdefempty{\ecv@entry@details}{\ifdefempty{\ecv@entry@note}{\ifdefempty{\ecv@entry@link}{\vspace{-9.7pt}}{}}{}}{}}{}%
     \renewcommand{\ecv@descgap}{11.6pt}%
@@ -734,9 +756,10 @@
 }{%
     \ifdefempty{\ecv@mtlist}{}{%
         \par\vspace{3pt}\noindent\color{ecv@color@black}\ecvlabel{mothertongue}:\ \ {\ecv@heavy\ecv@mtlist}\par%
+        \ifdefempty{\ecv@langrows}{\vspace{7pt}}{}%
     }%
     \ifdefempty{\ecv@langrows}{}{%
-        \par\vspace{6.9pt}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
+        \par\vspace{\ifdefempty{\ecv@mtlist}{1.1pt}{6.9pt}}\noindent\color{ecv@color@black}\hspace{1pt}\ecvlabel{otherlanguages}:\par\vspace{6.4pt}%
         \ecv@measureheads
         \arrayrulecolor{ecv@color@tablesep}\renewcommand{\arraystretch}{2.0}\setlength{\tabcolsep}{1pt}%
 

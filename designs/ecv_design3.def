@@ -84,7 +84,7 @@
 \let\ecv@d@barsep\ecv@sep
 \newcommand{\ecv@d@worksep}{\stepcounter{ecv@d@wc}\ifnum\value{ecv@d@wc}=1 \expandafter\ifdefempty\csname ecv@dt@website\endcsname{\ \textrm{-}\ }{\ecv@d@barsep}\else\ \textrm{-}\ \fi}
 % work experience: employer line, details, title, dates, description. Education: title, institution and dates, details.
-\RenewDocumentCommand{\ecventry}{s m}{%
+\RenewDocumentCommand{\ecventry}{s +m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
     \IfBooleanTF{#1}{%
@@ -97,14 +97,14 @@
         \noindent{\ecv@section\color{ecv@d@title}\raisebox{-0.5pt}{\faBuilding[regular]}\ {\bfseries\itshape\color{ecv@d@grey}\ecv@entry@org}\ifdefempty{\ecv@entry@location}{}{\ --\ \ecv@entry@location}}\par\nopagebreak\vspace{9.3pt}%
         {\renewcommand{\ecv@keep}[1]{##1}\def~{\ }\setcounter{ecv@d@wc}{0}\ecv@d@details{\ecv@d@worksep}{website,department,business-sector}}%
         \par\vspace{5pt}\noindent{\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\vspace{8pt}%
-        \noindent\ecv@d@date{\ecv@entry@date}\par\vspace{-6pt}%
+        \noindent\ecv@d@date{\ecv@entry@date}\par\ecv@checklist\vspace{\ifecv@listfirst -6pt\else 6.6pt\fi}% a list brings an empty line of its own
         \ecv@d@description%
     }%
     \ecv@entry@showlink%
 }
 \renewcommand{\ecv@entry@showlink}{\ifdefempty{\ecv@entry@link}{}{\par\vspace{6.5pt}\noindent{\ecv@small\ecv@semibold\ecvlabel{link}:}~{\ecv@entry@link}\par\vspace{4.8pt}}}
 % every other kind: [ dates ] place, then the bold title with the description after it, then the details
-\RenewDocumentCommand{\ecvitem}{m}{%
+\RenewDocumentCommand{\ecvitem}{+m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
     \ecv@entrygap{0.9pt}{10.1pt}%

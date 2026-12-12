@@ -103,7 +103,7 @@
     \gdef\ecv@d@site{}%
     \begingroup\RenewDocumentCommand{\ecvdetail}{s m m}{\ifstrequal{##2}{website}{\gdef\ecv@d@site{##3}}{}}\ecv@entry@details\endgroup%
 }
-\RenewDocumentCommand{\ecventry}{s m}{%
+\RenewDocumentCommand{\ecventry}{s +m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#2}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
     \IfBooleanTF{#1}{%
@@ -116,15 +116,15 @@
         \ecv@d@findsite%
         \noindent{\ecv@section\bfseries\itshape\color{ecv@d@text}\ecv@entry@org}\ifdefempty{\ecv@d@site}{}{\hspace{15.1pt}{\ecv@body\ecv@d@site}}\par\vspace{6.3pt}%
         \ecv@d@details{\ecv@d@sepbar}{city,country,department,business-sector}%
-        \par\vspace{13.6pt}\noindent\ecv@d@leftdate{\ecv@entry@date}{\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\vspace{-3.1pt}%
-        \ecv@d@description%
+        \par\vspace{\ifdefempty{\ecv@details}{8.7pt}{13.6pt}}\noindent\ecv@d@leftdate{\ecv@entry@date}{\color{ecv@d@title}\ecv@section\bfseries\ecv@entry@title}\par\ecv@checklist\vspace{\ifecv@listfirst -3.1pt\else 4.2pt\fi}% a list brings an empty line of its own
+        {\ifecv@listfirst\else\parskip=5.7pt\relax\fi\ecv@d@description\par}%
     }%
     \ecv@entry@showlink%
     \IfBooleanTF{#1}{\ifdefempty{\ecv@entry@link}{\ifdefempty{\ecv@details}{}{\global\ecv@d@enddetailstrue}}{}}{\par\global\ecv@d@afterentryfalse\global\ecv@d@afterworktrue}%
 }
 \renewcommand{\ecv@entry@showlink}{\ifdefempty{\ecv@entry@link}{}{\par\vspace{6.5pt}\noindent{\ecv@small\bfseries\ecvlabel{link}:}~{\ecv@entry@link}\par\vspace{3.7pt}}}
 % every other kind: the date on the left, the title and the place on one line, the description below
-\RenewDocumentCommand{\ecvitem}{m}{%
+\RenewDocumentCommand{\ecvitem}{+m}{%
     \ecv@entry@reset\pgfkeys{/ecv/entry/.cd,#1}%
     \renewcommand{\ecv@currentcase}[1]{##1}%
     \ecv@entrygap{0.8pt}{\ifdefempty{\ecv@entry@date}{13.4pt}{7.3pt}}%

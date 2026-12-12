@@ -3,6 +3,9 @@
 - Changed, not compatible with 0.1: `\ecvaddress[joined]{type}{street}{code}{city}{country}` and `\ecvphone[kind]{type}{number}`; the examples use them
 - Fixed: the profile picture of design 1 was cut wrongly and lay under the header items; `\ecvbordercolor` draws its ring again
 - Design 1 as in the web editor: the header rule and the rules under the entry titles are 1.5 pt, all rules sit closer under their titles, a referee has the name in bold and the role after it, the address of a referee is a link, and a heading of one line in the language table stands in the middle beside those of two
+- Fixed: a description of more than one paragraph stopped the compilation; a description in plain text lay over the dates in designs 2 to 4
+- Fixed: entries with missing fields (a job without details, description, employer or place; a place without a date; languages without a mother tongue) and education with a description follow the web editor's spacing and order in design 1, and in part in the others
+- Text as in the web editor: one space after a full stop, descriptions left aligned with whole words; a single entry is no longer pushed to a page of its own
 - Makefile: all engines build (pdfLaTeX too), designs/ is packaged, `clean` removes only what make made
 
 - Designs: the options design-1 to design-4 set the layout of the four designs of the web editor (the grey header; the grey side column with a timeline; the framed page; the section titles in the left margin); designs 2 to 4 need LuaLaTeX, and take the colour schemes, the sizes and the logo options
